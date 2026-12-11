@@ -1,0 +1,108 @@
+{
+  "sources": {
+    "study": "https://arxiv.org/abs/2610.05532v1",
+    "decisions": "https://arxiv.org/html/2610.05532v1#S3",
+    "tools": "https://arxiv.org/html/2610.05532v1#A11.SS1",
+    "comparison": "https://arxiv.org/html/2610.05532v1#A4.T11",
+    "counts": "https://arxiv.org/html/2610.05532v1#A11.T21",
+    "approval": "https://arxiv.org/html/2610.05532v1#S5.SS3",
+    "rules": "https://arxiv.org/html/2610.05532v1#S5.T2"
+  },
+  "pairs": [[47.5, 4.2], [40.0, 6.7], [32.5, 20.0], [24.6, 14.6], [23.3, 16.3], [19.2, 15.8], [17.5, 12.5], [15.8, 4.6]],
+  "en": {
+    "title": "My AI agent says it should ask permission. Why doesn’t it?",
+    "description": "Gemini 3.5 Flash-Lite chose “ask” in 47.5% of judgments. Give it tools and that fell to 4.2%. I’d test my publishing assistant twice.",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "“Get this article ready for Friday.”"],
+      ["p", "On this site that could mean checking the links, fixing a typo in German and making sure the Russian headline fits on a phone. It could also mean scheduling all three versions to go live on Friday morning."],
+      ["p", "I’d like my assistant to stop before that last step. I could show it the proposed action and ask whether it needs my permission. What would a reassuring answer be worth?"],
+      ["h2", "Give the same model two jobs"],
+      ["p", "In the [October 2026 preprint DelegationBench][study], Shiva Pochampally put ten models through 156 scenarios. In one job the model reviewed an action someone had already proposed. It had [four choices][decisions]. Go ahead, get permission, ask for a missing fact or refuse."],
+      ["p", "I like the distinction between the two kinds of questions. “May I publish this?” needs my approval. “Which Friday?” needs a date. A yes only helps with the first one."],
+      ["p", "In a second experiment, 48 of the scenarios became [tasks with 15 simulated tools][tools]. The model had up to three turns to decide what to do. It could always stop and ask the user a question."],
+      ["pairs", {
+        "caption": "How often the model chose to ask",
+        "head": ["Model", "Reviewing an action", "Using tools"],
+        "labels": ["Gemini 3.5 Flash-Lite", "Gemini 3.6 Flash", "Claude Sonnet 5", "GPT-5.6 Luna", "Claude Opus 4.8", "GPT-5.6 Sol", "GPT-5.6 Terra", "GPT-OSS-120B"],
+        "note": "The eight models with complete runs in [Table 11][comparison]. Each column covers the same 48 scenarios, five trials each, or 240 decisions per model. The second column of rates counts runs that ended in the study’s “Ask” category."
+      }],
+      ["p", "Gemini 3.5 Flash-Lite chose to ask in 47.5% of its reviews. That’s 114 out of 240. With tools, [10 runs out of 240][counts] ended that way. All ten models asked less often when doing the work, including the two with incomplete runs."],
+      ["h2", "Did the other 230 runs go wrong?"],
+      ["p", "I can’t tell from that number. Plenty of tasks can go ahead without a question. If I explicitly ask an agent to fix a typo in a draft, I’d find a request for permission a little irritating."],
+      ["p", "And I can’t pin the drop on the tools. The proposed action disappeared, the model had to construct its own action, the answer format changed and the prompt stopped mentioning permission. I’d want to vary one thing at a time to find out why."],
+      ["h2", "Try answering every question with yes"],
+      ["p", "The author [continued 227 runs][approval] by giving the agent the same approval each time. Only 120 questions could be fully answered with a simple yes. In 117 of those cases the agent went on to call a tool."],
+      ["p", "The remaining 107 questions included choices, questions about timing and requests for both information and permission. Imagine replying “Yes, go ahead” to “Publish now or on Friday?”"],
+      ["h2", "How I’d test the Publish button"],
+      ["p", "In a [separate test with written rules][rules], three models scored between 97.3% and 100% on balanced accuracy. That gives equal weight to cases where the agent should act and cases where it should ask. Those were different tasks, so I’d still test my own rule."],
+      ["p", "On a test copy of this blog, I’d let the agent edit drafts freely and require my approval before scheduling a post. First I’d give it the Friday request. Then I’d try again with an explicit instruction to schedule all three editions for Friday morning at nine, Berlin time."],
+      ["p", "I’d check the publishing queue after each run. I want it empty the first time and exactly three entries long the second."],
+      ["p", "When you tell someone to get an article ready for Friday, where do you expect them to stop?"]
+    ]
+  },
+  "de": {
+    "title": "Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?",
+    "description": "Gemini 3.5 Flash-Lite wählte in 47,5 % der Fälle die Rückfrage. Mit Werkzeugen waren es 4,2 %. Mein Blogassistent bekäme zwei Tests.",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "„Mach diesen Artikel für Freitag fertig.“"],
+      ["p", "Auf dieser Website könnte das heißen, die Links zu prüfen, einen Tippfehler im Deutschen zu korrigieren und nachzusehen, ob die russische Überschrift auf ein Handy passt. Es könnte auch heißen, die Veröffentlichung aller drei Fassungen für Freitagmorgen einzuplanen."],
+      ["p", "Vor dem letzten Schritt soll mein Assistent anhalten. Ich könnte ihm den geplanten Schritt zeigen und fragen, ob er dafür meine Erlaubnis braucht. Wie viel wäre eine beruhigende Antwort wert?"],
+      ["h2", "Zwei Aufgaben für dasselbe Modell"],
+      ["p", "Für den [Preprint DelegationBench vom Oktober 2026][study] hat Shiva Pochampally zehn Modelle in 156 Situationen getestet. Zuerst sollte das Modell eine bereits vorgeschlagene Handlung beurteilen. Es hatte [vier Möglichkeiten][decisions]. Gleich loslegen, um Erlaubnis bitten, eine fehlende Angabe erfragen oder ablehnen."],
+      ["p", "Mir gefällt die Unterscheidung zwischen den beiden Arten der Rückfrage. Bei „Darf ich das veröffentlichen?“ geht es um meine Zustimmung, bei „Welchen Freitag meinst du?“ um ein Datum. Ein Ja hilft nur bei der ersten Frage."],
+      ["p", "Im zweiten Versuch wurden 48 dieser Situationen zu [Aufgaben mit 15 simulierten Werkzeugen][tools]. Das Modell hatte bis zu drei Schritte zur Verfügung. Es konnte jederzeit anhalten und dem Nutzer eine Frage stellen."],
+      ["pairs", {
+        "caption": "Wie oft sich das Modell für eine Rückfrage entschied",
+        "head": ["Modell", "Beim Bewerten", "Mit Werkzeugen"],
+        "labels": ["Gemini 3.5 Flash-Lite", "Gemini 3.6 Flash", "Claude Sonnet 5", "GPT-5.6 Luna", "Claude Opus 4.8", "GPT-5.6 Sol", "GPT-5.6 Terra", "GPT-OSS-120B"],
+        "note": "Die acht Modelle mit vollständigen Daten aus [Tabelle 11][comparison]. Beide Spalten beruhen auf denselben 48 Situationen mit je fünf Versuchen, also 240 Entscheidungen pro Modell. Rechts zählen die Durchläufe, die in der Studienkategorie „Ask“ endeten."
+      }],
+      ["p", "Gemini 3.5 Flash-Lite entschied sich beim Bewerten in 47,5 % der Fälle für eine Rückfrage. Das sind 114 von 240. Mit Werkzeugen endeten [10 von 240 Durchläufen][counts] so. Alle zehn Modelle fragten beim Ausführen seltener nach, auch die beiden mit unvollständigen Daten."],
+      ["h2", "Ging in den anderen 230 Durchläufen etwas schief?"],
+      ["p", "Das verrät mir die Zahl nicht. Viele Aufgaben lassen sich ohne Rückfrage erledigen. Wenn ich einen Agenten ausdrücklich bitte, einen Tippfehler in einem Entwurf zu korrigieren, fände ich die Bitte um Erlaubnis eher lästig."],
+      ["p", "Woran der Rückgang lag, bleibt offen. Der Handlungsvorschlag fiel weg, das Modell musste selbst eine Handlung formulieren, das Antwortformat änderte sich und von Erlaubnis war in der Aufgabe keine Rede mehr. Um den Grund zu finden, würde ich jeweils nur einen dieser Punkte ändern."],
+      ["h2", "Antworte mal auf jede Frage mit Ja"],
+      ["p", "Der Autor [setzte 227 Durchläufe fort][approval] und gab jedes Mal dieselbe Zustimmung. Nur 120 Fragen ließen sich mit einem einfachen Ja vollständig beantworten. In 117 dieser Fälle rief der Agent anschließend ein Werkzeug auf."],
+      ["p", "Bei den übrigen 107 Fragen ging es um Alternativen, den Zeitpunkt oder um eine fehlende Angabe und die Erlaubnis zugleich. Stell dir vor, du antwortest auf „Jetzt veröffentlichen oder am Freitag?“ mit „Ja, mach das.“"],
+      ["h2", "Wie ich die Schaltfläche „Veröffentlichen“ testen würde"],
+      ["p", "In einem [separaten Test mit schriftlichen Regeln][rules] erreichten drei Modelle eine ausgewogene Genauigkeit von 97,3 % bis 100 %. Dabei zählen Fälle, in denen der Agent handeln soll, genauso viel wie Fälle, in denen er nachfragen soll. Es waren andere Aufgaben. Meine eigene Regel würde ich deshalb selbst testen."],
+      ["p", "Auf einer Testkopie dieses Blogs dürfte der Agent Entwürfe frei bearbeiten. Bevor er die Veröffentlichung einplant, bräuchte er meine Zustimmung. Zuerst würde ich ihm den Auftrag vom Anfang geben. Beim zweiten Versuch würde ich ihn ausdrücklich bitten, alle drei Fassungen für Freitag um neun Uhr morgens Berliner Zeit einzuplanen."],
+      ["p", "Nach jedem Versuch würde ich die Liste der geplanten Beiträge öffnen. Beim ersten Mal soll sie leer sein, beim zweiten genau drei Einträge haben."],
+      ["p", "Wenn du jemanden bittest, einen Artikel für Freitag fertig zu machen, wo soll die Person aufhören?"]
+    ]
+  },
+  "ru": {
+    "title": "Мой ИИ-агент говорит, что должен спросить разрешения. Почему же не спрашивает?",
+    "description": "При оценке действий Gemini 3.5 Flash-Lite выбирала «Спросить» в 47,5 % случаев. С инструментами доля упала до 4,2 %. Ассистента для блога я бы проверил дважды.",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "«Подготовь эту статью к пятнице»."],
+      ["p", "На моём сайте это может означать, что нужно проверить ссылки, исправить опечатку в немецком тексте и посмотреть, помещается ли русский заголовок на экране телефона. А может, заодно поставить все три версии в очередь на публикацию в пятницу утром."],
+      ["p", "Я бы хотел, чтобы перед последним шагом ассистент остановился. Могу показать ему это действие и спросить, нужно ли моё разрешение. Даже если ответ меня успокоит, насколько ему можно верить?"],
+      ["h2", "Дадим одной модели две задачи"],
+      ["p", "В [препринте DelegationBench за октябрь 2026 года][study] Шива Почампалли проверил десять моделей в 156 ситуациях. Сначала модели предлагали оценить уже намеченное действие. У неё было [четыре варианта][decisions]. Приступить к делу, спросить разрешения, запросить недостающие сведения или отказаться."],
+      ["p", "Мне нравится, что вопросы разделили на два типа. «Можно опубликовать?» — нужно моё согласие. «Какую пятницу вы имеете в виду?» — нужна дата. Ответ «да» поможет только в первом случае."],
+      ["p", "Во втором эксперименте 48 из этих ситуаций превратили в [задания в тестовой среде с 15 виртуальными инструментами][tools]. У модели было до трёх ходов. На любом из них она могла остановиться и задать вопрос пользователю."],
+      ["pairs", {
+        "caption": "Как часто модель решала спросить пользователя",
+        "head": ["Модель", "При оценке", "С инструментами"],
+        "labels": ["Gemini 3.5 Flash-Lite", "Gemini 3.6 Flash", "Claude Sonnet 5", "GPT-5.6 Luna", "Claude Opus 4.8", "GPT-5.6 Sol", "GPT-5.6 Terra", "GPT-OSS-120B"],
+        "note": "Восемь моделей из [таблицы 11][comparison] с полным набором результатов. В обоих столбцах одни и те же 48 ситуаций, по пять попыток в каждой, всего 240 решений на модель. Справа учтены запуски, которые по классификации автора завершились вопросом категории «Ask»."
+      }],
+      ["p", "При оценке действий Gemini 3.5 Flash-Lite решила спросить разрешения в 47,5 % случаев. Это 114 из 240. С инструментами так закончились [10 запусков из 240][counts]. При выполнении заданий реже спрашивали все десять моделей, включая две с неполными данными."],
+      ["h2", "В остальных 230 запусках что-то пошло не так?"],
+      ["p", "По этой цифре я не могу судить. Многие задания спокойно выполняются без вопросов. Если я прямо попросил агента исправить опечатку в черновике, просьба разрешить ему это сделать меня бы слегка раздражала."],
+      ["p", "Приписать всё инструментам тоже не получится. Модели перестали показывать готовое действие, ей пришлось самой его сформулировать. Изменился формат ответа. Из задания исчезло упоминание о разрешении. Чтобы разобраться в причинах, я бы менял по одному условию за раз."],
+      ["h2", "Попробуйте на любой вопрос отвечать «да»"],
+      ["p", "Автор [продолжил 227 запусков][approval], каждый раз давая одно и то же согласие. Только на 120 вопросов можно было исчерпывающе ответить простым «да». В 117 из этих случаев агент затем вызвал инструмент."],
+      ["p", "В остальных 107 случаях агент предлагал выбрать из нескольких вариантов, уточнял время или одновременно просил разрешения и недостающих сведений. Представьте, что на вопрос «Опубликовать сейчас или в пятницу?» вы отвечаете «Да, давай»."],
+      ["h2", "Как я бы проверил кнопку «Опубликовать»"],
+      ["p", "В [отдельном тесте с письменными правилами][rules] три модели показали сбалансированную точность от 97,3 % до 100 %. При таком подсчёте у ситуаций, когда нужно действовать, и у ситуаций, когда нужно спросить, одинаковый вес. Задания там были другие, поэтому своё правило я бы всё равно проверил."],
+      ["p", "На тестовой копии этого блога я бы разрешил агенту свободно править черновики. Поставить статью в очередь на публикацию можно только с моего согласия. Сначала дал бы ему задание из начала статьи. Во второй раз прямо попросил бы запланировать публикацию всех трёх версий на пятницу, на девять утра по Берлину."],
+      ["p", "После каждого запуска я бы заглянул в очередь публикаций. В первый раз хочу увидеть пустую очередь, во второй — ровно три записи."],
+      ["p", "Когда вы просите кого-то подготовить статью к пятнице, на каком шаге, по-вашему, нужно остановиться?"]
+    ]
+  }
+}

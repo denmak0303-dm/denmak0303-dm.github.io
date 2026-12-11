@@ -39,6 +39,8 @@ For research posts, see `content/hidden-prompts.json`. Define HTTPS links once i
 
 In `content/robots-txt.json`, the `visits` table pairs page requests with correct answers for each group. The build combines the two groups for the default view and uses `trialsPerGroup` to calculate the scores. Links starting with `/articles/` point to the earlier article in the reader’s language.
 
+The optional `part` number in `content/site.mjs` controls the series index and reading order. Homepage and archive listings use the array order. The `bars`, `pairs` and `choice` blocks use shared percentages and localized labels. Use `grid` for text and examples with formatted numbers. The monthly comparison uses two raw numeric columns and calculates the percentage change at build time. Keep the sources and expected values in `tests/site.test.mjs` in sync with the paper when editing the figures.
+
 ## Data projects
 
 The subscription example uses fictional data. Its calculator appears in the article and on the Projects page. See `scripts/build.mjs` for the markup and `docs/assets/site.js` for the calculations. The standalone SQLite query uses the default inputs. The CSV follows the reader’s current inputs.

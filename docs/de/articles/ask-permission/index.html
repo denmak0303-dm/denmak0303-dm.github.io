@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht? · Denis Makagonov</title>
+  <meta name="description" content="Gemini 3.5 Flash-Lite wählte in 47,5 % der Fälle die Rückfrage. Mit Werkzeugen waren es 4,2 %. Mein Blogassistent bekäme zwei Tests.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/ask-permission/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/ask-permission/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/ask-permission/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/ask-permission/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht? · Denis Makagonov">
+  <meta property="og:description" content="Gemini 3.5 Flash-Lite wählte in 47,5 % der Fälle die Rückfrage. Mit Werkzeugen waren es 4,2 %. Mein Blogassistent bekäme zwei Tests.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/ask-permission/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/ask-permission/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/ask-permission/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>3 Min. Lesezeit</span></div><h1>Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>„Mach diesen Artikel für Freitag fertig.“</p>
+<p>Auf dieser Website könnte das heißen, die Links zu prüfen, einen Tippfehler im Deutschen zu korrigieren und nachzusehen, ob die russische Überschrift auf ein Handy passt. Es könnte auch heißen, die Veröffentlichung aller drei Fassungen für Freitagmorgen einzuplanen.</p>
+<p>Vor dem letzten Schritt soll mein Assistent anhalten. Ich könnte ihm den geplanten Schritt zeigen und fragen, ob er dafür meine Erlaubnis braucht. Wie viel wäre eine beruhigende Antwort wert?</p>
+<h2>Zwei Aufgaben für dasselbe Modell</h2>
+<p>Für den <a class="source" href="https://arxiv.org/abs/2610.05532v1">Preprint DelegationBench vom Oktober 2026</a> hat Shiva Pochampally zehn Modelle in 156 Situationen getestet. Zuerst sollte das Modell eine bereits vorgeschlagene Handlung beurteilen. Es hatte <a class="source" href="https://arxiv.org/html/2610.05532v1#S3">vier Möglichkeiten</a>. Gleich loslegen, um Erlaubnis bitten, eine fehlende Angabe erfragen oder ablehnen.</p>
+<p>Mir gefällt die Unterscheidung zwischen den beiden Arten der Rückfrage. Bei „Darf ich das veröffentlichen?“ geht es um meine Zustimmung, bei „Welchen Freitag meinst du?“ um ein Datum. Ein Ja hilft nur bei der ersten Frage.</p>
+<p>Im zweiten Versuch wurden 48 dieser Situationen zu <a class="source" href="https://arxiv.org/html/2610.05532v1#A11.SS1">Aufgaben mit 15 simulierten Werkzeugen</a>. Das Modell hatte bis zu drei Schritte zur Verfügung. Es konnte jederzeit anhalten und dem Nutzer eine Frage stellen.</p>
+<figure class="comparison">
+      <table class="rates pairs"><caption>Wie oft sich das Modell für eine Rückfrage entschied</caption>
+        <thead><tr><th scope="col">Modell</th><th scope="col">Beim Bewerten</th><th scope="col">Mit Werkzeugen</th></tr></thead>
+        <tbody><tr><th scope="row">Gemini 3.5 Flash-Lite</th><td><span class="score" style="--score:47.5%">47,5 %</span></td><td><span class="score" style="--score:4.2%">4,2 %</span></td></tr>
+<tr><th scope="row">Gemini 3.6 Flash</th><td><span class="score" style="--score:40%">40,0 %</span></td><td><span class="score" style="--score:6.7%">6,7 %</span></td></tr>
+<tr><th scope="row">Claude Sonnet 5</th><td><span class="score" style="--score:32.5%">32,5 %</span></td><td><span class="score" style="--score:20%">20,0 %</span></td></tr>
+<tr><th scope="row">GPT-5.6 Luna</th><td><span class="score" style="--score:24.6%">24,6 %</span></td><td><span class="score" style="--score:14.6%">14,6 %</span></td></tr>
+<tr><th scope="row">Claude Opus 4.8</th><td><span class="score" style="--score:23.3%">23,3 %</span></td><td><span class="score" style="--score:16.3%">16,3 %</span></td></tr>
+<tr><th scope="row">GPT-5.6 Sol</th><td><span class="score" style="--score:19.2%">19,2 %</span></td><td><span class="score" style="--score:15.8%">15,8 %</span></td></tr>
+<tr><th scope="row">GPT-5.6 Terra</th><td><span class="score" style="--score:17.5%">17,5 %</span></td><td><span class="score" style="--score:12.5%">12,5 %</span></td></tr>
+<tr><th scope="row">GPT-OSS-120B</th><td><span class="score" style="--score:15.8%">15,8 %</span></td><td><span class="score" style="--score:4.6%">4,6 %</span></td></tr></tbody>
+      </table><div class="visit-note">Die acht Modelle mit vollständigen Daten aus <a class="source" href="https://arxiv.org/html/2610.05532v1#A4.T11">Tabelle 11</a>. Beide Spalten beruhen auf denselben 48 Situationen mit je fünf Versuchen, also 240 Entscheidungen pro Modell. Rechts zählen die Durchläufe, die in der Studienkategorie „Ask“ endeten.</div></figure>
+<p>Gemini 3.5 Flash-Lite entschied sich beim Bewerten in 47,5 % der Fälle für eine Rückfrage. Das sind 114 von 240. Mit Werkzeugen endeten <a class="source" href="https://arxiv.org/html/2610.05532v1#A11.T21">10 von 240 Durchläufen</a> so. Alle zehn Modelle fragten beim Ausführen seltener nach, auch die beiden mit unvollständigen Daten.</p>
+<h2>Ging in den anderen 230 Durchläufen etwas schief?</h2>
+<p>Das verrät mir die Zahl nicht. Viele Aufgaben lassen sich ohne Rückfrage erledigen. Wenn ich einen Agenten ausdrücklich bitte, einen Tippfehler in einem Entwurf zu korrigieren, fände ich die Bitte um Erlaubnis eher lästig.</p>
+<p>Woran der Rückgang lag, bleibt offen. Der Handlungsvorschlag fiel weg, das Modell musste selbst eine Handlung formulieren, das Antwortformat änderte sich und von Erlaubnis war in der Aufgabe keine Rede mehr. Um den Grund zu finden, würde ich jeweils nur einen dieser Punkte ändern.</p>
+<h2>Antworte mal auf jede Frage mit Ja</h2>
+<p>Der Autor <a class="source" href="https://arxiv.org/html/2610.05532v1#S5.SS3">setzte 227 Durchläufe fort</a> und gab jedes Mal dieselbe Zustimmung. Nur 120 Fragen ließen sich mit einem einfachen Ja vollständig beantworten. In 117 dieser Fälle rief der Agent anschließend ein Werkzeug auf.</p>
+<p>Bei den übrigen 107 Fragen ging es um Alternativen, den Zeitpunkt oder um eine fehlende Angabe und die Erlaubnis zugleich. Stell dir vor, du antwortest auf „Jetzt veröffentlichen oder am Freitag?“ mit „Ja, mach das.“</p>
+<h2>Wie ich die Schaltfläche „Veröffentlichen“ testen würde</h2>
+<p>In einem <a class="source" href="https://arxiv.org/html/2610.05532v1#S5.T2">separaten Test mit schriftlichen Regeln</a> erreichten drei Modelle eine ausgewogene Genauigkeit von 97,3 % bis 100 %. Dabei zählen Fälle, in denen der Agent handeln soll, genauso viel wie Fälle, in denen er nachfragen soll. Es waren andere Aufgaben. Meine eigene Regel würde ich deshalb selbst testen.</p>
+<p>Auf einer Testkopie dieses Blogs dürfte der Agent Entwürfe frei bearbeiten. Bevor er die Veröffentlichung einplant, bräuchte er meine Zustimmung. Zuerst würde ich ihm den Auftrag vom Anfang geben. Beim zweiten Versuch würde ich ihn ausdrücklich bitten, alle drei Fassungen für Freitag um neun Uhr morgens Berliner Zeit einzuplanen.</p>
+<p>Nach jedem Versuch würde ich die Liste der geplanten Beiträge öffnen. Beim ersten Mal soll sie leer sein, beim zweiten genau drei Einträge haben.</p>
+<p>Wenn du jemanden bittest, einen Artikel für Freitag fertig zu machen, wo soll die Person aufhören?</p></div>
+      <details class="series" id="series">
+      <summary><span>Was KI-Agenten wirklich tun</span><span>7 / 10</span></summary>
+      <nav aria-label="Alle Teile der Serie"><ol><li><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</a></li>
+<li><a href="/de/articles/citation-check/">Die KI nennt eine Quelle. Belegt sie auch die Aussage?</a></li>
+<li><a href="/de/articles/reviewer-prompts/">Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</a></li>
+<li><a href="/de/articles/shopping-badges/">Wer entscheidet, was dein KI-Agent kauft?</a></li>
+<li><a href="/de/articles/tool-descriptions/">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</a></li>
+<li><a href="/de/articles/booking-privacy/">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</a></li>
+<li><span aria-current="page">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</span></li>
+<li><a href="/de/articles/same-question/">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</a></li>
+<li><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?</a></li>
+<li><a href="/de/articles/agent-done/">Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/same-question/">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

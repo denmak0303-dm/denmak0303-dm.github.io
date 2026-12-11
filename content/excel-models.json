@@ -1,0 +1,116 @@
+{
+  "sources": {
+    "study": "https://arxiv.org/abs/2610.31711",
+    "ranking": "https://arxiv.org/html/2610.31711v1#S3.F6",
+    "rules": "https://arxiv.org/html/2610.31711v1#S3.T1",
+    "grading": "https://arxiv.org/html/2610.31711v1#S4.SS2",
+    "results": "https://arxiv.org/html/2610.31711v1#S5.SS1",
+    "reuse": "https://arxiv.org/html/2610.31711v1#S5.SS2.SSS2.Px1",
+    "checks": "https://arxiv.org/html/2610.31711v1#S5.SS2.SSS2.Px3"
+  },
+  "en": {
+    "title": "Would you trust an AI-generated Excel model with your business?",
+    "description": "One agent got all 130 answers right and still failed the task. I’d start my own review by moving a single payment from May to June.",
+    "topic": "Financial modeling",
+    "blocks": [
+      ["p", "If you send me an Excel forecast and give me five minutes to review it, I’d like the freedom to mess up one cell."],
+      ["p", "The one with the date your biggest customer has promised to pay."],
+      ["p", "I want to know whether we can still make payroll if the money comes in a month late. I also want to see how much work it takes to get the spreadsheet to answer that question."],
+      ["h2", "Right on all 130 questions"],
+      ["p", "Julian Poeltl and his colleagues gave AI agents [101 financial modeling tasks][study]. The agents got inputs, instructions and questions. They had to build entire workbooks, down to choosing which assumptions to put where."],
+      ["p", "One task, DayMonthYear, called for a ten-year model with daily calculations. A single agent, Fable 5.1 in Cowork, [answered all 130 questions correctly][reuse]. That’s the file I’d want to open first."],
+      ["p", "The researchers failed it. The agent had fixed the dates and the ten-year span in the workbook. The model also broke when they made large but plausible changes to the inputs. That cost it two of the most important checks. The [rules allowed one miss][rules] at that level, provided the calculations were correct."],
+      ["h2", "What did the 16% measure?"],
+      ["p", "In the team’s October 2026 preprint, [the highest pass rate][ranking] was 16% across the 101 tasks. GPT-6 Astra in Codex achieved it. You could easily read that as a verdict on how often AI gets the math right in Excel."],
+      ["p", "Each workbook faced between 105 and 126 checks. Getting every answer right was compulsory. Reviewers also cared about things like whether you could trace a number back to its source. A separate AI graded much of that work. The researchers [compared its judgments with expert reviews][grading] on 12 workbooks."],
+      ["p", "When they [looked at calculation accuracy alone][results] on tasks rated medium or harder, the best result was 59%. That’s a different test on a subset of the tasks. The team recorded one attempt per agent per task, so I’d be careful predicting what a second attempt on my spreadsheet would do."],
+      ["h2", "Where did the €6,000 go?"],
+      ["p", "Here’s my five-minute test. Say we start May with €14,000. A client owes us €20,000 on 5 May. Payroll is €20,000 on 28 May. To keep the arithmetic easy, those are the only two payments in May and June."],
+      ["grid", {
+        "caption": "I change the expected payment date to 5 June",
+        "spreadsheet": true,
+        "head": ["Cash balance", "On time", "A month late"],
+        "rows": [
+          ["1 May", "€14,000", "€14,000"],
+          ["31 May", "€14,000", "−€6,000"],
+          ["30 June", "€14,000", "€14,000"]
+        ],
+        "note": "My fictional example assumes no other cash flows. A negative balance shows how much money we’d need to cover the gap."
+      }],
+      ["p", "Check the quarter-end balance and the file looks fine either way. On payday we’re €6,000 short. I’d expect to see the receipt disappear from May, appear once in June and leave the June closing balance exactly where it was."],
+      ["p", "I’d work out those three things on paper before opening the file. One agent in the study [used the previous five years’ average as its forecast][checks] and then checked whether it lay between the lowest and highest values in those five years. I’d love to know how that check could ever fail."],
+      ["p", "I’d use my last minute to put the date back. If I have to repair a formula to get my original numbers back, I’m keeping the file as a draft."],
+      ["p", "Which cell would you change first in the spreadsheet your business depends on?"]
+    ]
+  },
+  "de": {
+    "title": "Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?",
+    "description": "Ein Agent beantwortete alle 130 Fragen richtig und fiel trotzdem durch. Für meinen eigenen Test würde ich eine einzige Zahlung von Mai auf Juni verschieben.",
+    "topic": "Finanzplanung",
+    "blocks": [
+      ["p", "Wenn du mir deine Finanzplanung in Excel schickst und mir fünf Minuten zum Prüfen gibst, möchte ich in einer Zelle etwas durcheinanderbringen dürfen."],
+      ["p", "In der Zelle mit dem Datum, an dem dein größter Kunde zahlen will."],
+      ["p", "Ich will wissen, ob wir die Gehälter noch überweisen können, wenn das Geld einen Monat später kommt. Und ich will sehen, wie viel Arbeit ich in die Datei stecken muss, bis sie mir diese Frage beantwortet."],
+      ["h2", "Alle 130 Fragen richtig beantwortet"],
+      ["p", "Julian Poeltl und sein Team gaben KI-Agenten [101 Aufgaben zur Finanzmodellierung][study]. Die Agenten bekamen Ausgangsdaten, Anweisungen und Fragen. Sie mussten ganze Arbeitsmappen aufbauen und selbst entscheiden, wo sie welche Annahme unterbringen."],
+      ["p", "Für die Aufgabe DayMonthYear sollten sie ein Modell erstellen, das zehn Jahre auf den Tag genau durchrechnet. Ein einziger Agent, Fable 5.1 in Cowork, [beantwortete alle 130 Fragen richtig][reuse]. Genau diese Datei würde ich zuerst öffnen."],
+      ["p", "Die Forscher ließen den Agenten durchfallen. Er hatte die Datumsangaben und den Zeitraum von zehn Jahren fest in die Datei eingebaut. Bei größeren, aber durchaus realistischen Änderungen der Eingabewerte funktionierte das Modell nicht mehr. Damit verfehlte es zwei Kriterien der höchsten Prioritätsstufe. [Die Regeln erlaubten einen solchen Fehler][rules], sofern alle Berechnungen stimmten."],
+      ["h2", "Wofür stehen die 16 %?"],
+      ["p", "Im Preprint vom Oktober 2026 erreichte GPT-6 Astra in Codex mit 16 % [die höchste Bestehensquote][ranking] über alle 101 Aufgaben. Man könnte meinen, an dieser Zahl ließe sich ablesen, wie oft KI in Excel richtig rechnet."],
+      ["p", "Für jede Arbeitsmappe galten zwischen 105 und 126 Kriterien. Alle Antworten mussten stimmen. Außerdem zählte zum Beispiel, ob sich eine Zahl bis zu ihrer Quelle zurückverfolgen ließ. Einen Großteil der Bewertung übernahm eine weitere KI. An zwölf Arbeitsmappen [verglich das Team ihre Urteile mit denen von Fachleuten][grading]."],
+      ["p", "Bei den Aufgaben ab dem mittleren Schwierigkeitsgrad [betrachteten die Forscher die Rechengenauigkeit gesondert][results]. Das beste Ergebnis lag bei 59 %. Hier gelten ein anderer Maßstab und eine kleinere Auswahl an Aufgaben. Pro Agent und Aufgabe erfasste das Team einen Versuch. Was beim zweiten Anlauf mit meiner eigenen Datei herauskäme, würde ich daraus kaum ableiten."],
+      ["h2", "Wo fehlen die 6.000 Euro?"],
+      ["p", "Für meinen Fünf-Minuten-Test nehme ich an, dass wir Anfang Mai 14.000 Euro auf dem Konto haben. Ein Kunde soll uns am 5. Mai 20.000 Euro überweisen. Am 28. Mai zahlen wir 20.000 Euro an Gehältern. Damit man leicht mitrechnen kann, bleiben das die einzigen beiden Zahlungen im Mai und Juni."],
+      ["grid", {
+        "caption": "Ich verschiebe den erwarteten Zahlungseingang auf den 5. Juni",
+        "spreadsheet": true,
+        "head": ["Kontostand", "Pünktlich", "Einen Monat später"],
+        "rows": [
+          ["1. Mai", "14.000 €", "14.000 €"],
+          ["31. Mai", "14.000 €", "−6.000 €"],
+          ["30. Juni", "14.000 €", "14.000 €"]
+        ],
+        "note": "Mein fiktives Beispiel berücksichtigt keine weiteren Zahlungen. Der negative Kontostand zeigt, wie viel Geld uns vorübergehend fehlt."
+      }],
+      ["p", "Wer nur den Kontostand zum Quartalsende prüft, kann in beiden Fällen zufrieden sein. Am Zahltag fehlen uns 6.000 Euro. Ich würde erwarten, dass der Zahlungseingang im Mai verschwindet, im Juni genau einmal auftaucht und der Kontostand Ende Juni unverändert bleibt."],
+      ["p", "Diese drei Punkte würde ich mir auf einem Blatt Papier ausrechnen, bevor ich die Datei öffne. Ein Agent in der Studie [nahm als Prognose den Mittelwert der letzten fünf Jahre][checks]. Dann prüfte er, ob der zwischen dem kleinsten und dem größten Wert dieser fünf Jahre lag. Wie soll diese Prüfung jemals fehlschlagen?"],
+      ["p", "In der letzten Minute würde ich das ursprüngliche Datum wieder eintragen. Muss ich eine Formel reparieren, um meine alten Zahlen zurückzubekommen, bleibt die Datei für mich ein Entwurf."],
+      ["p", "Welche Zelle würdest du in der wichtigsten Excel-Datei deines Unternehmens zuerst ändern?"]
+    ]
+  },
+  "ru": {
+    "title": "Вы бы доверили свой бизнес финансовой модели, которую ИИ собрал в Excel?",
+    "description": "Агент правильно ответил на все 130 вопросов и всё равно провалил задание. Свою проверку я бы начал с того, что перенёс один платёж с мая на июнь.",
+    "topic": "Финансовые модели",
+    "blocks": [
+      ["p", "Если вы пришлёте мне финансовый прогноз в Excel и дадите пять минут на проверку, я попрошу разрешения испортить одну ячейку."],
+      ["p", "Ту самую, где стоит дата, к которой ваш самый крупный клиент обещал заплатить."],
+      ["p", "Мне интересно, хватит ли нам денег на зарплату, если платёж задержится на месяц. И сколько всего придётся поменять в файле, чтобы получить ответ на этот вопрос."],
+      ["h2", "Все 130 ответов правильные"],
+      ["p", "Юлиан Пёльтль и его коллеги дали ИИ-агентам [101 задание по финансовому моделированию][study]. На входе у агентов были данные, инструкции и вопросы. Книги Excel нужно было собрать с нуля и самим решить, где разместить каждое исходное допущение."],
+      ["p", "В одном из заданий под названием DayMonthYear требовалось построить модель на десять лет с расчётами на каждый день. Только один агент, Fable 5.1 в Cowork, [верно ответил на все 130 вопросов][reuse]. Я бы первым делом открыл именно его файл."],
+      ["p", "Исследователи задание не засчитали. Агент жёстко задал в файле даты и срок в десять лет. А когда входные значения сильно изменили, оставаясь в пределах разумного, модель сломалась. Так агент провалил две проверки из числа самых важных. [Правила допускали один такой промах][rules] при условии, что все расчёты верны."],
+      ["h2", "Что означают 16 %?"],
+      ["p", "В препринте за октябрь 2026 года [лучший результат][ranking] у GPT-6 Astra в Codex. Агент справился с 16 % заданий из 101. Легко решить, что эта цифра показывает, как часто ИИ правильно считает в Excel."],
+      ["p", "Каждый файл оценивали по 105–126 критериям. Правильно ответить на все вопросы было обязательным условием. Кроме того, проверяли, например, можно ли проследить, откуда взялась цифра. Большую часть проверок поручили другой модели. На 12 файлах исследователи [сравнили её оценки с мнением экспертов][grading]."],
+      ["p", "Для заданий средней сложности и выше отдельно [посмотрели на точность расчётов][results]. Лучший результат составил 59 %. Тут и критерий другой, и набор задач меньше. На каждое задание у каждого агента засчитали одну попытку. Я бы не стал по ней предсказывать, что получится со второй попытки на моём файле."],
+      ["h2", "Куда делись 6 000 евро?"],
+      ["p", "Вернёмся к моим пяти минутам. Допустим, в начале мая у нас на счёте 14 000 евро. Пятого мая от клиента должны поступить 20 000 евро. Двадцать восьмого мая нужно выплатить 20 000 евро зарплаты. Для простоты предположим, что за май и июнь других операций нет."],
+      ["grid", {
+        "caption": "Переношу ожидаемую дату платежа на 5 июня",
+        "spreadsheet": true,
+        "head": ["Остаток", "В срок", "На месяц позже"],
+        "rows": [
+          ["1 мая", "14 000 €", "14 000 €"],
+          ["31 мая", "14 000 €", "−6 000 €"],
+          ["30 июня", "14 000 €", "14 000 €"]
+        ],
+        "note": "Я придумал этот пример и исключил прочие поступления и расходы. Отрицательный остаток показывает, сколько денег не хватит до прихода платежа."
+      }],
+      ["p", "Посмотрите на остаток в конце квартала, и в обоих случаях всё в порядке. А в день зарплаты не хватает 6 000 евро. Я ожидаю, что платёж исчезнет из мая, появится ровно один раз в июне, а остаток на конец июня не изменится."],
+      ["p", "Эти три вещи я бы прикинул на бумаге ещё до того, как открою файл. Один агент в исследовании [взял за прогноз среднее за пять лет][checks]. А потом проверил, попадает ли оно в интервал от минимального до максимального значения за те же пять лет. Интересно, как вообще можно провалить такую проверку?"],
+      ["p", "В последнюю минуту я бы вернул исходную дату. Если ради прежних цифр придётся ещё и чинить формулу, файл пока останется черновиком."],
+      ["p", "Какую ячейку вы бы поменяли первой в самой важной для вашего бизнеса таблице Excel?"]
+    ]
+  }
+}

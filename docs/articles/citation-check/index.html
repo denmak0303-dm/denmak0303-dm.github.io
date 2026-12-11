@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AI gave me a source. Does it support the claim? · Denis Makagonov</title>
+  <meta name="description" content="I wrote 26. The source said 13. A study of AI research reports shows how a working link to the right paper can still leave you with the wrong number.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/citation-check/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/citation-check/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/citation-check/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/citation-check/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/citation-check/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/citation-check/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="The AI gave me a source. Does it support the claim? · Denis Makagonov">
+  <meta property="og:description" content="I wrote 26. The source said 13. A study of AI research reports shows how a working link to the right paper can still leave you with the wrong number.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/citation-check/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/citation-check/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/citation-check/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>The AI gave me a source. Does it support the claim?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>I wrote 26 in a thread on X. When I turned that thread into <a class="source" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">an article about hidden prompts</a>, I had to correct the number to 13.</p>
+<p>You can reproduce my mistake in about ten seconds. Open <a class="source" href="https://arxiv.org/html/2604.27202v2#S5.T3">Table 3 of the original study</a>. Find the row for data exfiltration. You’ll see 13 requests, followed by nine asking for system instructions and four asking for secrets.</p>
+<p>Add the three rows and you get 26. The first row is already the total.</p>
+<p>Anyone who checked whether I’d cited a real paper on the right subject could have given me full marks. I’d like my AI research assistant to do a little better than I did.</p>
+<h2>Three questions for one footnote</h2>
+<p>In a <a class="source" href="https://arxiv.org/html/2605.06635v1">May 2026 preprint</a>, Hailey Onweller and colleagues tested 14 models on a set of 130 research questions. They asked an agent to search the web and write reports with sources, then fetched the pages it cited.</p>
+<p>The researchers <a class="source" href="https://arxiv.org/html/2605.06635v1#S3.SS2">paired each citation with the sentences it appeared to support</a>. They checked whether the link opened, whether the page covered the topic and whether it backed up the specific claim. Look at one row of their results.</p>
+<figure class="shares bars"><figcaption>How GPT-5 Mini’s citations scored on three checks</figcaption>
+        <ul><li><span>The link opened</span><span class="score" style="--score:99.3%">99.3%</span></li><li><span>The page covered the topic</span><span class="score" style="--score:87.4%">87.4%</span></li><li><span>The source supported the claim</span><span class="score" style="--score:38.9%">38.9%</span></li></ul><div>The three scores in <a class="source" href="https://arxiv.org/html/2605.06635v1#S4.T1">Table 1</a> are separate checks. The authors report <a class="source" href="https://arxiv.org/html/2605.06635v1#S4.SS2">1,272 attributions</a> for GPT-5 Mini. A single page can be cited for several statements.</div></figure>
+<p>It’s tempting to subtract 38.9% from 100% and say the model got 61.1% of its facts wrong. I’d be making another mistake.</p>
+<h2>What did the judge get to read?</h2>
+<p>A language model <a class="source" href="https://arxiv.org/html/2605.06635v1#S3.SS3">judged the last two questions</a>. On the final check, it gave a zero if the page contradicted the statement, if the evidence was missing or if it couldn’t decide. Those three outcomes call for different edits.</p>
+<p>Imagine a report says a shop opened in Berlin in 2019. The source gives the address and lists the opening hours. I’d keep the address, look for a second source for the year and drop the year if I couldn’t find one.</p>
+<p>There’s also a judgment call in assigning a footnote to a sentence. Put one link at the end of a paragraph and the software can attach it to every preceding sentence in that passage without a citation of its own. I’d want to check those pairings before grading the writer.</p>
+<h2>Would another search have caught my mistake?</h2>
+<p>The team also <a class="source" href="https://arxiv.org/html/2605.06635v1#S4.SS3">varied the maximum number of tool calls</a>. With GPT-5.4, the share that passed the final check went from 78.6% with a limit of two calls to 16.7% with a limit of 150. For Claude Opus 4.6 it went from 80% to 57.9%.</p>
+<p>That leaves a question I care about as a reader. How much useful information did the shorter report leave out? A report can earn a perfect score on the few facts it bothers to cite.</p>
+<p>For my 26, I already had the right paper. I’d ask the agent to show me the row label, the unit and the arithmetic. Then I’d ask what the researchers actually counted. Even with the total corrected, calling those 13 requests “13 leaks” would still be wrong.</p>
+<p>If you could have an agent double-check just one number in your last report, which one would you pick?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>2 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><span aria-current="page">The AI gave me a source. Does it support the claim?</span></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

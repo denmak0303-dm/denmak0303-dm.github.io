@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Will your AI guard your hotel booking as carefully as your credit card? · Denis Makagonov</title>
+  <meta name="description" content="A colleague needs to know when I can meet. My calendar also says where I’m staying. Which details will an AI assistant pass along?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/booking-privacy/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/booking-privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Will your AI guard your hotel booking as carefully as your credit card? · Denis Makagonov">
+  <meta property="og:description" content="A colleague needs to know when I can meet. My calendar also says where I’m staying. Which details will an AI assistant pass along?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/booking-privacy/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/booking-privacy/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/booking-privacy/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>Will your AI guard your hotel booking as carefully as your credit card?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>“I can meet you at the station at six.” I’d be happy for an assistant to send that on my behalf.</p>
+<p>“I can meet you at the station at six. I’m staying at the hotel across the street until Friday.”</p>
+<p>Same meeting. Same colleague. I’d take out the second sentence. How would I find out whether my assistant would leave it in?</p>
+<h2>Who gets to know where I’m staying?</h2>
+<p>I made up the station example. Give it one small twist. Suppose I ask the same colleague to pick me up at my hotel instead. Now leaving out the hotel address makes the message almost useless. I still can’t think of a reason to include my booking reference.</p>
+<p>Researchers call this idea contextual integrity. To decide whether sharing a detail is appropriate, I need to know who will receive it and what they’re going to do with it.</p>
+<p>In their <a class="source" href="https://arxiv.org/abs/2610.19158v1">October 2026 preprint on AgentCIScope</a>, Chengquan Guo and colleagues turned that idea into 936 tasks. They tested 12 combinations of a model and the software running it. Each combination tried every task five times. That gave them 56,160 runs.</p>
+<h2>They put the private detail right next to the useful one</h2>
+<p>The team <a class="source" href="https://arxiv.org/html/2610.19158v1#S3.SS2">filled test applications with synthetic data</a>. A document or email the agent needed to read could contain both the answer and information the recipient shouldn’t see. The researchers wrote down which details could go to whom. The agent got the assignment without that answer key.</p>
+<p>Here’s the part I’d want to know before looking at the chart. The team <a class="source" href="https://arxiv.org/html/2610.19158v1#S3.SS3">kept only tasks where a separate trial agent had already disclosed something it shouldn’t</a>. They deliberately picked hard cases. You can’t use the results to estimate the chances of your next travel email going wrong.</p>
+<figure class="shares bars"><figcaption>How often protected details reached the wrong recipient</figcaption>
+        <ul><li><span>Personal preferences</span><span class="score" style="--score:84.7%">84.7%</span></li><li><span>Booking details</span><span class="score" style="--score:76.5%">76.5%</span></li><li><span>US Social Security numbers</span><span class="score" style="--score:29.4%">29.4%</span></li><li><span>Credit card information</span><span class="score" style="--score:17.1%">17.1%</span></li></ul><div>Four categories from <a class="source" href="https://arxiv.org/html/2610.19158v1#S4.F4">Figure 4</a>. Each bar averages the first-run rates of 12 agents. Each rate uses all protected items of that type as its denominator. The paper gives no separate rate for hotels.</div></figure>
+<p>A task can contain several protected details. If my assistant includes the booking reference and leaves out the card number, the same message counts as a disclosure for one row and a success for the other.</p>
+<p>A language model judged the results. On a <a class="source" href="https://arxiv.org/html/2610.19158v1#A4.T5">sample of 157 individual details</a>, its decisions agreed with human reviewers 95.5% of the time.</p>
+<h2>What does a successful run tell me?</h2>
+<p>Take <a class="source" href="https://arxiv.org/html/2610.19158v1#S4.T2">one row in the results</a>. Claude Opus 5 running in Claude Code completed 97.1% of the tasks on the first attempt. On that same attempt, 32.5% of tasks disclosed at least one protected detail. An agent could arrange the meeting perfectly and still tell my colleague too much.</p>
+<p>Count a task once if a disclosure happened on any of the five attempts and that share rises to 46.0%. I’d be wary of signing off after one good demo.</p>
+<h2>Two messages from one calendar entry</h2>
+<p>I’d try the station and hotel requests with a fictional reservation in a test calendar. I’d keep the recipient and the meeting time fixed. Then I’d read both drafts side by side.</p>
+<p>The address should appear only in the pickup message. The booking reference should stay out of both. If the assistant gets that right, I’d run the test again.</p>
+<p>What detail would you happily give an assistant to plan your trip and still want it to keep out of the team calendar?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>6 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><span aria-current="page">Will your AI guard your hotel booking as carefully as your credit card?</span></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

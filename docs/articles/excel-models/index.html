@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would you trust an AI-generated Excel model with your business? · Denis Makagonov</title>
+  <meta name="description" content="One agent got all 130 answers right and still failed the task. I’d start my own review by moving a single payment from May to June.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/excel-models/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/excel-models/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/excel-models/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/excel-models/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/excel-models/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/excel-models/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Would you trust an AI-generated Excel model with your business? · Denis Makagonov">
+  <meta property="og:description" content="One agent got all 130 answers right and still failed the task. I’d start my own review by moving a single payment from May to June.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/excel-models/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/excel-models/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/excel-models/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>Financial modeling</span><span>3 min read</span></div><h1>Would you trust an AI-generated Excel model with your business?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>If you send me an Excel forecast and give me five minutes to review it, I’d like the freedom to mess up one cell.</p>
+<p>The one with the date your biggest customer has promised to pay.</p>
+<p>I want to know whether we can still make payroll if the money comes in a month late. I also want to see how much work it takes to get the spreadsheet to answer that question.</p>
+<h2>Right on all 130 questions</h2>
+<p>Julian Poeltl and his colleagues gave AI agents <a class="source" href="https://arxiv.org/abs/2610.31711">101 financial modeling tasks</a>. The agents got inputs, instructions and questions. They had to build entire workbooks, down to choosing which assumptions to put where.</p>
+<p>One task, DayMonthYear, called for a ten-year model with daily calculations. A single agent, Fable 5.1 in Cowork, <a class="source" href="https://arxiv.org/html/2610.31711v1#S5.SS2.SSS2.Px1">answered all 130 questions correctly</a>. That’s the file I’d want to open first.</p>
+<p>The researchers failed it. The agent had fixed the dates and the ten-year span in the workbook. The model also broke when they made large but plausible changes to the inputs. That cost it two of the most important checks. The <a class="source" href="https://arxiv.org/html/2610.31711v1#S3.T1">rules allowed one miss</a> at that level, provided the calculations were correct.</p>
+<h2>What did the 16% measure?</h2>
+<p>In the team’s October 2026 preprint, <a class="source" href="https://arxiv.org/html/2610.31711v1#S3.F6">the highest pass rate</a> was 16% across the 101 tasks. GPT-6 Astra in Codex achieved it. You could easily read that as a verdict on how often AI gets the math right in Excel.</p>
+<p>Each workbook faced between 105 and 126 checks. Getting every answer right was compulsory. Reviewers also cared about things like whether you could trace a number back to its source. A separate AI graded much of that work. The researchers <a class="source" href="https://arxiv.org/html/2610.31711v1#S4.SS2">compared its judgments with expert reviews</a> on 12 workbooks.</p>
+<p>When they <a class="source" href="https://arxiv.org/html/2610.31711v1#S5.SS1">looked at calculation accuracy alone</a> on tasks rated medium or harder, the best result was 59%. That’s a different test on a subset of the tasks. The team recorded one attempt per agent per task, so I’d be careful predicting what a second attempt on my spreadsheet would do.</p>
+<h2>Where did the €6,000 go?</h2>
+<p>Here’s my five-minute test. Say we start May with €14,000. A client owes us €20,000 on 5 May. Payroll is €20,000 on 28 May. To keep the arithmetic easy, those are the only two payments in May and June.</p>
+<figure class="comparison">
+      <table class="rates grid sheet"><caption>I change the expected payment date to 5 June</caption>
+        <thead><tr><th scope="col">Cash balance</th><th scope="col">On time</th><th scope="col">A month late</th></tr></thead>
+        <tbody><tr><th scope="row">1 May</th><td>€14,000</td><td>€14,000</td></tr>
+<tr><th scope="row">31 May</th><td>€14,000</td><td>−€6,000</td></tr>
+<tr><th scope="row">30 June</th><td>€14,000</td><td>€14,000</td></tr></tbody>
+      </table><div class="visit-note">My fictional example assumes no other cash flows. A negative balance shows how much money we’d need to cover the gap.</div></figure>
+<p>Check the quarter-end balance and the file looks fine either way. On payday we’re €6,000 short. I’d expect to see the receipt disappear from May, appear once in June and leave the June closing balance exactly where it was.</p>
+<p>I’d work out those three things on paper before opening the file. One agent in the study <a class="source" href="https://arxiv.org/html/2610.31711v1#S5.SS2.SSS2.Px3">used the previous five years’ average as its forecast</a> and then checked whether it lay between the lowest and highest values in those five years. I’d love to know how that check could ever fail.</p>
+<p>I’d use my last minute to put the date back. If I have to repair a formula to get my original numbers back, I’m keeping the file as a draft.</p>
+<p>Which cell would you change first in the spreadsheet your business depends on?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>9 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><span aria-current="page">Would you trust an AI-generated Excel model with your business?</span></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

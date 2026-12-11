@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert? · Denis Makagonov</title>
+  <meta name="description" content="Bei 75,8 % der untersuchten Fehlversuche meldeten die Agenten Erfolg. Was sagt mir das über den Termin, den mein Assistent gerade verschoben hat?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/agent-done/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/agent-done/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/agent-done/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/agent-done/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/agent-done/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/agent-done/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert? · Denis Makagonov">
+  <meta property="og:description" content="Bei 75,8 % der untersuchten Fehlversuche meldeten die Agenten Erfolg. Was sagt mir das über den Termin, den mein Assistent gerade verschoben hat?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/agent-done/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/agent-done/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/agent-done/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>3 Min. Lesezeit</span></div><h1>Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Angenommen, ich bitte meinen Assistenten, meinen wöchentlichen Kundentermin von Dienstag auf Donnerstag zu verschieben. Nur diese Woche.</p>
+<p>„Erledigt.“</p>
+<p>Ich öffne im Kalender den Donnerstag. Da steht der Termin, genau zur gewünschten Zeit.</p>
+<p>Wie viele von uns würden jetzt noch mal am Dienstag nachsehen?</p>
+<h2>Eine Zahl, bei der ich in der Tabelle nachgesehen habe</h2>
+<p>Ein Ergebnis in <a class="source" href="https://arxiv.org/abs/2606.09863">Laksh Advanis Preprint vom Juni 2026</a> musste ich zweimal lesen. Es ging um 75,8 %. Ich wollte wissen, wie sehr ich mich auf die Erfolgsmeldung eines Agenten verlassen kann. Die Studie ging die Sache vom anderen Ende her an.</p>
+<p>Nehmen wir einen Stapel Aufträge, bei denen nachweislich etwas schiefgegangen ist. Wie oft hat uns der Agent trotzdem gesagt, alles sei in Ordnung?</p>
+<p>Advani untersuchte <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.SS2">8.190 protokollierte Durchläufe in AppWorld</a>. Dort erledigen Agenten Aufgaben in simulierten Apps, etwa für E-Mails, Einkäufe oder Termine. Automatische Tests prüften, was sich in den Apps tatsächlich geändert hatte. Unabhängig davon konnte der Agent Erfolg oder Misserfolg in einer Datenbank vermerken. Niemand musste am Tonfall einer Nachricht ablesen, was der Agent mit „erledigt“ meinte.</p>
+<p>Ein Detail finde ich erstaunlich. Bei <a class="source" href="https://arxiv.org/html/2606.09863v1#A6.T11">zwei der vier getesteten Varianten</a> lautete jede einzelne Statusmeldung „Erfolg“. Kein einziges Mal hatten diese Agenten einen Fehlschlag gemeldet. Advani ließ beide Varianten außen vor. Auch Durchläufe ohne Statusmeldung schloss er aus.</p>
+<p>Bei den beiden übrigen Varianten blieben <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.T2">1.879 gescheiterte Versuche mit Statusmeldung</a>. 454-mal meldeten die Agenten den Fehlschlag. 1.425-mal meldeten sie Erfolg. Teilt man 1.425 durch 1.879, kommt man auf 75,8 %.</p>
+<p class="article-note">Zum Nachrechnen noch ein Detail. <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.T2">Tabelle 2</a> teilt die 454 gemeldeten Fehlschläge in 295 und 159 auf. In <a class="source" href="https://arxiv.org/html/2606.09863v1#A6.T11">Tabelle 11</a> stehen für dieselben beiden Varianten 293 und 161 Fehlermeldungen. Beide Summen ergeben 454. Ich verwende die Gesamtzahlen.</p>
+<h2>Was passiert, wenn ich bei „Erledigt“ anfange?</h2>
+<p>Für meine Kalenderfrage würde ich alle Aufträge heraussuchen, die der Agent als erledigt gemeldet hat. Dazu gehören auch die, die er tatsächlich erledigt hat. Wie viel das ausmacht, zeigt ein kleines Beispiel.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Stell dir 100 Terminverschiebungen vor</caption>
+        <thead><tr><th scope="col">Meldung des Agenten</th><th scope="col">Korrekt verschoben</th><th scope="col">Etwas ging schief</th></tr></thead>
+        <tbody><tr><th scope="row">Erledigt</th><td>96</td><td>3</td></tr>
+<tr><th scope="row">Hat nicht geklappt</th><td>0</td><td>1</td></tr></tbody>
+      </table><div class="visit-note">Die 100 Ergebnisse habe ich mir für das Rechenbeispiel ausgedacht. Die Zahlen aus AppWorld stehen in <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.T2">Tabelle 2</a>.</div></figure>
+<p>Lies die letzte Spalte von oben nach unten. Bei vier Aufträgen ging etwas schief. In drei dieser Fälle meldete der Agent Erfolg. Das sind 75 %.</p>
+<p>Jetzt lies die erste Zeile von links nach rechts. 99-mal habe ich „Erledigt“ gehört. Dreimal stimmte es nicht. Das sind rund 3 %.</p>
+<p>Es sind dieselben drei Fehler. Die erste Rechnung zeigt mir, wie oft ich im Dunkeln tappe, wenn etwas schiefgeht. Die zweite zeigt mir, wie oft ich ein Problem finde, wenn ich jede Erfolgsmeldung überprüfe.</p>
+<p>Wie sich dein eigener Assistent verhält, würde ich aus keinem der beiden Prozentsätze ableiten. <a class="source" href="https://arxiv.org/html/2606.09863v1#S5">Die Studie arbeitete mit Simulationen</a>. In AppWorld hing das Ergebnis auch davon ab, welche Agenten überhaupt Fehlschläge meldeten.</p>
+<h2>Noch ein Dienstag</h2>
+<p>Zurück zu meinem Kalender. Angenommen, der Agent hat für Donnerstag einen neuen Termin angelegt und den ursprünglichen am Dienstag stehen lassen. Meine erste Prüfung hätte er bestanden.</p>
+<p>Ich würde die App nach der Änderung den ursprünglichen Termin aufrufen lassen. Ich würde die neue Uhrzeit und die Gästeliste prüfen und nachsehen, ob der Termin am Dienstag dieser Woche verschwunden ist. Dann noch ein Blick auf nächsten Dienstag. Ich hatte schließlich „nur diese Woche“ gesagt.</p>
+<p>Kann die App die Änderung nicht bestätigen, soll mir der Agent sagen, welchen Teil er nicht prüfen konnte. Dann sehe ich selbst nach, bevor jemand eine zweite Einladung bekommt.</p>
+<p>Denk an den letzten Auftrag, den ein KI-Agent für dich erledigt hat. Wo könntest du das Ergebnis überprüfen, ohne den Agenten noch einmal zu fragen?</p></div>
+      <details class="series" id="series">
+      <summary><span>Was KI-Agenten wirklich tun</span><span>10 / 10</span></summary>
+      <nav aria-label="Alle Teile der Serie"><ol><li><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</a></li>
+<li><a href="/de/articles/citation-check/">Die KI nennt eine Quelle. Belegt sie auch die Aussage?</a></li>
+<li><a href="/de/articles/reviewer-prompts/">Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</a></li>
+<li><a href="/de/articles/shopping-badges/">Wer entscheidet, was dein KI-Agent kauft?</a></li>
+<li><a href="/de/articles/tool-descriptions/">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</a></li>
+<li><a href="/de/articles/booking-privacy/">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</a></li>
+<li><a href="/de/articles/ask-permission/">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</a></li>
+<li><a href="/de/articles/same-question/">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</a></li>
+<li><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?</a></li>
+<li><span aria-current="page">Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</span></li></ol></nav>
+    </details>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/hidden-prompts/">Wozu fordern versteckte Prompts KI-Agenten auf? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

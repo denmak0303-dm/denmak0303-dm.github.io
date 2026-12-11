@@ -1,0 +1,127 @@
+{
+  "sources": {
+    "study": "https://arxiv.org/abs/2609.09182",
+    "setup": "https://arxiv.org/html/2609.09182v1#S5",
+    "runs": "https://arxiv.org/html/2609.09182v1#S6.T3",
+    "repeat": "https://arxiv.org/html/2609.09182v1#S6.T6",
+    "finance": "https://arxiv.org/html/2609.09182v1#S6.SS3",
+    "limits": "https://arxiv.org/html/2609.09182v1#S9"
+  },
+  "en": {
+    "title": "Ask the same business question three times. Does AI use the same data?",
+    "description": "Three chats, three identical customer counts. Add last month’s figure and one shows growth, one shows a decline and one shows no change. Which one goes into your report?",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "How many active customers did we have in May?"],
+      ["p", "Imagine I ask my analytics agent in three fresh chats. I get 100, 100 and 100. I’m about to put that number on a slide when someone asks me to add an arrow."],
+      ["p", "Which way should it point?"],
+      ["h2", "One more column"],
+      ["p", "I made up a small example. We sell subscriptions to companies. Some pay for the whole year in January. Some sign in every day during a free trial. A few keep paying long after their last visit."],
+      ["grid", {
+        "caption": "Three ways to count active companies",
+        "compare": "Compare May with April",
+        "head": ["What counted", "April", "May"],
+        "rows": [
+          ["At least one sign-in", "80", "100"],
+          ["At least one payment", "125", "100"],
+          ["Paid subscription at month-end", "100", "100"]
+        ],
+        "note": "Fictional data. Each company counts at most once per row per month. A company can appear in several rows."
+      }],
+      ["p", "If the agent checked sign-ins, I’d draw an arrow up. We had 25% more companies logging in. If it looked at payments, I’d draw an arrow down. We had 20% fewer companies paying us. If it checked subscriptions, I can put the pen away."],
+      ["p", "All three queries could run perfectly. The May column alone gives me no clue which one ran."],
+      ["h2", "What changed in 41 out of 50 questions?"],
+      ["p", "Teja Venkat Kolli and his co-authors [studied an internal analytics agent][study] at a large online marketplace. They could see the tables it inspected, the queries it ran, the results it got back and the answer it gave the user."],
+      ["p", "They took [ten questions from each of five business areas][setup]. They ran each question three times with a setup they called Fast and three times with another called Reasoning. Same tools, same prompt template. That gave them 300 records of what the agent actually did."],
+      ["p", "Reasoning looked promising. In [73% of its runs][runs] it answered using real data, compared with 21% for Fast. I’d be tempted to switch."],
+      ["p", "Then I got to [Table 6][repeat]. For 41 of the 50 questions, Reasoning changed the set of tables it used or the way it interpreted the query across the three attempts. For another eight, the values varied. The researchers classified one question as stable."],
+      ["p", "Those 41 are questions, each counted once. We still don’t know how many answers were wrong. Two tables can hold equivalent data, and an agent can pick the wrong table three times in a row."],
+      ["h2", "Close enough for the headline"],
+      ["p", "For the ten finance questions, the team had detailed answers prepared and reviewed by people who knew the business. In [one year-over-year comparison][finance], the agent got first-quarter revenue within about 0.3% of the reference figures."],
+      ["p", "It used a different table from the one finance specified. It also skipped the split into number of projects and revenue per project. If I’m deciding whether to go after more projects or revisit our pricing, that split is the reason I asked."],
+      ["p", "The [authors of the preprint][limits] had access to one company’s system. Three attempts can expose a difference. They’re too few to say how often it will happen."],
+      ["h2", "Two customers I’d put in the test"],
+      ["p", "I’d add a company that paid for the year in January and never signed in during May, and a trial customer who signed in every day. Then I’d ask the person who owns the report which of the two belongs in May’s count."],
+      ["p", "I’d rerun the question against a fixed copy of the data and check which company IDs the query included. Even if I get 100 every time, I’ll know whether one customer quietly took the other’s place."],
+      ["p", "If I opened your monthly report, which two customers would you use to show me what “active” means?"]
+    ]
+  },
+  "de": {
+    "title": "Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?",
+    "description": "In drei Chats zählt die KI gleich viele Kunden. Mit dem Vormonat im Vergleich ergibt sich mal ein Plus, mal ein Minus, mal keine Veränderung. Was kommt in deinen Bericht?",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "Wie viele aktive Kunden hatten wir im Mai?"],
+      ["p", "Stell dir vor, ich frage meinen KI-Agenten in drei neuen Chats. Die Antworten lauten 100, 100 und 100. Ich will die Zahl gerade auf eine Folie setzen, da bittet mich jemand, noch einen Pfeil danebenzusetzen."],
+      ["p", "In welche Richtung soll er zeigen?"],
+      ["h2", "Eine Spalte mehr"],
+      ["p", "Ich habe mir ein kleines Beispiel ausgedacht. Wir verkaufen Abos an Firmen. Manche bezahlen im Januar gleich fürs ganze Jahr. Andere melden sich in der kostenlosen Testphase jeden Tag an. Ein paar zahlen noch lange nach ihrem letzten Besuch weiter."],
+      ["grid", {
+        "caption": "Drei Möglichkeiten, aktive Firmen zu zählen",
+        "compare": "Mai mit April vergleichen",
+        "head": ["Kriterium", "April", "Mai"],
+        "rows": [
+          ["Mindestens eine Anmeldung", "80", "100"],
+          ["Mindestens eine Zahlung", "125", "100"],
+          ["Bezahltes Abo am Monatsende", "100", "100"]
+        ],
+        "note": "Fiktive Daten. Pro Zeile und Monat zählt jede Firma höchstens einmal. Sie kann in mehreren Zeilen vorkommen."
+      }],
+      ["p", "Hat der Agent die Anmeldungen geprüft, zeichne ich einen Pfeil nach oben. Es haben sich 25 % mehr Firmen angemeldet. Hat er sich die Zahlungen angesehen, zeigt der Pfeil nach unten. 20 % weniger Firmen haben uns Geld überwiesen. Bei den Abos kann ich den Stift weglegen."],
+      ["p", "Alle drei Abfragen können einwandfrei laufen. An der Spalte für Mai erkenne ich beim besten Willen nicht, welche es war."],
+      ["h2", "Was änderte sich bei 41 von 50 Fragen?"],
+      ["p", "Teja Venkat Kolli und sein Team haben bei einem großen Online-Marktplatz [einen internen KI-Agenten für Datenanalysen untersucht][study]. Sie konnten sehen, welche Tabellen er sich anschaute, welche Abfragen er ausführte, welche Ergebnisse er bekam und was er schließlich antwortete."],
+      ["p", "Das Team wählte [je zehn Fragen aus fünf Geschäftsbereichen][setup]. Jede Frage stellten die Forscher dreimal in der Konfiguration Fast und dreimal in der Konfiguration Reasoning. Die Werkzeuge und die Vorlage für den Prompt blieben gleich. Am Ende hatten sie 300 Protokolle, in denen sie jeden Schritt nachvollziehen konnten."],
+      ["p", "Reasoning sah vielversprechend aus. In [73 % der Durchläufe][runs] lieferte der Agent eine Antwort auf Basis echter Daten. Bei Fast waren es 21 %. Ich wäre versucht, zu wechseln."],
+      ["p", "Dann kam ich zu [Tabelle 6][repeat]. Bei 41 der 50 Fragen griff Reasoning im Lauf der drei Versuche auf unterschiedliche Kombinationen von Tabellen zurück oder legte die Abfrage anders aus. Bei weiteren acht schwankten die Zahlen. Eine einzige Frage stufte das Team als stabil ein."],
+      ["p", "Jede der 41 Fragen zählt genau einmal. Wie viele Antworten falsch waren, wissen wir damit noch nicht. Zwei Tabellen können gleichwertige Daten enthalten. Und ein Agent kann dreimal hintereinander dieselbe falsche Tabelle wählen."],
+      ["h2", "Für die Überschrift reicht’s"],
+      ["p", "Für die zehn Finanzfragen hatten Fachleute aus dem Unternehmen ausführliche Musterantworten erstellt und gegengeprüft. Bei [einem Vergleich mit dem Vorjahr][finance] wichen die Umsatzzahlen für das erste Quartal nur um rund 0,3 % von den Referenzwerten ab."],
+      ["p", "Der Agent hatte eine andere Tabelle verwendet als die von der Finanzabteilung vorgegebene. Außerdem fehlte die Aufschlüsselung nach Anzahl der Projekte und Umsatz pro Projekt. Wenn ich entscheiden will, ob wir mehr Projekte gewinnen oder unsere Preise überprüfen sollten, frage ich genau deshalb nach."],
+      ["p", "Die [Autoren des Preprints][limits] hatten Einblick in das System eines einzigen Unternehmens. Drei Versuche können einen Unterschied aufdecken. Wie oft er auftritt, lässt sich daraus kaum abschätzen."],
+      ["h2", "Zwei Kunden für meinen Test"],
+      ["p", "Ich würde zwei Firmen in die Testdaten aufnehmen. Die eine hat im Januar fürs ganze Jahr bezahlt und sich im Mai kein einziges Mal angemeldet. Die andere nutzt täglich das Probeabo. Dann würde ich die Person, die den Bericht verantwortet, fragen, welche der beiden Firmen im Mai mitzählt."],
+      ["p", "Ich würde die Frage mit demselben Datenstand mehrmals stellen und in den Abfrageergebnissen die Kundennummern prüfen. Selbst wenn jedes Mal 100 herauskommt, sehe ich, ob ein Kunde unbemerkt an die Stelle des anderen getreten ist."],
+      ["p", "Wenn ich deinen Monatsbericht aufschlage, an welchen zwei Kunden würdest du mir erklären, was „aktiv“ heißt?"]
+    ]
+  },
+  "ru": {
+    "title": "Задайте ИИ один и тот же вопрос о бизнесе трижды. По каким данным он ответит?",
+    "description": "В трёх чатах ИИ насчитал одинаковое число клиентов. Добавляем прошлый месяц и получаем то рост, то спад, то вообще никаких изменений. Что пойдёт в отчёт?",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "Сколько активных клиентов у нас было в мае?"],
+      ["p", "Допустим, я задаю этот вопрос своему ИИ-аналитику в трёх новых чатах. Получаю 100, 100 и 100. Уже собираюсь поставить эту цифру на слайд, и тут меня просят добавить рядом стрелку."],
+      ["p", "Куда её направить?"],
+      ["h2", "Ещё один столбец"],
+      ["p", "Я придумал простой пример. Мы продаём подписки компаниям. Одни платят в январе сразу за год. Другие каждый день заходят в сервис, пока идёт бесплатный пробный период. А кто-то давно перестал заходить, но продолжает платить."],
+      ["grid", {
+        "caption": "Три способа посчитать активные компании",
+        "compare": "Сравнить май с апрелем",
+        "head": ["Критерий", "Апрель", "Май"],
+        "rows": [
+          ["Хотя бы один вход в сервис", "80", "100"],
+          ["Хотя бы один платёж", "125", "100"],
+          ["Оплаченная подписка на конец месяца", "100", "100"]
+        ],
+        "note": "Данные вымышленные. В каждой строке за месяц компанию учитываем только один раз. Одна компания может попасть в несколько строк."
+      }],
+      ["p", "Если агент посмотрел, кто заходил в сервис, рисую стрелку вверх. Мы выросли на 25 %. Если проверил платежи, стрелка вниз. Падение на 20 %. Если считал подписки, ручку можно отложить."],
+      ["p", "Все три запроса могут отработать без единой ошибки. По одному столбцу за май я ни за что не угадаю, какой из них выполнил агент."],
+      ["h2", "Что изменилось в 41 вопросе из 50?"],
+      ["p", "Теджа Венкат Колли и его коллеги [изучили работу внутреннего ИИ-аналитика][study] крупного маркетплейса. Они видели, какие таблицы открывал агент, какие запросы выполнял, какие результаты получал и что в итоге отвечал пользователю."],
+      ["p", "Исследователи взяли [по десять вопросов из пяти направлений бизнеса][setup]. Каждый задали три раза в конфигурации Fast и ещё три в конфигурации Reasoning. Набор инструментов и шаблон промпта оставили одинаковыми. Получили 300 записей, по которым можно восстановить каждый шаг агента."],
+      ["p", "Поначалу мне захотелось сразу перейти на Reasoning. В [73 % запусков][runs] агент давал ответ на основе реальных данных. У Fast таких запусков было 21 %."],
+      ["p", "А потом я дошёл до [таблицы 6][repeat]. В 41 вопросе из 50 за три попытки Reasoning менял набор таблиц или по-разному трактовал запрос. Ещё в восьми случаях расходились значения. Стабильным исследователи признали результат по одному вопросу."],
+      ["p", "Здесь считали вопросы, каждый ровно один раз. Сколько было неправильных ответов, мы по-прежнему не знаем. Две таблицы могут содержать равноценные данные. А можно трижды подряд выбрать одну и ту же неподходящую таблицу."],
+      ["h2", "Для заголовка хватит"],
+      ["p", "По десяти вопросам о финансах специалисты компании подготовили и перепроверили подробные эталонные ответы. В [одном из сравнений с прошлым годом][finance] выручка за первый квартал у агента отличалась от эталона всего примерно на 0,3 %."],
+      ["p", "Агент взял другую таблицу, хотя финансовый отдел указал, какой пользоваться. И не показал отдельно количество проектов и выручку на проект. Если я решаю, искать ли нам больше проектов или пересмотреть цены, я ради этой разбивки и задавал вопрос."],
+      ["p", "[Авторы препринта][limits] изучали систему одной компании. За три попытки можно заметить расхождение. Надёжно оценить, как часто оно возникает, по трём попыткам сложно."],
+      ["h2", "Два клиента для моего теста"],
+      ["p", "Я бы добавил в тестовые данные две компании. Одна в январе заплатила за год и за весь май ни разу не зашла в сервис. Другая каждый день пользуется бесплатной пробной версией. А потом спросил бы у человека, который отвечает за отчёт, кого из них считать активным в мае."],
+      ["p", "Я бы несколько раз задал один и тот же вопрос на неизменной копии данных и проверил, какие идентификаторы компаний попали в выборку. Даже если каждый раз получу 100, я увижу, не занял ли один клиент место другого."],
+      ["p", "Если я открою ваш ежемесячный отчёт, на примере каких двух клиентов вы объясните мне, что значит «активный»?"]
+    ]
+  }
+}

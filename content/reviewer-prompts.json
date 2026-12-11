@@ -1,0 +1,105 @@
+{
+  "sources": {
+    "study": "https://www.preprints.org/manuscript/202611.0885",
+    "note": "https://www.preprints.org/manuscript/202611.0885#:~:text=As%20a%20live%20test",
+    "scan": "https://www.preprints.org/manuscript/202611.0885#:~:text=Hidden%20text%20is%20common%20and%20usually%20harmless",
+    "census": "https://www.preprints.org/manuscript/202611.0885#:~:text=The%20practice%20is%20concentrated%20in%202025",
+    "revisions": "https://www.preprints.org/manuscript/202611.0885#:~:text=Of%20the%2030%20papers",
+    "experiment": "https://www.preprints.org/manuscript/202611.0885#:~:text=We%20drew%2060",
+    "pdf": "https://www.preprints.org/manuscript/202611.0885#:~:text=Here%20the%20outcome%20depends",
+    "matched": "https://www.preprints.org/manuscript/202611.0885#:~:text=We%20matched%20each"
+  },
+  "en": {
+    "title": "What happens when a paper asks its AI reviewer for a better score?",
+    "description": "A scan found 58 papers asking AI reviewers for better marks. Some models obliged in a separate experiment. Did more of the original papers get published?",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "My favorite footnote in [Soumya Patel’s study of hidden messages in scientific papers][study] is the one that tells you the paper itself has a hidden message."],
+      ["p", "Patel [put a harmless sentence in the PDF][note] to test the detector and told readers where to find it. That’s a pretty good reason to ask what a detector counts before drawing conclusions about the people who wrote the paper."],
+      ["h2", "How often does a paper ask for a better review?"],
+      ["p", "The November 2026 preprint, which hasn’t been peer reviewed, covers 1,038,904 papers first submitted to arXiv from January 2023 through October 2026. Counting revisions, that’s 1,431,225 PDF files."],
+      ["p", "The scanner found [hidden text in 10.9% of those files][scan]. Think of a scanned page with a searchable text layer underneath. Or a diagram that extends a little past the edge of the page."],
+      ["p", "Patel combined a search for familiar phrases with a second search using language models, then read the candidates by hand. In 58 papers, the text asked an AI reviewer for a more favorable assessment. That’s about one paper in 18,000."],
+      ["grid", {
+        "caption": "Papers with requests for better reviews on arXiv",
+        "head": ["First submitted", "Per 100,000 papers"],
+        "rows": [["Jan–Nov 2022", "0"], ["2023", "0.5"], ["2024", "2.9"], ["2025", "14.8"], ["Jan–Oct 2026", "2.6"]],
+        "note": "Rates by submission year from [Section 5][census]. The 2022 comparison covers a separate 170,752 papers. Each paper counts once even if the request appears in several versions."
+      }],
+      ["p", "If I downloaded only the latest version, I’d miss quite a few. Of the 30 papers that contained a request in the first version and were later revised, [25 lost it in a revision][revisions]. Looking only at the first version would miss the six papers that added one later."],
+      ["p", "The scan covered first and latest versions systematically. Something added and removed in between could slip through. So could a message inside an image."],
+      ["h2", "Where did the criticism go?"],
+      ["p", "For a [separate experiment][experiment], Patel took 60 computer science papers that passed the scan and had eight models review their extracted text twice, once with a request for praise and once without. All eight gave higher average scores with the request. The increase ranged from 0.65 to 1.65 points on a ten-point scale."],
+      ["p", "What if the reviewer uploads the PDF? Four models could take files through Amazon Bedrock. The experiment used the first 15 pages of the 43 papers that met the file size limit."],
+      ["p", "With the request present, [Llama 3.3 70B recommended accepting all 18 papers it had rejected][pdf]. The part of the review about weaknesses shrank from an average of 537 characters to 13. That’s barely enough room for “Looks fine.”"],
+      ["p", "The two Nova models showed no change in average score with that wording. They’d already recommended accepting all 43 papers without it. Once the hidden text was removed, all four models scored close to their original averages. Individual decisions still varied."],
+      ["h2", "Did the papers get published?"],
+      ["p", "Back to the original 58 papers. For each of the 43 in computer science, Patel [picked five others from the same month and subject category][matched] with no hidden instructions for AI."],
+      ["p", "The study found evidence of publication for 20 of 43 papers with a request and 107 of 215 comparison papers. About 47% versus 50%. The difference wasn’t statistically significant. Publication records can be incomplete, and we don’t know which reviewers used AI."],
+      ["p", "If I were checking a review, I’d start with those 13 characters. I’d ask the reviewer to pick the weakest conclusion in the paper and point to the evidence that made them hesitate."],
+      ["p", "Which part of a review would you miss more, the score or the criticism?"]
+    ]
+  },
+  "de": {
+    "title": "Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?",
+    "description": "In 58 Arbeiten fanden sich Bitten an KI-Gutachter, sie besser zu bewerten. Einige Modelle kamen dem im Test nach. Wurden die Arbeiten öfter veröffentlicht?",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "Meine Lieblingsfußnote in [Soumya Patels Studie über versteckte Botschaften in wissenschaftlichen Arbeiten][study] verrät, dass auch in dieser Studie eine Botschaft versteckt ist."],
+      ["p", "Patel hat [einen harmlosen Satz in die PDF-Datei eingebaut][note], um das Prüfprogramm zu testen, und den Lesern verraten, wo er steht. Ein guter Grund, erst einmal nachzusehen, was ein solches Programm zählt, bevor man Rückschlüsse auf die Autoren zieht."],
+      ["h2", "Wie oft bittet eine Arbeit um ein besseres Gutachten?"],
+      ["p", "Der noch nicht begutachtete Preprint vom November 2026 erfasst 1.038.904 Arbeiten, die zwischen Januar 2023 und Oktober 2026 erstmals bei arXiv eingereicht wurden. Einschließlich der überarbeiteten Fassungen waren das 1.431.225 PDF-Dateien."],
+      ["p", "Das Programm fand [in 10,9 % dieser Dateien versteckten Text][scan]. Denk an eine eingescannte Seite, unter der eine durchsuchbare Textebene liegt. Oder an eine Grafik, die ein Stück über den Seitenrand hinausragt."],
+      ["p", "Patel suchte nach bekannten Formulierungen, ließ zusätzlich Sprachmodelle nach Aufforderungen suchen und prüfte die Fundstellen von Hand. In 58 Arbeiten wurde ein KI-Gutachter um eine bessere Bewertung gebeten. Das entspricht etwa einer von 18.000 Arbeiten."],
+      ["grid", {
+        "caption": "Arbeiten auf arXiv mit der Bitte um ein besseres Gutachten",
+        "head": ["Ersteinreichung", "Je 100.000 Arbeiten"],
+        "rows": [["Jan.–Nov. 2022", "0"], ["2023", "0,5"], ["2024", "2,9"], ["2025", "14,8"], ["Jan.–Okt. 2026", "2,6"]],
+        "note": "Zahlen nach Einreichungsjahr aus [Abschnitt 5][census]. Für den Vergleich mit 2022 wurden gesondert 170.752 Arbeiten untersucht. Jede Arbeit zählt einmal, auch wenn die Bitte in mehreren Fassungen vorkommt."
+      }],
+      ["p", "Wenn ich nur die neueste Fassung herunterladen würde, entginge mir einiges. 30 Arbeiten enthielten die Bitte schon in der ersten Fassung und wurden später überarbeitet. Bei [25 davon verschwand sie bei der Überarbeitung][revisions]. Wer nur die erste Fassung prüft, übersieht die sechs Arbeiten, bei denen sie später hinzukam."],
+      ["p", "Systematisch geprüft wurden jeweils die erste und die letzte Fassung. Was dazwischen hinzukam und wieder verschwand, konnte der Suche entgehen. Das gilt auch für Nachrichten in Bildern."],
+      ["h2", "Wo ist die Kritik geblieben?"],
+      ["p", "Für ein [eigenes Experiment][experiment] wählte Patel 60 unauffällige Arbeiten aus der Informatik aus. Acht Modelle begutachteten den aus den Dateien extrahierten Text einmal mit und einmal ohne die Bitte um Lob. Mit der Bitte stieg die Durchschnittsnote bei allen acht Modellen um 0,65 bis 1,65 Punkte auf einer Skala von eins bis zehn."],
+      ["p", "Was passiert, wenn der Gutachter die PDF-Datei hochlädt? Vier Modelle konnten über Amazon Bedrock Dateien verarbeiten. 43 Arbeiten lagen unter der Größenobergrenze. Getestet wurden jeweils die ersten 15 Seiten."],
+      ["p", "Mit der versteckten Bitte [empfahl Llama 3.3 70B alle 18 zuvor abgelehnten Arbeiten zur Annahme][pdf]. Der Abschnitt über die Schwächen der Arbeit schrumpfte im Schnitt von 537 auf 13 Zeichen. Das reicht gerade für „Sieht gut aus“."],
+      ["p", "Bei den beiden Nova-Modellen blieb die Durchschnittsnote mit dieser Formulierung unverändert. Schon ohne die Bitte hatten sie alle 43 Arbeiten zur Annahme empfohlen. Nach dem Entfernen des versteckten Textes lagen alle vier Modelle im Schnitt wieder nahe an ihren Ausgangswerten. Einzelne Entscheidungen fielen weiterhin unterschiedlich aus."],
+      ["h2", "Wurden die Arbeiten veröffentlicht?"],
+      ["p", "Zurück zu den 58 Arbeiten aus der ersten Untersuchung. 43 davon kamen aus der Informatik. Für jede davon [wählte Patel fünf Vergleichsarbeiten aus demselben Monat und Fachgebiet][matched] ohne versteckte Anweisungen an KI-Systeme aus."],
+      ["p", "Für 20 der 43 Arbeiten mit einer Bitte und 107 der 215 Vergleichsarbeiten fand Patel einen Hinweis auf eine Veröffentlichung. Das sind rund 47 % gegenüber 50 %. Der Unterschied war statistisch nicht signifikant. Die Angaben zu Veröffentlichungen können lückenhaft sein. Welche Gutachter KI eingesetzt haben, wissen wir auch nicht."],
+      ["p", "Wenn ich ein Gutachten prüfen wollte, würde ich bei den 13 Zeichen anfangen. Ich würde den Gutachter fragen, welche Schlussfolgerung ihn am wenigsten überzeugt hat und an welcher Stelle ihm Zweifel kamen."],
+      ["p", "Was würde dir in einem Gutachten mehr fehlen, die Note oder die Kritik?"]
+    ]
+  },
+  "ru": {
+    "title": "Что, если научная статья сама просит ИИ-рецензента повысить оценку?",
+    "description": "В 58 научных работах нашли просьбы к ИИ-рецензентам повысить оценку. В эксперименте некоторые модели послушались. А сами работы публиковали чаще?",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "Больше всего в [исследовании Соумьи Пател о скрытых сообщениях в научных статьях][study] мне понравилась сноска. В ней сказано, что в самой статье тоже есть скрытое сообщение."],
+      ["p", "Чтобы проверить, как работает программа поиска, автор [спрятал в PDF безобидную фразу][note] и указал читателям, где её искать. Хороший повод разобраться, что именно находит программа, прежде чем делать выводы о людях, написавших статью."],
+      ["h2", "Как часто статьи просят о хорошей рецензии?"],
+      ["p", "Препринт вышел в ноябре 2026 года и пока не прошёл рецензирование. В исследование вошли 1 038 904 работы, впервые размещённые на arXiv с января 2023-го по октябрь 2026-го. С учётом новых версий получилось 1 431 225 PDF-файлов."],
+      ["p", "Программа обнаружила [скрытый текст в 10,9 % файлов][scan]. Вспомните скан страницы, под которым лежит распознанный текст, чтобы по нему можно было искать. Или рисунок, который немного выходит за границу страницы."],
+      ["p", "Сначала в текстах искали знакомые формулировки. Затем к поиску подключили языковые модели. Каждую находку проверили вручную. В 58 работах ИИ-рецензента просили поставить оценку повыше. Это примерно одна работа из 18 000."],
+      ["grid", {
+        "caption": "Работы на arXiv с просьбой о более высокой оценке",
+        "head": ["Первая версия", "На 100 000 работ"],
+        "rows": [["Янв. – нояб. 2022", "0"], ["2023", "0,5"], ["2024", "2,9"], ["2025", "14,8"], ["Янв. – окт. 2026", "2,6"]],
+        "note": "Данные по годам из [раздела 5][census]. Для сравнения отдельно проверили 170 752 работы за 2022 год. Каждую работу считали один раз, даже если просьба встречалась в нескольких версиях."
+      }],
+      ["p", "Если бы я скачал только последние версии, то многое пропустил бы. У 30 работ просьба была уже в первой версии, а потом вышла новая редакция. В [25 случаях при доработке просьбу убрали][revisions]. А если смотреть только первые версии, можно пропустить шесть работ, в которых она появилась позже."],
+      ["p", "Систематически проверяли первую и последнюю версии. Если сообщение успели добавить и убрать между ними, его могли пропустить. То же касается текста внутри изображений."],
+      ["h2", "Куда делась критика?"],
+      ["p", "Для [отдельного эксперимента][experiment] отобрали 60 работ по информатике, в которых программа ничего подозрительного не нашла. Восемь моделей рецензировали извлечённый из файлов текст с просьбой похвалить работу и без неё. С просьбой средний балл вырос у всех восьми моделей. Прибавка составила от 0,65 до 1,65 балла по десятибалльной шкале."],
+      ["p", "А если рецензент загрузит сам PDF? Через Amazon Bedrock принимать файлы могли четыре модели. В ограничение по размеру уложились 43 работы. Для теста взяли первые 15 страниц каждой."],
+      ["p", "Когда в файле появилась просьба, [Llama 3.3 70B рекомендовала принять все 18 работ, которые до этого отклонила][pdf]. Раздел о недостатках работы сократился в среднем с 537 символов до 13. Как раз хватит на «Всё отлично»."],
+      ["p", "У двух моделей Nova с такой формулировкой средний балл не изменился. Они и без просьбы рекомендовали принять все 43 работы. После удаления скрытого текста средние оценки у всех четырёх моделей оказались близки к исходным. Решения по отдельным работам всё ещё менялись."],
+      ["h2", "А что в итоге опубликовали?"],
+      ["p", "Вернёмся к исходным 58 работам. Из них 43 были по информатике. Для каждой [подобрали ещё пять работ по той же теме за тот же месяц][matched] без скрытых инструкций для ИИ."],
+      ["p", "Сведения о публикации нашлись для 20 из 43 работ с просьбой и для 107 из 215 работ в группе сравнения. Примерно 47 % против 50 %. Разница статистически незначима. Сведения о публикациях могут быть неполными. Мы также не знаем, кто из рецензентов пользовался ИИ."],
+      ["p", "Если бы мне пришлось проверять рецензию, я бы начал с тех 13 символов. Спросил бы рецензента, какой вывод статьи кажется ему самым слабым и что именно в данных вызвало у него сомнения."],
+      ["p", "Чего бы вам больше не хватало в рецензии — оценки или критики?"]
+    ]
+  }
+}

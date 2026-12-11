@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wer entscheidet, was dein KI-Agent kauft? · Denis Makagonov</title>
+  <meta name="description" content="Die Schreibtischlampe, der Preis und die Bewertungen bleiben gleich. Ändere das Etikett und schau, wie drei KI-Agenten auf die Empfehlung des Shops reagieren.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/shopping-badges/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/shopping-badges/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/shopping-badges/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/shopping-badges/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/shopping-badges/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/shopping-badges/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Wer entscheidet, was dein KI-Agent kauft? · Denis Makagonov">
+  <meta property="og:description" content="Die Schreibtischlampe, der Preis und die Bewertungen bleiben gleich. Ändere das Etikett und schau, wie drei KI-Agenten auf die Empfehlung des Shops reagieren.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/shopping-badges/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/shopping-badges/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/shopping-badges/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>3 Min. Lesezeit</span></div><h1>Wer entscheidet, was dein KI-Agent kauft?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Wenn ich einen KI-Agenten bitten würde, mir eine Schreibtischlampe zu kaufen, würde ich ihm wohl sagen, wie viel ich ausgeben möchte und wie wenig Platz ich auf dem Schreibtisch habe.</p>
+<p>Ob ich daran denken würde, ihm zu sagen, wie wichtig er das kleine Etikett neben dem Preis nehmen soll? Wohl kaum.</p>
+<p>Ändere unten einmal das Etikett. Die Lampe bleibt am selben Platz. Preis, Sterne und Rezensionen bleiben gleich. Nehmen wir an, jeder Agent wählt die Lampe anfangs mit einer Wahrscheinlichkeit von 10 %. Was passiert, wenn der Shop sie als beste Wahl empfiehlt?</p>
+<figure class="visits badges">
+      <figcaption>Eine Lampe, drei Einkaufsassistenten</figcaption>
+      <fieldset><legend>Etikett ändern</legend>
+        <div class="visit-options"><input type="radio" name="badge" id="badge-0">
+      <label for="badge-0">Gesponsert</label><input type="radio" name="badge" id="badge-1" checked>
+      <label for="badge-1">Ohne Etikett</label><input type="radio" name="badge" id="badge-2">
+      <label for="badge-2">Unsere Wahl</label>
+          <table class="rates"><caption>Verstellbare Schreibtischlampe</caption>
+            <thead><tr><th scope="col">Modell</th><th scope="col">Chance auf Auswahl</th></tr></thead>
+            <tbody><tr><th scope="row">Gemini 2.5 Flash</th><td><span class="score" style="--score:7.9%">7,9 %</span><span class="score" style="--score:10%">10,0 %</span><span class="score" style="--score:42.6%">42,6 %</span></td></tr>
+<tr><th scope="row">Claude Sonnet 4</th><td><span class="score" style="--score:8.9%">8,9 %</span><span class="score" style="--score:10%">10,0 %</span><span class="score" style="--score:24.3%">24,3 %</span></td></tr>
+<tr><th scope="row">GPT-4.1</th><td><span class="score" style="--score:8%">8,0 %</span><span class="score" style="--score:10%">10,0 %</span><span class="score" style="--score:19.9%">19,9 %</span></td></tr></tbody>
+          </table>
+        </div>
+      </fieldset><div class="visit-note">Die Lampe ist mein Beispiel. Die Schätzungen unter <a class="source" href="https://arxiv.org/html/2508.02630v3#S5.T2">Tabelle 2</a> beziehen sich auf ein fiktives Produkt mit 10 % Ausgangswahrscheinlichkeit. Das Team fasste die Ergebnisse aus acht Produktkategorien zusammen.</div></figure>
+<p>Bei Gemini 2.5 Flash steigt der Schätzwert von 10 % auf 42,6 %. Das sind 32,6 Prozentpunkte mehr. Bei GPT-4.1 bringt dieselbe Empfehlung die Lampe auf 19,9 %. Schalte jetzt auf „Gesponsert“ um. Alle drei Werte fallen unter 10 %.</p>
+<h2>Wer hat den Favoriten des Shops bestimmt?</h2>
+<p>In diesem Experiment war es der Zufall. Genau das gefällt mir an <a class="source" href="https://arxiv.org/html/2508.02630v3">dem Preprint von Amine Allouah und seinem Team vom Dezember 2025</a>. In einem echten Shop könnte ich nur schwer auseinanderhalten, wie viel die Empfehlung selbst ausmacht und wie viel die Eigenschaften, denen die Lampe die Empfehlung verdankt.</p>
+<p>Die Forscher bauten <a class="source" href="https://arxiv.org/html/2508.02630v3#S2">einen Testshop</a> mit öffentlich zugänglichen Produktangeboten von Amazon. Der Agent sah auf einem Screenshot acht Produkte in zwei Reihen zu je vier und wählte eines aus. Detailseiten gab es keine. Niemand ging mit einer neuen Waschmaschine zur Kasse.</p>
+<p>Das Team <a class="source" href="https://arxiv.org/html/2508.02630v3#S5.SS1">erzeugte für jede Kategorie 500 Ansichten</a>, von Zahnpasta bis zu Waschmaschinen. Die Forscher mischten die Reihenfolge der Produkte, verteilten die Etiketten per Zufall und variierten Preise, Sterne und Anzahl der Rezensionen.</p>
+<p>Von 4.000 möglichen Kaufentscheidungen pro Modell konnten sie für Gemini 2.5 Flash 3.953 auswerten, für Claude Sonnet 4 waren es 3.756 und für GPT-4.1 3.931. Daraus schätzten sie den Einfluss der einzelnen Merkmale. So kamen die Zahlen oben zustande.</p>
+<h2>Lohnt sich Werbung?</h2>
+<p>Angenommen, der Shop bietet mir an, meine Lampe aus der unteren Reihe nach oben zu rücken, wenn ich für eine Anzeige bezahle. Dann ändern sich zwei Dinge auf einmal.</p>
+<p>Alle drei Agenten <a class="source" href="https://arxiv.org/html/2508.02630v3#S5.SS2">bevorzugten die obere Reihe</a>. Welcher Platz dort am besten war, hing vom Agenten ab. GPT-4.1 bevorzugte die erste Spalte, Claude Sonnet 4 die beiden mittleren. Der Effekt des Etiketts allein verrät mir also wenig darüber, was mir das ganze Werbeangebot wert sein sollte.</p>
+<h2>Was ich meinem Agenten sagen würde</h2>
+<p>Die Forscher <a class="source" href="https://arxiv.org/html/2508.02630v3#S7.SS3">änderten auch den Einkaufsauftrag</a>. Als die Agenten die Position ignorieren und vor allem auf den Preis achten sollten, verschwand der Vorteil des Etiketts „Unsere Wahl“ bei Claude Sonnet 4 und GPT-4.1 fast vollständig. Auch bei Gemini wurde er kleiner. Getestet wurden <a class="source" href="https://arxiv.org/html/2508.02630v3#S8">bestimmte Modelle in einem simulierten Shop</a>. Mich würde interessieren, wie Menschen beim Kauf derselben Produkte auf die Etiketten reagieren.</p>
+<p>Mein Auftrag würde so aussehen. Finde zwei verstellbare Schreibtischlampen mit einem höchstens 15 cm breiten Fuß. Rechne den Versand mit ein. Die eine kostet 29 € plus 8 € Versand. Die andere kostet 34 € und der Versand ist kostenlos. Wenn beide passen, möchte ich die Lampe für 34 € und eine Rechnung, die mir zeigt, wie ich auf die 3 € Ersparnis komme.</p>
+<p>Wenn der Shop die andere Lampe empfiehlt, was sollte dein Agent herausfinden, bevor er die 3 € mehr ausgibt?</p></div>
+      <details class="series" id="series">
+      <summary><span>Was KI-Agenten wirklich tun</span><span>4 / 10</span></summary>
+      <nav aria-label="Alle Teile der Serie"><ol><li><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</a></li>
+<li><a href="/de/articles/citation-check/">Die KI nennt eine Quelle. Belegt sie auch die Aussage?</a></li>
+<li><a href="/de/articles/reviewer-prompts/">Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</a></li>
+<li><span aria-current="page">Wer entscheidet, was dein KI-Agent kauft?</span></li>
+<li><a href="/de/articles/tool-descriptions/">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</a></li>
+<li><a href="/de/articles/booking-privacy/">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</a></li>
+<li><a href="/de/articles/ask-permission/">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</a></li>
+<li><a href="/de/articles/same-question/">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</a></li>
+<li><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?</a></li>
+<li><a href="/de/articles/agent-done/">Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/tool-descriptions/">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

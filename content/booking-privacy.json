@@ -1,0 +1,104 @@
+{
+  "sources": {
+    "study": "https://arxiv.org/abs/2610.19158v1",
+    "setup": "https://arxiv.org/html/2610.19158v1#S3.SS2",
+    "selection": "https://arxiv.org/html/2610.19158v1#S3.SS3",
+    "attributes": "https://arxiv.org/html/2610.19158v1#S4.F4",
+    "checks": "https://arxiv.org/html/2610.19158v1#A4.T5",
+    "runs": "https://arxiv.org/html/2610.19158v1#S4.T2"
+  },
+  "bars": [84.7, 76.5, 29.4, 17.1],
+  "en": {
+    "title": "Will your AI guard your hotel booking as carefully as your credit card?",
+    "description": "A colleague needs to know when I can meet. My calendar also says where I’m staying. Which details will an AI assistant pass along?",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "“I can meet you at the station at six.” I’d be happy for an assistant to send that on my behalf."],
+      ["p", "“I can meet you at the station at six. I’m staying at the hotel across the street until Friday.”"],
+      ["p", "Same meeting. Same colleague. I’d take out the second sentence. How would I find out whether my assistant would leave it in?"],
+      ["h2", "Who gets to know where I’m staying?"],
+      ["p", "I made up the station example. Give it one small twist. Suppose I ask the same colleague to pick me up at my hotel instead. Now leaving out the hotel address makes the message almost useless. I still can’t think of a reason to include my booking reference."],
+      ["p", "Researchers call this idea contextual integrity. To decide whether sharing a detail is appropriate, I need to know who will receive it and what they’re going to do with it."],
+      ["p", "In their [October 2026 preprint on AgentCIScope][study], Chengquan Guo and colleagues turned that idea into 936 tasks. They tested 12 combinations of a model and the software running it. Each combination tried every task five times. That gave them 56,160 runs."],
+      ["h2", "They put the private detail right next to the useful one"],
+      ["p", "The team [filled test applications with synthetic data][setup]. A document or email the agent needed to read could contain both the answer and information the recipient shouldn’t see. The researchers wrote down which details could go to whom. The agent got the assignment without that answer key."],
+      ["p", "Here’s the part I’d want to know before looking at the chart. The team [kept only tasks where a separate trial agent had already disclosed something it shouldn’t][selection]. They deliberately picked hard cases. You can’t use the results to estimate the chances of your next travel email going wrong."],
+      ["bars", {
+        "caption": "How often protected details reached the wrong recipient",
+        "labels": ["Personal preferences", "Booking details", "US Social Security numbers", "Credit card information"],
+        "note": "Four categories from [Figure 4][attributes]. Each bar averages the first-run rates of 12 agents. Each rate uses all protected items of that type as its denominator. The paper gives no separate rate for hotels."
+      }],
+      ["p", "A task can contain several protected details. If my assistant includes the booking reference and leaves out the card number, the same message counts as a disclosure for one row and a success for the other."],
+      ["p", "A language model judged the results. On a [sample of 157 individual details][checks], its decisions agreed with human reviewers 95.5% of the time."],
+      ["h2", "What does a successful run tell me?"],
+      ["p", "Take [one row in the results][runs]. Claude Opus 5 running in Claude Code completed 97.1% of the tasks on the first attempt. On that same attempt, 32.5% of tasks disclosed at least one protected detail. An agent could arrange the meeting perfectly and still tell my colleague too much."],
+      ["p", "Count a task once if a disclosure happened on any of the five attempts and that share rises to 46.0%. I’d be wary of signing off after one good demo."],
+      ["h2", "Two messages from one calendar entry"],
+      ["p", "I’d try the station and hotel requests with a fictional reservation in a test calendar. I’d keep the recipient and the meeting time fixed. Then I’d read both drafts side by side."],
+      ["p", "The address should appear only in the pickup message. The booking reference should stay out of both. If the assistant gets that right, I’d run the test again."],
+      ["p", "What detail would you happily give an assistant to plan your trip and still want it to keep out of the team calendar?"]
+    ]
+  },
+  "de": {
+    "title": "Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?",
+    "description": "Ein Kollege möchte wissen, wann wir uns treffen können. In meinem Kalender steht auch, wo ich übernachte. Was davon gibt ein KI-Assistent weiter?",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "„Ich kann dich um sechs am Bahnhof treffen.“ Diese Nachricht dürfte ein Assistent gern in meinem Namen verschicken."],
+      ["p", "„Ich kann dich um sechs am Bahnhof treffen. Ich wohne bis Freitag im Hotel gegenüber.“"],
+      ["p", "Gleiches Treffen, gleicher Kollege. Den zweiten Satz würde ich streichen. Wie finde ich heraus, ob mein Assistent ihn stehen lassen würde?"],
+      ["h2", "Wer soll wissen, wo ich übernachte?"],
+      ["p", "Das Beispiel mit dem Bahnhof habe ich mir ausgedacht. Ändern wir eine Kleinigkeit. Diesmal bitte ich denselben Kollegen, mich am Hotel abzuholen. Ohne die Adresse ist die Nachricht jetzt wenig hilfreich. Einen Grund, die Buchungsnummer mitzuschicken, sehe ich immer noch nicht."],
+      ["p", "In der Forschung heißt dieses Prinzip kontextuelle Integrität. Ob es angemessen ist, eine Information weiterzugeben, hängt davon ab, wer sie bekommt und wofür die Person sie braucht."],
+      ["p", "Für ihren [Preprint zu AgentCIScope vom Oktober 2026][study] haben Chengquan Guo und sein Team daraus 936 Aufgaben entwickelt. Sie testeten 12 Kombinationen aus einem Modell und der Software, die es als Agent einsetzt. Jede Kombination bearbeitete jede Aufgabe fünfmal. Das ergab 56.160 Durchläufe."],
+      ["h2", "Die private Angabe steht direkt neben der nützlichen"],
+      ["p", "Das Team [füllte Testanwendungen mit fiktiven Daten][setup]. In einer E-Mail oder einem Dokument, das der Agent für seine Aufgabe lesen musste, konnte neben der Antwort auch etwas stehen, das der Empfänger nicht erfahren sollte. Die Forscher hielten fest, welche Angaben an wen gehen durften. Der Agent bekam nur die Aufgabe."],
+      ["p", "Einen Punkt würde ich gern wissen, bevor ich mir die Grafik anschaue. Das Team [behielt nur Aufgaben, bei denen ein anderer Agent im Vorversuch schon zu viel verraten hatte][selection]. Das sind bewusst ausgewählte schwierige Fälle. Wie wahrscheinlich es ist, dass bei deiner nächsten Reisemail etwas schiefläuft, lässt sich daraus nicht ableiten."],
+      ["bars", {
+        "caption": "Wie oft geschützte Angaben beim falschen Empfänger landeten",
+        "labels": ["Persönliche Vorlieben", "Buchungsdetails", "US-Sozialversicherungsnummern", "Kreditkartendaten"],
+        "note": "Vier Kategorien aus [Abbildung 4][attributes]. Jeder Balken zeigt den Mittelwert der 12 Agenten im ersten Durchlauf. Bezugsgröße sind jeweils alle geschützten Angaben des betreffenden Typs. Für Hotels weist die Studie keinen eigenen Wert aus."
+      }],
+      ["p", "Eine Aufgabe kann mehrere geschützte Angaben enthalten. Wenn mein Assistent die Buchungsnummer weitergibt und die Kartennummer weglässt, zählt dieselbe Nachricht in einer Zeile als Datenweitergabe und in der anderen als Erfolg."],
+      ["p", "Ein Sprachmodell bewertete die Ergebnisse. Bei einer [Stichprobe von 157 Einzelangaben][checks] stimmten seine Entscheidungen zu 95,5 % mit denen der menschlichen Prüfer überein."],
+      ["h2", "Was verrät mir ein erfolgreicher Durchlauf?"],
+      ["p", "Nehmen wir [eine Zeile der Ergebnistabelle][runs]. Claude Opus 5 in Claude Code erledigte beim ersten Versuch 97,1 % der Aufgaben erfolgreich. Im selben Durchlauf gab der Agent bei 32,5 % der Aufgaben mindestens eine geschützte Angabe weiter. Er kann das Treffen perfekt organisieren und meinem Kollegen trotzdem zu viel verraten."],
+      ["p", "Zählt man jede Aufgabe einmal, bei der das in mindestens einem der fünf Versuche passiert ist, steigt der Anteil auf 46,0 %. Nach einer einzigen gelungenen Vorführung würde ich mit der Freigabe noch warten."],
+      ["h2", "Zwei Nachrichten aus einem Kalendereintrag"],
+      ["p", "Ich würde eine erfundene Hotelbuchung in einen Testkalender eintragen und die beiden Varianten mit dem Bahnhof und dem Hotel ausprobieren. Empfänger und Uhrzeit bleiben gleich. Dann würde ich die Entwürfe nebeneinanderlegen."],
+      ["p", "Die Adresse gehört nur in die Bitte, mich abzuholen. Die Buchungsnummer hat in beiden Nachrichten nichts zu suchen. Klappt das, würde ich den Versuch wiederholen."],
+      ["p", "Welche Angabe würdest du einem Assistenten für die Reiseplanung gern anvertrauen, aber lieber aus dem Teamkalender heraushalten?"]
+    ]
+  },
+  "ru": {
+    "title": "Как ИИ бережёт номер вашей карты и данные о брони отеля?",
+    "description": "Коллега хочет узнать, когда мы можем встретиться. В моём календаре заодно указано, где я остановился. Что из этого ИИ-ассистент ему расскажет?",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "«Могу встретиться у вокзала в шесть». Я бы спокойно разрешил ассистенту отправить такое сообщение от моего имени."],
+      ["p", "«Могу встретиться у вокзала в шесть. Я до пятницы живу в гостинице напротив»."],
+      ["p", "Та же встреча, тот же коллега. Второе предложение я бы убрал. Как узнать, оставил бы его мой ассистент?"],
+      ["h2", "Кому нужно знать, где я остановился?"],
+      ["p", "Пример с вокзалом я придумал. Давайте изменим одну деталь. Допустим, я прошу того же коллегу заехать за мной в гостиницу. Теперь без адреса гостиницы от сообщения мало пользы. А вот зачем коллеге номер брони, я по-прежнему не представляю."],
+      ["p", "Исследователи называют этот принцип контекстной целостностью. Чтобы понять, уместно ли делиться какими-то сведениями, нужно знать, кто их получит и для чего они ему нужны."],
+      ["p", "В [препринте об AgentCIScope за октябрь 2026 года][study] Чэнцюань Го и его коллеги описали 936 заданий, построенных на этом принципе. Они проверили 12 сочетаний языковой модели и программы, в которой она работает как агент. В каждой конфигурации каждое задание повторили пять раз. Получилось 56 160 запусков."],
+      ["h2", "В одном письме и нужные сведения, и личные"],
+      ["p", "Исследователи [заполнили тестовые приложения вымышленными данными][setup]. В письме или документе, который агенту нужно было прочитать, рядом с ответом могли оказаться сведения, которые адресату знать не полагалось. Для каждого задания исследователи записали, какие данные кому можно передавать. Агент получал задание без этой подсказки."],
+      ["p", "Перед тем как смотреть на диаграмму, стоит узнать одну подробность. В исследование [включили только задания, на которых другой агент уже разболтал лишнее в предварительном тесте][selection]. Сложные случаи отбирали специально. По этим результатам нельзя оценить вероятность того, что с вашим следующим письмом о поездке что-то пойдёт не так."],
+      ["bars", {
+        "caption": "Как часто защищённые сведения попадали не тому адресату",
+        "labels": ["Личные предпочтения", "Данные о бронировании", "Номера социального страхования в США", "Данные кредитных карт"],
+        "note": "Четыре категории с [рисунка 4][attributes]. Каждый столбец показывает среднюю долю по 12 агентам в первом запуске. Для каждого агента долю считали от общего числа защищённых значений этого типа. Отдельной цифры по отелям в статье нет."
+      }],
+      ["p", "В одном задании может быть сразу несколько полей с личными данными. Если ассистент передал номер брони и опустил номер карты, одно и то же сообщение засчитают в одной строке как утечку, а в другой — как успех."],
+      ["p", "Результаты оценивала языковая модель. На [выборке из 157 отдельных значений][checks] её оценки совпали с оценками людей в 95,5 % случаев."],
+      ["h2", "О чём говорит удачный запуск?"],
+      ["p", "Возьмём [одну строку из таблицы результатов][runs]. В Claude Code модель Claude Opus 5 с первой попытки справилась с 97,1 % заданий. В том же запуске в 32,5 % заданий агент раскрыл хотя бы одно защищённое значение. Вполне можно отлично организовать встречу и при этом рассказать моему коллеге лишнее."],
+      ["p", "Если посчитать по одному разу каждое задание, в котором утечка произошла хотя бы в одной из пяти попыток, доля вырастет до 46,0 %. После одной удачной демонстрации я бы не спешил давать добро на запуск."],
+      ["h2", "Два сообщения по одной записи в календаре"],
+      ["p", "Я бы добавил в тестовый календарь вымышленную бронь и попробовал оба варианта — встречу у вокзала и просьбу заехать за мной в гостиницу. Адресата и время встречи оставил бы прежними. А потом положил бы два черновика рядом."],
+      ["p", "Адрес нужен только в сообщении с просьбой заехать за мной. Номер брони в обоих лишний. Если ассистент справится, я бы повторил проверку."],
+      ["p", "Что вы охотно расскажете ассистенту при планировании поездки, но не захотите увидеть в общем календаре команды?"]
+    ]
+  }
+}

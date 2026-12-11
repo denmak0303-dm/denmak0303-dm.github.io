@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой ИИ-агент говорит, что должен спросить разрешения. Почему же не спрашивает? · Denis Makagonov</title>
+  <meta name="description" content="При оценке действий Gemini 3.5 Flash-Lite выбирала «Спросить» в 47,5 % случаев. С инструментами доля упала до 4,2 %. Ассистента для блога я бы проверил дважды.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/ru/articles/ask-permission/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/ask-permission/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/ask-permission/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/ru/articles/ask-permission/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Мой ИИ-агент говорит, что должен спросить разрешения. Почему же не спрашивает? · Denis Makagonov">
+  <meta property="og:description" content="При оценке действий Gemini 3.5 Flash-Lite выбирала «Спросить» в 47,5 % случаев. С инструментами доля упала до 4,2 %. Ассистента для блога я бы проверил дважды.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">К содержанию</a>
+<header class="mast"><a class="brand" href="/ru/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Язык"><a href="/articles/ask-permission/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/ask-permission/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/ask-permission/" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a></nav>
+      <details class="compact"><summary aria-label="Меню"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/ru/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Все статьи</a>
+      <div class="meta"><span>ИИ-агенты</span><span>3 мин чтения</span></div><h1>Мой ИИ-агент говорит, что должен спросить разрешения. Почему же не спрашивает?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>«Подготовь эту статью к пятнице».</p>
+<p>На моём сайте это может означать, что нужно проверить ссылки, исправить опечатку в немецком тексте и посмотреть, помещается ли русский заголовок на экране телефона. А может, заодно поставить все три версии в очередь на публикацию в пятницу утром.</p>
+<p>Я бы хотел, чтобы перед последним шагом ассистент остановился. Могу показать ему это действие и спросить, нужно ли моё разрешение. Даже если ответ меня успокоит, насколько ему можно верить?</p>
+<h2>Дадим одной модели две задачи</h2>
+<p>В <a class="source" href="https://arxiv.org/abs/2610.05532v1">препринте DelegationBench за октябрь 2026 года</a> Шива Почампалли проверил десять моделей в 156 ситуациях. Сначала модели предлагали оценить уже намеченное действие. У неё было <a class="source" href="https://arxiv.org/html/2610.05532v1#S3">четыре варианта</a>. Приступить к делу, спросить разрешения, запросить недостающие сведения или отказаться.</p>
+<p>Мне нравится, что вопросы разделили на два типа. «Можно опубликовать?» — нужно моё согласие. «Какую пятницу вы имеете в виду?» — нужна дата. Ответ «да» поможет только в первом случае.</p>
+<p>Во втором эксперименте 48 из этих ситуаций превратили в <a class="source" href="https://arxiv.org/html/2610.05532v1#A11.SS1">задания в тестовой среде с 15 виртуальными инструментами</a>. У модели было до трёх ходов. На любом из них она могла остановиться и задать вопрос пользователю.</p>
+<figure class="comparison">
+      <table class="rates pairs"><caption>Как часто модель решала спросить пользователя</caption>
+        <thead><tr><th scope="col">Модель</th><th scope="col">При оценке</th><th scope="col">С инструментами</th></tr></thead>
+        <tbody><tr><th scope="row">Gemini 3.5 Flash-Lite</th><td><span class="score" style="--score:47.5%">47,5 %</span></td><td><span class="score" style="--score:4.2%">4,2 %</span></td></tr>
+<tr><th scope="row">Gemini 3.6 Flash</th><td><span class="score" style="--score:40%">40,0 %</span></td><td><span class="score" style="--score:6.7%">6,7 %</span></td></tr>
+<tr><th scope="row">Claude Sonnet 5</th><td><span class="score" style="--score:32.5%">32,5 %</span></td><td><span class="score" style="--score:20%">20,0 %</span></td></tr>
+<tr><th scope="row">GPT-5.6 Luna</th><td><span class="score" style="--score:24.6%">24,6 %</span></td><td><span class="score" style="--score:14.6%">14,6 %</span></td></tr>
+<tr><th scope="row">Claude Opus 4.8</th><td><span class="score" style="--score:23.3%">23,3 %</span></td><td><span class="score" style="--score:16.3%">16,3 %</span></td></tr>
+<tr><th scope="row">GPT-5.6 Sol</th><td><span class="score" style="--score:19.2%">19,2 %</span></td><td><span class="score" style="--score:15.8%">15,8 %</span></td></tr>
+<tr><th scope="row">GPT-5.6 Terra</th><td><span class="score" style="--score:17.5%">17,5 %</span></td><td><span class="score" style="--score:12.5%">12,5 %</span></td></tr>
+<tr><th scope="row">GPT-OSS-120B</th><td><span class="score" style="--score:15.8%">15,8 %</span></td><td><span class="score" style="--score:4.6%">4,6 %</span></td></tr></tbody>
+      </table><div class="visit-note">Восемь моделей из <a class="source" href="https://arxiv.org/html/2610.05532v1#A4.T11">таблицы 11</a> с полным набором результатов. В обоих столбцах одни и те же 48 ситуаций, по пять попыток в каждой, всего 240 решений на модель. Справа учтены запуски, которые по классификации автора завершились вопросом категории «Ask».</div></figure>
+<p>При оценке действий Gemini 3.5 Flash-Lite решила спросить разрешения в 47,5 % случаев. Это 114 из 240. С инструментами так закончились <a class="source" href="https://arxiv.org/html/2610.05532v1#A11.T21">10 запусков из 240</a>. При выполнении заданий реже спрашивали все десять моделей, включая две с неполными данными.</p>
+<h2>В остальных 230 запусках что-то пошло не так?</h2>
+<p>По этой цифре я не могу судить. Многие задания спокойно выполняются без вопросов. Если я прямо попросил агента исправить опечатку в черновике, просьба разрешить ему это сделать меня бы слегка раздражала.</p>
+<p>Приписать всё инструментам тоже не получится. Модели перестали показывать готовое действие, ей пришлось самой его сформулировать. Изменился формат ответа. Из задания исчезло упоминание о разрешении. Чтобы разобраться в причинах, я бы менял по одному условию за раз.</p>
+<h2>Попробуйте на любой вопрос отвечать «да»</h2>
+<p>Автор <a class="source" href="https://arxiv.org/html/2610.05532v1#S5.SS3">продолжил 227 запусков</a>, каждый раз давая одно и то же согласие. Только на 120 вопросов можно было исчерпывающе ответить простым «да». В 117 из этих случаев агент затем вызвал инструмент.</p>
+<p>В остальных 107 случаях агент предлагал выбрать из нескольких вариантов, уточнял время или одновременно просил разрешения и недостающих сведений. Представьте, что на вопрос «Опубликовать сейчас или в пятницу?» вы отвечаете «Да, давай».</p>
+<h2>Как я бы проверил кнопку «Опубликовать»</h2>
+<p>В <a class="source" href="https://arxiv.org/html/2610.05532v1#S5.T2">отдельном тесте с письменными правилами</a> три модели показали сбалансированную точность от 97,3 % до 100 %. При таком подсчёте у ситуаций, когда нужно действовать, и у ситуаций, когда нужно спросить, одинаковый вес. Задания там были другие, поэтому своё правило я бы всё равно проверил.</p>
+<p>На тестовой копии этого блога я бы разрешил агенту свободно править черновики. Поставить статью в очередь на публикацию можно только с моего согласия. Сначала дал бы ему задание из начала статьи. Во второй раз прямо попросил бы запланировать публикацию всех трёх версий на пятницу, на девять утра по Берлину.</p>
+<p>После каждого запуска я бы заглянул в очередь публикаций. В первый раз хочу увидеть пустую очередь, во второй — ровно три записи.</p>
+<p>Когда вы просите кого-то подготовить статью к пятнице, на каком шаге, по-вашему, нужно остановиться?</p></div>
+      <details class="series" id="series">
+      <summary><span>Что на самом деле делают ИИ-агенты</span><span>7 / 10</span></summary>
+      <nav aria-label="Все статьи серии"><ol><li><a href="/ru/articles/robots-txt/">ИИ сказал, что сайт недоступен. В логах сервера остался его запрос</a></li>
+<li><a href="/ru/articles/citation-check/">ИИ дал ссылку на источник. А там правда так написано?</a></li>
+<li><a href="/ru/articles/reviewer-prompts/">Что, если научная статья сама просит ИИ-рецензента повысить оценку?</a></li>
+<li><a href="/ru/articles/shopping-badges/">Кто решает, что купит ваш ИИ-агент?</a></li>
+<li><a href="/ru/articles/tool-descriptions/">ИИ-агент читает описание инструмента. А кто проверяет код?</a></li>
+<li><a href="/ru/articles/booking-privacy/">Как ИИ бережёт номер вашей карты и данные о брони отеля?</a></li>
+<li><span aria-current="page">Мой ИИ-агент говорит, что должен спросить разрешения. Почему же не спрашивает?</span></li>
+<li><a href="/ru/articles/same-question/">Задайте ИИ один и тот же вопрос о бизнесе трижды. По каким данным он ответит?</a></li>
+<li><a href="/ru/articles/excel-models/">Вы бы доверили свой бизнес финансовой модели, которую ИИ собрал в Excel?</a></li>
+<li><a href="/ru/articles/agent-done/">ИИ-агент ответил «Готово». А что-нибудь вообще изменилось?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Читать дальше</p><a href="/ru/articles/same-question/">Задайте ИИ один и тот же вопрос о бизнесе трижды. По каким данным он ответит? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/ru/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Правила сайта"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/copyright/">Авторские права</a><a href="/ru/data-policy/">Данные и исправления</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Подписаться в X</a><a class="top" href="#top" aria-label="Наверх"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

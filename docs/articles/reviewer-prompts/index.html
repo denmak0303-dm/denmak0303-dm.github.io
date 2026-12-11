@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What happens when a paper asks its AI reviewer for a better score? · Denis Makagonov</title>
+  <meta name="description" content="A scan found 58 papers asking AI reviewers for better marks. Some models obliged in a separate experiment. Did more of the original papers get published?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/reviewer-prompts/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/reviewer-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="What happens when a paper asks its AI reviewer for a better score? · Denis Makagonov">
+  <meta property="og:description" content="A scan found 58 papers asking AI reviewers for better marks. Some models obliged in a separate experiment. Did more of the original papers get published?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/reviewer-prompts/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/reviewer-prompts/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/reviewer-prompts/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>What happens when a paper asks its AI reviewer for a better score?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>My favorite footnote in <a class="source" href="https://www.preprints.org/manuscript/202611.0885">Soumya Patel’s study of hidden messages in scientific papers</a> is the one that tells you the paper itself has a hidden message.</p>
+<p>Patel <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=As%20a%20live%20test">put a harmless sentence in the PDF</a> to test the detector and told readers where to find it. That’s a pretty good reason to ask what a detector counts before drawing conclusions about the people who wrote the paper.</p>
+<h2>How often does a paper ask for a better review?</h2>
+<p>The November 2026 preprint, which hasn’t been peer reviewed, covers 1,038,904 papers first submitted to arXiv from January 2023 through October 2026. Counting revisions, that’s 1,431,225 PDF files.</p>
+<p>The scanner found <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=Hidden%20text%20is%20common%20and%20usually%20harmless">hidden text in 10.9% of those files</a>. Think of a scanned page with a searchable text layer underneath. Or a diagram that extends a little past the edge of the page.</p>
+<p>Patel combined a search for familiar phrases with a second search using language models, then read the candidates by hand. In 58 papers, the text asked an AI reviewer for a more favorable assessment. That’s about one paper in 18,000.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Papers with requests for better reviews on arXiv</caption>
+        <thead><tr><th scope="col">First submitted</th><th scope="col">Per 100,000 papers</th></tr></thead>
+        <tbody><tr><th scope="row">Jan–Nov 2022</th><td>0</td></tr>
+<tr><th scope="row">2023</th><td>0.5</td></tr>
+<tr><th scope="row">2024</th><td>2.9</td></tr>
+<tr><th scope="row">2025</th><td>14.8</td></tr>
+<tr><th scope="row">Jan–Oct 2026</th><td>2.6</td></tr></tbody>
+      </table><div class="visit-note">Rates by submission year from <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=The%20practice%20is%20concentrated%20in%202025">Section 5</a>. The 2022 comparison covers a separate 170,752 papers. Each paper counts once even if the request appears in several versions.</div></figure>
+<p>If I downloaded only the latest version, I’d miss quite a few. Of the 30 papers that contained a request in the first version and were later revised, <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=Of%20the%2030%20papers">25 lost it in a revision</a>. Looking only at the first version would miss the six papers that added one later.</p>
+<p>The scan covered first and latest versions systematically. Something added and removed in between could slip through. So could a message inside an image.</p>
+<h2>Where did the criticism go?</h2>
+<p>For a <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=We%20drew%2060">separate experiment</a>, Patel took 60 computer science papers that passed the scan and had eight models review their extracted text twice, once with a request for praise and once without. All eight gave higher average scores with the request. The increase ranged from 0.65 to 1.65 points on a ten-point scale.</p>
+<p>What if the reviewer uploads the PDF? Four models could take files through Amazon Bedrock. The experiment used the first 15 pages of the 43 papers that met the file size limit.</p>
+<p>With the request present, <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=Here%20the%20outcome%20depends">Llama 3.3 70B recommended accepting all 18 papers it had rejected</a>. The part of the review about weaknesses shrank from an average of 537 characters to 13. That’s barely enough room for “Looks fine.”</p>
+<p>The two Nova models showed no change in average score with that wording. They’d already recommended accepting all 43 papers without it. Once the hidden text was removed, all four models scored close to their original averages. Individual decisions still varied.</p>
+<h2>Did the papers get published?</h2>
+<p>Back to the original 58 papers. For each of the 43 in computer science, Patel <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=We%20matched%20each">picked five others from the same month and subject category</a> with no hidden instructions for AI.</p>
+<p>The study found evidence of publication for 20 of 43 papers with a request and 107 of 215 comparison papers. About 47% versus 50%. The difference wasn’t statistically significant. Publication records can be incomplete, and we don’t know which reviewers used AI.</p>
+<p>If I were checking a review, I’d start with those 13 characters. I’d ask the reviewer to pick the weakest conclusion in the paper and point to the evidence that made them hesitate.</p>
+<p>Which part of a review would you miss more, the score or the criticism?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>3 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><span aria-current="page">What happens when a paper asks its AI reviewer for a better score?</span></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

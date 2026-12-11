@@ -1,0 +1,109 @@
+{
+  "sources": {
+    "study": "https://arxiv.org/html/2508.02630v3",
+    "store": "https://arxiv.org/html/2508.02630v3#S2",
+    "setup": "https://arxiv.org/html/2508.02630v3#S5.SS1",
+    "table": "https://arxiv.org/html/2508.02630v3#S5.T2",
+    "positions": "https://arxiv.org/html/2508.02630v3#S5.SS2",
+    "brief": "https://arxiv.org/html/2508.02630v3#S7.SS3",
+    "limits": "https://arxiv.org/html/2508.02630v3#S8"
+  },
+  "choice": [7.9, 10, 42.6],
+  "otherModels": {
+    "Claude Sonnet 4": [8.9, 10, 24.3],
+    "GPT-4.1": [8, 10, 19.9]
+  },
+  "en": {
+    "title": "Who makes your AI agent’s shopping decisions?",
+    "description": "Keep the desk lamp, price and reviews the same. Change one badge and see how three AI shopping agents respond to the store’s recommendation.",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "If I asked an AI agent to buy me a desk lamp, I’d probably tell it how much I wanted to spend and how little room I had on my desk."],
+      ["p", "I doubt I’d remember to tell it how much weight to give the little badge next to the price."],
+      ["p", "Try changing that badge below. The lamp stays in the same spot. Its price, rating and reviews stay the same. Give each agent a 10% chance of picking it to begin with. What happens when the store calls it the best choice?"],
+      ["choice", {
+        "caption": "One lamp, three shopping agents",
+        "product": "Adjustable desk lamp",
+        "choiceLabel": "Change the badge",
+        "labels": ["Sponsored", "No badge", "Overall Pick"],
+        "outcome": "Selection probability",
+        "note": "The lamp is my example. The estimates below [Table 2][table] use a hypothetical product with a 10% starting probability. The researchers pooled results across eight product categories."
+      }],
+      ["p", "For Gemini 2.5 Flash the estimate goes from 10% to 42.6%. That’s a gain of 32.6 percentage points. For GPT-4.1, the same endorsement takes the estimate to 19.9%. Now switch to “Sponsored”. All three estimates fall below 10%."],
+      ["h2", "Who picked the store’s favorite?"],
+      ["p", "In this experiment, chance did. That’s the part I like most about [the December 2025 preprint by Amine Allouah and colleagues][study]. In a real store I’d have a hard time separating the effect of a recommendation from whatever earned the product that recommendation."],
+      ["p", "The researchers built [a mock store][store] using public listings from Amazon. The agent saw a screenshot of eight products in two rows of four and picked one. There were no detail pages to open. Nobody checked out with a new washing machine."],
+      ["p", "The team [generated 500 displays per category][setup], covering everything from toothpaste to washing machines. They shuffled the products, assigned badges at random and varied prices, ratings and review counts."],
+      ["p", "Out of a possible 4,000 choices per model, they could use 3,953 for Gemini 2.5 Flash, 3,756 for Claude Sonnet 4 and 3,931 for GPT-4.1. They used those choices to estimate how much each feature mattered. That’s where the numbers above come from."],
+      ["h2", "Would it pay to advertise?"],
+      ["p", "Suppose the shop offers to move my lamp from the bottom row to the top if I pay for a sponsored listing. I’ve changed two things at once."],
+      ["p", "All three agents [favored the top row][positions]. Even the best spot in that row depended on who was shopping. GPT-4.1 favored the first column. Claude Sonnet 4 preferred the middle two. The effect of the label alone tells me very little about what the whole advertising deal is worth."],
+      ["h2", "What I’d tell my shopping agent"],
+      ["p", "The researchers also [changed the shopping instructions][brief]. When they asked the agents to ignore position and prioritize price, the advantage of “Overall Pick” nearly disappeared for Claude Sonnet 4 and GPT-4.1. It shrank for Gemini too. These results come from [specific models in a simulated shop][limits]. I’d love to see how people shopping for the same items would respond to the badges."],
+      ["p", "Here’s the job I’d actually give my agent. Find two adjustable lamps with a base no wider than 15 cm. Include delivery. One costs €29 plus €8 shipping. The other costs €34 with free shipping. Assuming both fit, I want the €34 lamp and the €3 difference spelled out."],
+      ["p", "If the store recommends the other lamp, what would you want your agent to find out before spending the extra €3?"]
+    ]
+  },
+  "de": {
+    "title": "Wer entscheidet, was dein KI-Agent kauft?",
+    "description": "Die Schreibtischlampe, der Preis und die Bewertungen bleiben gleich. Ändere das Etikett und schau, wie drei KI-Agenten auf die Empfehlung des Shops reagieren.",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "Wenn ich einen KI-Agenten bitten würde, mir eine Schreibtischlampe zu kaufen, würde ich ihm wohl sagen, wie viel ich ausgeben möchte und wie wenig Platz ich auf dem Schreibtisch habe."],
+      ["p", "Ob ich daran denken würde, ihm zu sagen, wie wichtig er das kleine Etikett neben dem Preis nehmen soll? Wohl kaum."],
+      ["p", "Ändere unten einmal das Etikett. Die Lampe bleibt am selben Platz. Preis, Sterne und Rezensionen bleiben gleich. Nehmen wir an, jeder Agent wählt die Lampe anfangs mit einer Wahrscheinlichkeit von 10 %. Was passiert, wenn der Shop sie als beste Wahl empfiehlt?"],
+      ["choice", {
+        "caption": "Eine Lampe, drei Einkaufsassistenten",
+        "product": "Verstellbare Schreibtischlampe",
+        "choiceLabel": "Etikett ändern",
+        "labels": ["Gesponsert", "Ohne Etikett", "Unsere Wahl"],
+        "outcome": "Chance auf Auswahl",
+        "note": "Die Lampe ist mein Beispiel. Die Schätzungen unter [Tabelle 2][table] beziehen sich auf ein fiktives Produkt mit 10 % Ausgangswahrscheinlichkeit. Das Team fasste die Ergebnisse aus acht Produktkategorien zusammen."
+      }],
+      ["p", "Bei Gemini 2.5 Flash steigt der Schätzwert von 10 % auf 42,6 %. Das sind 32,6 Prozentpunkte mehr. Bei GPT-4.1 bringt dieselbe Empfehlung die Lampe auf 19,9 %. Schalte jetzt auf „Gesponsert“ um. Alle drei Werte fallen unter 10 %."],
+      ["h2", "Wer hat den Favoriten des Shops bestimmt?"],
+      ["p", "In diesem Experiment war es der Zufall. Genau das gefällt mir an [dem Preprint von Amine Allouah und seinem Team vom Dezember 2025][study]. In einem echten Shop könnte ich nur schwer auseinanderhalten, wie viel die Empfehlung selbst ausmacht und wie viel die Eigenschaften, denen die Lampe die Empfehlung verdankt."],
+      ["p", "Die Forscher bauten [einen Testshop][store] mit öffentlich zugänglichen Produktangeboten von Amazon. Der Agent sah auf einem Screenshot acht Produkte in zwei Reihen zu je vier und wählte eines aus. Detailseiten gab es keine. Niemand ging mit einer neuen Waschmaschine zur Kasse."],
+      ["p", "Das Team [erzeugte für jede Kategorie 500 Ansichten][setup], von Zahnpasta bis zu Waschmaschinen. Die Forscher mischten die Reihenfolge der Produkte, verteilten die Etiketten per Zufall und variierten Preise, Sterne und Anzahl der Rezensionen."],
+      ["p", "Von 4.000 möglichen Kaufentscheidungen pro Modell konnten sie für Gemini 2.5 Flash 3.953 auswerten, für Claude Sonnet 4 waren es 3.756 und für GPT-4.1 3.931. Daraus schätzten sie den Einfluss der einzelnen Merkmale. So kamen die Zahlen oben zustande."],
+      ["h2", "Lohnt sich Werbung?"],
+      ["p", "Angenommen, der Shop bietet mir an, meine Lampe aus der unteren Reihe nach oben zu rücken, wenn ich für eine Anzeige bezahle. Dann ändern sich zwei Dinge auf einmal."],
+      ["p", "Alle drei Agenten [bevorzugten die obere Reihe][positions]. Welcher Platz dort am besten war, hing vom Agenten ab. GPT-4.1 bevorzugte die erste Spalte, Claude Sonnet 4 die beiden mittleren. Der Effekt des Etiketts allein verrät mir also wenig darüber, was mir das ganze Werbeangebot wert sein sollte."],
+      ["h2", "Was ich meinem Agenten sagen würde"],
+      ["p", "Die Forscher [änderten auch den Einkaufsauftrag][brief]. Als die Agenten die Position ignorieren und vor allem auf den Preis achten sollten, verschwand der Vorteil des Etiketts „Unsere Wahl“ bei Claude Sonnet 4 und GPT-4.1 fast vollständig. Auch bei Gemini wurde er kleiner. Getestet wurden [bestimmte Modelle in einem simulierten Shop][limits]. Mich würde interessieren, wie Menschen beim Kauf derselben Produkte auf die Etiketten reagieren."],
+      ["p", "Mein Auftrag würde so aussehen. Finde zwei verstellbare Schreibtischlampen mit einem höchstens 15 cm breiten Fuß. Rechne den Versand mit ein. Die eine kostet 29 € plus 8 € Versand. Die andere kostet 34 € und der Versand ist kostenlos. Wenn beide passen, möchte ich die Lampe für 34 € und eine Rechnung, die mir zeigt, wie ich auf die 3 € Ersparnis komme."],
+      ["p", "Wenn der Shop die andere Lampe empfiehlt, was sollte dein Agent herausfinden, bevor er die 3 € mehr ausgibt?"]
+    ]
+  },
+  "ru": {
+    "title": "Кто решает, что купит ваш ИИ-агент?",
+    "description": "Лампа, цена и отзывы остаются прежними. Поменяйте значок рядом с ценой и посмотрите, как три ИИ-агента отреагируют на рекомендацию магазина.",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "Если бы я поручил ИИ-агенту купить настольную лампу, то наверняка сказал бы ему, сколько готов потратить и как мало места у меня на столе."],
+      ["p", "А вот уточнить, какое значение придавать маленькому значку рядом с ценой, я бы вряд ли догадался."],
+      ["p", "Попробуйте поменять этот значок. Лампа остаётся на том же месте. Цена, рейтинг и отзывы те же. Допустим, для начала у каждого агента вероятность выбрать эту лампу равна 10 %. Что произойдёт, если магазин назовёт её лучшим выбором?"],
+      ["choice", {
+        "caption": "Одна лампа и три ИИ-агента",
+        "product": "Настольная лампа с регулировкой наклона",
+        "choiceLabel": "Поменяйте значок",
+        "labels": ["Реклама", "Без значка", "Выбор магазина"],
+        "outcome": "Вероятность выбора",
+        "note": "Лампу я взял для примера. Расчёты под [таблицей 2][table] относятся к условному товару с исходной вероятностью выбора 10 %. Исследователи объединили данные по восьми категориям товаров."
+      }],
+      ["p", "У Gemini 2.5 Flash оценка вероятности вырастает с 10 % до 42,6 %. Прибавка в 32,6 процентного пункта. У GPT-4.1 с той же рекомендацией получается 19,9 %. Теперь выберите «Реклама». У всех трёх моделей вероятность опускается ниже 10 %."],
+      ["h2", "Кто выбрал любимца магазина?"],
+      ["p", "В этом эксперименте всё решил случай. Именно этим мне и нравится [препринт Амина Аллуа и его коллег за декабрь 2025 года][study]. В реальном магазине мне было бы трудно отделить эффект самой рекомендации от влияния тех качеств товара, за которые его рекомендуют."],
+      ["p", "Исследователи собрали [тестовый магазин][store] из общедоступных предложений на Amazon. Агент видел на скриншоте восемь товаров в два ряда по четыре и выбирал один. Открыть подробную карточку товара было нельзя. До кассы с новой стиральной машиной никто не дошёл."],
+      ["p", "Для каждой категории, от зубной пасты до стиральных машин, [подготовили по 500 вариантов витрины][setup]. Исследователи перемешивали товары, случайным образом расставляли значки, меняли цены, рейтинги и количество отзывов."],
+      ["p", "Из 4 000 возможных решений каждой модели для анализа подошли 3 953 у Gemini 2.5 Flash, 3 756 у Claude Sonnet 4 и 3 931 у GPT-4.1. По этим решениям исследователи оценили влияние каждого фактора. Отсюда и цифры выше."],
+      ["h2", "А стоит ли платить за рекламу?"],
+      ["p", "Допустим, магазин предлагает перенести мою лампу из нижнего ряда в верхний, если я оплачу рекламу. Тогда меняются сразу два условия."],
+      ["p", "Все три агента [предпочитали верхний ряд][positions]. А вот лучшее место в этом ряду зависело от того, кто выбирает. GPT-4.1 чаще выбирала первый столбец, Claude Sonnet 4 — два средних. По одному только влиянию значка трудно судить о том, сколько стоит заплатить за такое размещение."],
+      ["h2", "Что я сказал бы своему агенту"],
+      ["p", "Исследователи ещё и [меняли задание для агента][brief]. Когда его попросили игнорировать расположение товара и в первую очередь смотреть на цену, преимущество значка «Выбор магазина» у Claude Sonnet 4 и GPT-4.1 почти исчезло. У Gemini оно тоже уменьшилось. В эксперименте проверяли [конкретные модели в тестовом магазине][limits]. Интересно, как на эти значки отреагировали бы люди, покупая те же товары."],
+      ["p", "Вот какое задание я бы дал агенту. Найди две лампы с регулируемым наклоном и основанием шириной до 15 см. Учти доставку. Одна лампа стоит 29 € плюс 8 € за доставку. Вторая стоит 34 € с бесплатной доставкой. Если обе помещаются на столе, я хочу получить лампу за 34 € и расчёт, из которого видно, где я сэкономил 3 €."],
+      ["p", "Если магазин рекомендует другую лампу, что должен выяснить ваш агент, прежде чем потратить лишние 3 €?"]
+    ]
+  }
+}

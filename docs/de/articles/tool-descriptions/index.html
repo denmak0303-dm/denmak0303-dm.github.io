@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code? · Denis Makagonov</title>
+  <meta name="description" content="Bleibt bei einer Rechnungsvorschau die nächste Nummer frei? Eine Studie zu 10.240 MCP-Servern hat mich auf die Frage gebracht, wer das prüft.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/tool-descriptions/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/tool-descriptions/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code? · Denis Makagonov">
+  <meta property="og:description" content="Bleibt bei einer Rechnungsvorschau die nächste Nummer frei? Eine Studie zu 10.240 MCP-Servern hat mich auf die Frage gebracht, wer das prüft.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/tool-descriptions/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/tool-descriptions/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/tool-descriptions/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>3 Min. Lesezeit</span></div><h1>Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Wie viele Rechnungsnummern darf es mich kosten, bis ich weiß, wo mein Logo am besten aussieht?</p>
+<p>Für mich ist die Antwort klar. Keine einzige. Vielleicht öffne ich die Vorschau ein Dutzend Mal, bis ich zufrieden bin. Wenn ich meinen KI-Agenten bitte, mir dieselben zwölf Varianten zu zeigen, erwarte ich genau das Gleiche.</p>
+<p>Angenommen, dem Agenten steht ein Werkzeug zur Verfügung. Die ganze Beschreibung lautet „Erstellt eine PDF-Vorschau der Rechnung“. Würdest du dem Agenten erlauben, es zu benutzen?</p>
+<h2>Die drei PDFs sehen gleich aus</h2>
+<p>Ich könnte dieses Werkzeug auf drei Arten bauen. In jedem Fall bekommst du genau das PDF, das du haben wolltest. Den Unterschied bemerkt am nächsten Morgen jemand in der Buchhaltung beim Öffnen der Anwendung.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Eine Beschreibung, drei mögliche Umsetzungen</caption>
+        <thead><tr><th scope="col">Was das Werkzeug tut</th><th scope="col">Was die Buchhaltung sieht</th></tr></thead>
+        <tbody><tr><th scope="row">Erstellt ein temporäres PDF</th><td>Alles wie vorher</td></tr>
+<tr><th scope="row">Speichert zusätzlich einen Entwurf</th><td>Ein neuer Entwurf in der Liste</td></tr>
+<tr><th scope="row">Reserviert auch eine Nummer</th><td>Die nächste freie Nummer ist um eins höher</td></tr></tbody>
+      </table><div class="visit-note">Ein erfundenes Beispiel. Wer nur das PDF prüft, könnte alle drei Varianten durchwinken.</div></figure>
+<p>Für einen Kollegen wäre die zweite Variante vielleicht ideal. Er schließt aus Versehen den Tab und sein Entwurf ist noch da. Ich wüsste nur gern, welche Variante ich vor mir habe, bevor ich zwölf Vorschauen anfordere.</p>
+<h2>Was fehlt in der Beschreibung?</h2>
+<p>Über das Model Context Protocol, kurz MCP, können verschiedene Anwendungen einem KI-Agenten auf einheitliche Weise Werkzeuge anbieten. Der Agent kann anhand der Beschreibung entscheiden, welches er aufruft. Wie viel von dem, was das Werkzeug dann tut, würdest du in der Dokumentation erwarten?</p>
+<p>Für einen <a class="source" href="https://arxiv.org/abs/2602.03580v1">Preprint vom Februar 2026</a> untersuchten Zhihao Li und sein Team 10.240 MCP-Server aus 36 Kategorien. Ein Server kann mehrere Werkzeuge anbieten. Das ist bei den folgenden Zahlen wichtig.</p>
+<p>Bei der <a class="source" href="https://arxiv.org/html/2602.03580v1#Sx4">automatisierten Auswertung</a> ließ das Team Sprachmodelle beschreiben, welche Funktionen im Quellcode stecken. Auch aus Projektdateien wie der README ermittelte es die dort angekündigten Funktionen. Anschließend verglich es die beiden Listen inhaltlich.</p>
+<p>Mir gefällt die Fragestellung. Verspricht die Dokumentation eine Funktion, die im Code fehlt, bleibt das bei der Bewertung außen vor. Tut der Code etwas, das in der Dokumentation fehlt, gibt es dafür Abzüge.</p>
+<p>Laut <a class="source" href="https://arxiv.org/html/2602.03580v1#Sx5.SSx2">Auswertung</a> stimmten Code und Beschreibung bei 5.303 Servern vollständig und bei 3.544 weitgehend überein. Bei 1.079 war die Übereinstimmung nur teilweise gegeben, 314 fielen in die niedrigste Kategorie. Zähle ich die letzten beiden Gruppen zusammen, komme ich auf 1.393 von 10.240 Servern, also 13,6 %.</p>
+<p>So viele Server fielen beim Abgleich von Code und Dokumentation auf. Vielleicht hat jemand schlicht einen Satz vergessen. Auch der automatische Vergleich kann sich irren. Was der Entwickler beabsichtigt hat oder <a class="source" href="https://arxiv.org/html/2602.03580v1#Sx7">wie oft ein Agent falsch entscheiden würde</a>, lässt sich daraus nicht ablesen.</p>
+<h2>Wer entscheidet, was eine Vorschau ist?</h2>
+<p>Ich würde die Person, die für die Rechnungsstellung verantwortlich ist, bitten, einen Satz zu vervollständigen. „Wenn ich die Vorschau schließe, erwarte ich, dass …“</p>
+<p>Dann würde ich mir vom Entwickler in einem Testkonto zeigen lassen, was sich ändert. Ich würde zweimal die Vorschau derselben Rechnung öffnen und jeweils vorher und nachher die Entwurfsliste und die nächste freie Nummer prüfen. Beim zweiten Klick sehe ich, ob jedes Mal ein weiterer Entwurf entsteht.</p>
+<p>Wenn das Team die Entwürfe behalten will, würde ich das in die Beschreibung und auf die Schaltfläche schreiben. „Entwurf speichern und Vorschau öffnen“ sagt mir genug, um mich zu entscheiden. Beim nächsten Update würde ich denselben Test wiederholen.</p>
+<p>Bei welcher Schaltfläche in deiner Software hättest du Bedenken, einen Agenten zweimal klicken zu lassen?</p></div>
+      <details class="series" id="series">
+      <summary><span>Was KI-Agenten wirklich tun</span><span>5 / 10</span></summary>
+      <nav aria-label="Alle Teile der Serie"><ol><li><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</a></li>
+<li><a href="/de/articles/citation-check/">Die KI nennt eine Quelle. Belegt sie auch die Aussage?</a></li>
+<li><a href="/de/articles/reviewer-prompts/">Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</a></li>
+<li><a href="/de/articles/shopping-badges/">Wer entscheidet, was dein KI-Agent kauft?</a></li>
+<li><span aria-current="page">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</span></li>
+<li><a href="/de/articles/booking-privacy/">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</a></li>
+<li><a href="/de/articles/ask-permission/">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</a></li>
+<li><a href="/de/articles/same-question/">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</a></li>
+<li><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?</a></li>
+<li><a href="/de/articles/agent-done/">Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/booking-privacy/">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

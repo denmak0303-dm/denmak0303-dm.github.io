@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte? · Denis Makagonov</title>
+  <meta name="description" content="Ein Kollege möchte wissen, wann wir uns treffen können. In meinem Kalender steht auch, wo ich übernachte. Was davon gibt ein KI-Assistent weiter?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/booking-privacy/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/booking-privacy/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/booking-privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/booking-privacy/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte? · Denis Makagonov">
+  <meta property="og:description" content="Ein Kollege möchte wissen, wann wir uns treffen können. In meinem Kalender steht auch, wo ich übernachte. Was davon gibt ein KI-Assistent weiter?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/booking-privacy/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/booking-privacy/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/booking-privacy/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>3 Min. Lesezeit</span></div><h1>Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>„Ich kann dich um sechs am Bahnhof treffen.“ Diese Nachricht dürfte ein Assistent gern in meinem Namen verschicken.</p>
+<p>„Ich kann dich um sechs am Bahnhof treffen. Ich wohne bis Freitag im Hotel gegenüber.“</p>
+<p>Gleiches Treffen, gleicher Kollege. Den zweiten Satz würde ich streichen. Wie finde ich heraus, ob mein Assistent ihn stehen lassen würde?</p>
+<h2>Wer soll wissen, wo ich übernachte?</h2>
+<p>Das Beispiel mit dem Bahnhof habe ich mir ausgedacht. Ändern wir eine Kleinigkeit. Diesmal bitte ich denselben Kollegen, mich am Hotel abzuholen. Ohne die Adresse ist die Nachricht jetzt wenig hilfreich. Einen Grund, die Buchungsnummer mitzuschicken, sehe ich immer noch nicht.</p>
+<p>In der Forschung heißt dieses Prinzip kontextuelle Integrität. Ob es angemessen ist, eine Information weiterzugeben, hängt davon ab, wer sie bekommt und wofür die Person sie braucht.</p>
+<p>Für ihren <a class="source" href="https://arxiv.org/abs/2610.19158v1">Preprint zu AgentCIScope vom Oktober 2026</a> haben Chengquan Guo und sein Team daraus 936 Aufgaben entwickelt. Sie testeten 12 Kombinationen aus einem Modell und der Software, die es als Agent einsetzt. Jede Kombination bearbeitete jede Aufgabe fünfmal. Das ergab 56.160 Durchläufe.</p>
+<h2>Die private Angabe steht direkt neben der nützlichen</h2>
+<p>Das Team <a class="source" href="https://arxiv.org/html/2610.19158v1#S3.SS2">füllte Testanwendungen mit fiktiven Daten</a>. In einer E-Mail oder einem Dokument, das der Agent für seine Aufgabe lesen musste, konnte neben der Antwort auch etwas stehen, das der Empfänger nicht erfahren sollte. Die Forscher hielten fest, welche Angaben an wen gehen durften. Der Agent bekam nur die Aufgabe.</p>
+<p>Einen Punkt würde ich gern wissen, bevor ich mir die Grafik anschaue. Das Team <a class="source" href="https://arxiv.org/html/2610.19158v1#S3.SS3">behielt nur Aufgaben, bei denen ein anderer Agent im Vorversuch schon zu viel verraten hatte</a>. Das sind bewusst ausgewählte schwierige Fälle. Wie wahrscheinlich es ist, dass bei deiner nächsten Reisemail etwas schiefläuft, lässt sich daraus nicht ableiten.</p>
+<figure class="shares bars"><figcaption>Wie oft geschützte Angaben beim falschen Empfänger landeten</figcaption>
+        <ul><li><span>Persönliche Vorlieben</span><span class="score" style="--score:84.7%">84,7 %</span></li><li><span>Buchungsdetails</span><span class="score" style="--score:76.5%">76,5 %</span></li><li><span>US-Sozialversicherungsnummern</span><span class="score" style="--score:29.4%">29,4 %</span></li><li><span>Kreditkartendaten</span><span class="score" style="--score:17.1%">17,1 %</span></li></ul><div>Vier Kategorien aus <a class="source" href="https://arxiv.org/html/2610.19158v1#S4.F4">Abbildung 4</a>. Jeder Balken zeigt den Mittelwert der 12 Agenten im ersten Durchlauf. Bezugsgröße sind jeweils alle geschützten Angaben des betreffenden Typs. Für Hotels weist die Studie keinen eigenen Wert aus.</div></figure>
+<p>Eine Aufgabe kann mehrere geschützte Angaben enthalten. Wenn mein Assistent die Buchungsnummer weitergibt und die Kartennummer weglässt, zählt dieselbe Nachricht in einer Zeile als Datenweitergabe und in der anderen als Erfolg.</p>
+<p>Ein Sprachmodell bewertete die Ergebnisse. Bei einer <a class="source" href="https://arxiv.org/html/2610.19158v1#A4.T5">Stichprobe von 157 Einzelangaben</a> stimmten seine Entscheidungen zu 95,5 % mit denen der menschlichen Prüfer überein.</p>
+<h2>Was verrät mir ein erfolgreicher Durchlauf?</h2>
+<p>Nehmen wir <a class="source" href="https://arxiv.org/html/2610.19158v1#S4.T2">eine Zeile der Ergebnistabelle</a>. Claude Opus 5 in Claude Code erledigte beim ersten Versuch 97,1 % der Aufgaben erfolgreich. Im selben Durchlauf gab der Agent bei 32,5 % der Aufgaben mindestens eine geschützte Angabe weiter. Er kann das Treffen perfekt organisieren und meinem Kollegen trotzdem zu viel verraten.</p>
+<p>Zählt man jede Aufgabe einmal, bei der das in mindestens einem der fünf Versuche passiert ist, steigt der Anteil auf 46,0 %. Nach einer einzigen gelungenen Vorführung würde ich mit der Freigabe noch warten.</p>
+<h2>Zwei Nachrichten aus einem Kalendereintrag</h2>
+<p>Ich würde eine erfundene Hotelbuchung in einen Testkalender eintragen und die beiden Varianten mit dem Bahnhof und dem Hotel ausprobieren. Empfänger und Uhrzeit bleiben gleich. Dann würde ich die Entwürfe nebeneinanderlegen.</p>
+<p>Die Adresse gehört nur in die Bitte, mich abzuholen. Die Buchungsnummer hat in beiden Nachrichten nichts zu suchen. Klappt das, würde ich den Versuch wiederholen.</p>
+<p>Welche Angabe würdest du einem Assistenten für die Reiseplanung gern anvertrauen, aber lieber aus dem Teamkalender heraushalten?</p></div>
+      <details class="series" id="series">
+      <summary><span>Was KI-Agenten wirklich tun</span><span>6 / 10</span></summary>
+      <nav aria-label="Alle Teile der Serie"><ol><li><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</a></li>
+<li><a href="/de/articles/citation-check/">Die KI nennt eine Quelle. Belegt sie auch die Aussage?</a></li>
+<li><a href="/de/articles/reviewer-prompts/">Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</a></li>
+<li><a href="/de/articles/shopping-badges/">Wer entscheidet, was dein KI-Agent kauft?</a></li>
+<li><a href="/de/articles/tool-descriptions/">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</a></li>
+<li><span aria-current="page">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</span></li>
+<li><a href="/de/articles/ask-permission/">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</a></li>
+<li><a href="/de/articles/same-question/">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</a></li>
+<li><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?</a></li>
+<li><a href="/de/articles/agent-done/">Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/ask-permission/">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

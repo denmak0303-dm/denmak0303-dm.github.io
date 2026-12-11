@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your AI agent reads the tool description. Who checks the code? · Denis Makagonov</title>
+  <meta name="description" content="I’d expect an invoice preview to leave the invoice number alone. A study of 10,240 MCP servers made me think about who checks that assumption.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/tool-descriptions/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/tool-descriptions/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/tool-descriptions/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Your AI agent reads the tool description. Who checks the code? · Denis Makagonov">
+  <meta property="og:description" content="I’d expect an invoice preview to leave the invoice number alone. A study of 10,240 MCP servers made me think about who checks that assumption.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/tool-descriptions/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/tool-descriptions/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/tool-descriptions/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>Your AI agent reads the tool description. Who checks the code?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>How many invoice numbers should I use up while deciding where to put my logo?</p>
+<p>My answer is zero. I might open the preview a dozen times before I’m happy with it. If I ask my AI agent to show me the same dozen versions, I still expect the answer to be zero.</p>
+<p>Suppose the agent has a tool whose entire description is “Generate a PDF preview of the invoice.” Would you let it run?</p>
+<h2>The three PDFs look identical</h2>
+<p>Here are three ways I could build that tool. In each case you get exactly the PDF you asked for. The difference shows up when someone in accounting opens the application the next morning.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>One description, three possible implementations</caption>
+        <thead><tr><th scope="col">What the tool does</th><th scope="col">What accounting sees</th></tr></thead>
+        <tbody><tr><th scope="row">Builds a temporary PDF</th><td>Nothing has changed</td></tr>
+<tr><th scope="row">Also saves a draft</th><td>A new draft in the queue</td></tr>
+<tr><th scope="row">Also reserves a number</th><td>The next number has advanced</td></tr></tbody>
+      </table><div class="visit-note">A made-up example. All three tools could pass a test that checks only the PDF.</div></figure>
+<p>The second version might be exactly what a colleague wants. Close the tab by mistake and the draft is still there. I’d just like to know which version I’m getting before I ask for twelve previews.</p>
+<h2>What do the descriptions leave out?</h2>
+<p>The Model Context Protocol, or MCP, gives applications a common way to offer tools to an AI agent. The agent can read a tool’s description when deciding what to call. How much of the behavior behind that description would you expect to find in the documentation?</p>
+<p>In a <a class="source" href="https://arxiv.org/abs/2602.03580v1">February 2026 preprint</a>, Zhihao Li and colleagues looked at 10,240 MCP servers across 36 categories. One server can offer several tools. Keep that in mind when you read the numbers.</p>
+<p>Their <a class="source" href="https://arxiv.org/html/2602.03580v1#Sx4">automated analysis</a> used language models to describe the functions they found in the source code. They also extracted the features advertised in project files such as the README. Then they compared the two lists by meaning.</p>
+<p>I like the question they chose. If the documentation promises a feature the code lacks, their measure lets that go. If the code does something the documentation leaves out, that counts against it.</p>
+<p>The <a class="source" href="https://arxiv.org/html/2602.03580v1#Sx5.SSx2">researchers’ breakdown</a> gives 5,303 full matches and 3,544 mostly matching servers. Another 1,079 matched partially and 314 fell in the lowest group. Adding those last two gives me 1,393 out of 10,240, or 13.6%.</p>
+<p>That’s a count of servers flagged by a comparison of code and documentation. A missing sentence could be an oversight. The comparison can also be wrong. It can’t tell me the developer’s intent or <a class="source" href="https://arxiv.org/html/2602.03580v1#Sx7">how often an agent would make a bad decision</a>.</p>
+<h2>Who gets to say what a preview means?</h2>
+<p>I’d ask the person who owns the invoicing process to finish one sentence. “After I close the preview, I expect…”</p>
+<p>Then I’d ask the developer to show what changed in a test account. I’d check the draft list and the next available number before and after two previews of the same invoice. A second click tells me whether I get another draft each time.</p>
+<p>If the team wants drafts saved, I’d put that in the tool description and the button label. “Save draft and preview” gives me enough information to choose. I’d keep the same check for the next release.</p>
+<p>Which button in your software would you hesitate to let an agent press twice?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>5 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><span aria-current="page">Your AI agent reads the tool description. Who checks the code?</span></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

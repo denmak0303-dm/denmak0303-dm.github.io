@@ -1,0 +1,100 @@
+{
+  "sources": {
+    "previous": "/articles/hidden-prompts/",
+    "original": "https://arxiv.org/html/2604.27202v2#S5.T3",
+    "study": "https://arxiv.org/html/2605.06635v1",
+    "parser": "https://arxiv.org/html/2605.06635v1#S3.SS2",
+    "scores": "https://arxiv.org/html/2605.06635v1#S4.T1",
+    "count": "https://arxiv.org/html/2605.06635v1#S4.SS2",
+    "judge": "https://arxiv.org/html/2605.06635v1#S3.SS3",
+    "depth": "https://arxiv.org/html/2605.06635v1#S4.SS3"
+  },
+  "bars": [99.3, 87.4, 38.9],
+  "en": {
+    "title": "The AI gave me a source. Does it support the claim?",
+    "description": "I wrote 26. The source said 13. A study of AI research reports shows how a working link to the right paper can still leave you with the wrong number.",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "I wrote 26 in a thread on X. When I turned that thread into [an article about hidden prompts][previous], I had to correct the number to 13."],
+      ["p", "You can reproduce my mistake in about ten seconds. Open [Table 3 of the original study][original]. Find the row for data exfiltration. You’ll see 13 requests, followed by nine asking for system instructions and four asking for secrets."],
+      ["p", "Add the three rows and you get 26. The first row is already the total."],
+      ["p", "Anyone who checked whether I’d cited a real paper on the right subject could have given me full marks. I’d like my AI research assistant to do a little better than I did."],
+      ["h2", "Three questions for one footnote"],
+      ["p", "In a [May 2026 preprint][study], Hailey Onweller and colleagues tested 14 models on a set of 130 research questions. They asked an agent to search the web and write reports with sources, then fetched the pages it cited."],
+      ["p", "The researchers [paired each citation with the sentences it appeared to support][parser]. They checked whether the link opened, whether the page covered the topic and whether it backed up the specific claim. Look at one row of their results."],
+      ["bars", {
+        "caption": "How GPT-5 Mini’s citations scored on three checks",
+        "labels": ["The link opened", "The page covered the topic", "The source supported the claim"],
+        "note": "The three scores in [Table 1][scores] are separate checks. The authors report [1,272 attributions][count] for GPT-5 Mini. A single page can be cited for several statements."
+      }],
+      ["p", "It’s tempting to subtract 38.9% from 100% and say the model got 61.1% of its facts wrong. I’d be making another mistake."],
+      ["h2", "What did the judge get to read?"],
+      ["p", "A language model [judged the last two questions][judge]. On the final check, it gave a zero if the page contradicted the statement, if the evidence was missing or if it couldn’t decide. Those three outcomes call for different edits."],
+      ["p", "Imagine a report says a shop opened in Berlin in 2019. The source gives the address and lists the opening hours. I’d keep the address, look for a second source for the year and drop the year if I couldn’t find one."],
+      ["p", "There’s also a judgment call in assigning a footnote to a sentence. Put one link at the end of a paragraph and the software can attach it to every preceding sentence in that passage without a citation of its own. I’d want to check those pairings before grading the writer."],
+      ["h2", "Would another search have caught my mistake?"],
+      ["p", "The team also [varied the maximum number of tool calls][depth]. With GPT-5.4, the share that passed the final check went from 78.6% with a limit of two calls to 16.7% with a limit of 150. For Claude Opus 4.6 it went from 80% to 57.9%."],
+      ["p", "That leaves a question I care about as a reader. How much useful information did the shorter report leave out? A report can earn a perfect score on the few facts it bothers to cite."],
+      ["p", "For my 26, I already had the right paper. I’d ask the agent to show me the row label, the unit and the arithmetic. Then I’d ask what the researchers actually counted. Even with the total corrected, calling those 13 requests “13 leaks” would still be wrong."],
+      ["p", "If you could have an agent double-check just one number in your last report, which one would you pick?"]
+    ]
+  },
+  "de": {
+    "title": "Die KI nennt eine Quelle. Belegt sie auch die Aussage?",
+    "description": "Ich schrieb 26. In der Quelle stand 13. Eine Studie zu KI-Rechercheberichten zeigt, wie ein Link zur richtigen Arbeit trotzdem zur falschen Zahl führen kann.",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "In einem Thread auf X hatte ich 26 geschrieben. Als ich daraus [einen Artikel über versteckte Prompts][previous] machte, musste ich die Zahl auf 13 korrigieren."],
+      ["p", "Du kannst meinen Fehler in zehn Sekunden nachvollziehen. Öffne [Tabelle 3 der Originalstudie][original] und such die Zeile „Data Exfiltration“. Dort stehen 13 Aufforderungen. In den beiden Zeilen darunter geht es neunmal um Systemanweisungen und viermal um vertrauliche Daten."],
+      ["p", "Addierst du die drei Zeilen, kommst du auf 26. In der ersten Zeile steht schon die Summe."],
+      ["p", "Wer nur geprüft hätte, ob es die Studie gibt und ob sie zum Thema passt, hätte mir die volle Punktzahl geben können. Von meinem KI-Assistenten erwarte ich bei der Recherche etwas mehr, als ich da selbst geleistet habe."],
+      ["h2", "Drei Fragen zu einer Fußnote"],
+      ["p", "In einem [Preprint vom Mai 2026][study] beschreiben Hailey Onweller und ihr Team einen Test mit 14 Modellen und 130 Recherchefragen. Ein Agent sollte im Netz recherchieren und Berichte mit Quellenangaben schreiben. Anschließend rief das Team die verlinkten Seiten auf."],
+      ["p", "Die Forscher [ordneten jeder Quelle die Sätze zu, die sie belegen sollte][parser]. Ließ sich der Link öffnen? Ging es auf der Seite um das richtige Thema? Belegte sie die konkrete Aussage? Schau dir eine Zeile der Ergebnistabelle an."],
+      ["bars", {
+        "caption": "So schnitten die Quellenangaben von GPT-5 Mini ab",
+        "labels": ["Der Link ließ sich öffnen", "Die Seite passte zum Thema", "Die Quelle belegte die Aussage"],
+        "note": "Die drei Werte aus [Tabelle 1][scores] stehen für getrennte Prüfungen. Für GPT-5 Mini nennt das Team [1.272 Zuordnungen][count] von Aussagen zu Quellen. Dieselbe Seite kann als Beleg für mehrere Aussagen dienen."
+      }],
+      ["p", "Jetzt könnte ich 38,9 % von 100 % abziehen und schreiben, dass 61,1 % der Fakten falsch waren. Damit hätte ich schon den nächsten Fehler gemacht."],
+      ["h2", "Was bekam das prüfende Modell zu lesen?"],
+      ["p", "Ein Sprachmodell [beantwortete die letzten beiden Fragen][judge]. Bei der letzten Prüfung gab es in drei Fällen null Punkte. Die Quelle widersprach der Aussage, der Beleg fehlte oder das Modell konnte sich nicht entscheiden. Je nachdem würde ich den Text anders überarbeiten."],
+      ["p", "Angenommen, in einem Bericht steht, ein Geschäft habe 2019 in Berlin eröffnet. Auf der verlinkten Seite finde ich die Adresse und die Öffnungszeiten. Die Adresse würde ich übernehmen. Für das Jahr würde ich eine zweite Quelle suchen. Finde ich keine, streiche ich die Jahreszahl."],
+      ["p", "Auch die Zuordnung einer Fußnote ist Auslegungssache. Setzt du einen einzigen Link ans Ende eines Absatzes, kann die Software ihn allen vorangehenden Sätzen ohne eigene Quellenangabe in diesem Absatz zuordnen. Bevor ich den Autor bewerte, würde ich mir diese Zuordnungen ansehen."],
+      ["h2", "Hätte eine weitere Suche meinen Fehler aufgedeckt?"],
+      ["p", "Das Team [variierte auch die Höchstzahl der Werkzeugaufrufe][depth]. Bei GPT-5.4 bestanden mit maximal zwei Aufrufen 78,6 % der Zuordnungen die letzte Prüfung. Bei einem Limit von 150 waren es 16,7 %. Bei Claude Opus 4.6 sank der Anteil von 80 % auf 57,9 %."],
+      ["p", "Für mich als Leser bleibt eine Frage offen. Wie viele nützliche Informationen fehlen im kürzeren Bericht? Wer nur eine Handvoll Fakten mit Quellen belegt, kann für diese wenigen Belege die volle Punktzahl bekommen."],
+      ["p", "Bei meiner 26 hatte ich die richtige Studie schon vor mir. Ich würde mir vom Agenten die Zeilenbeschriftung, die Einheit und den Rechenweg zeigen lassen. Dann würde ich fragen, was die Forscher eigentlich gezählt haben. Selbst mit der richtigen Summe wäre es falsch, aus den 13 Aufforderungen „13 Datenlecks“ zu machen."],
+      ["p", "Wenn du aus deinem letzten Bericht eine einzige Zahl vom Agenten nachprüfen lassen könntest, welche würdest du auswählen?"]
+    ]
+  },
+  "ru": {
+    "title": "ИИ дал ссылку на источник. А там правда так написано?",
+    "description": "Я написал 26. В источнике было 13. На примере отчётов ИИ-агентов разбираюсь, как можно сослаться на нужную статью и всё равно ошибиться в цифрах.",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "В треде в X я написал 26. Когда делал из него [статью о скрытых промптах][previous], пришлось исправить число на 13."],
+      ["p", "Чтобы повторить мою ошибку, вам хватит десяти секунд. Откройте [таблицу 3 в исходном исследовании][original]. В строке Data Exfiltration указано 13 запросов. В двух строках ниже ещё две цифры. Девять раз у модели просили раскрыть системные инструкции, четыре раза — выдать секретные данные."],
+      ["p", "Сложите три строки и получите 26. А в первой строке уже стоит итог."],
+      ["p", "Если бы кто-то проверил только то, существует ли такая научная статья и подходит ли она по теме, я бы получил высший балл. От ИИ-ассистента, которому поручаю собрать материал, я всё-таки жду чуть больше, чем сделал тогда сам."],
+      ["h2", "Три вопроса к одной сноске"],
+      ["p", "В [препринте за май 2026 года][study] Хейли Онуэллер и её коллеги описали эксперимент с 14 моделями и набором из 130 вопросов. Агент искал информацию в интернете и составлял отчёты со ссылками. Затем исследователи открывали страницы, на которые он сослался."],
+      ["p", "Каждую ссылку [сопоставили с предложениями, которые она должна была подтверждать][parser]. Открывается ли страница? Подходит ли она по теме? Подтверждает ли конкретное утверждение? Посмотрите на одну строку из таблицы с результатами."],
+      ["bars", {
+        "caption": "Как прошли проверку ссылки в отчётах GPT-5 Mini",
+        "labels": ["Страница открылась", "Тема совпала", "Источник подтвердил утверждение"],
+        "note": "В [таблице 1][scores] приведены результаты трёх отдельных проверок. Для GPT-5 Mini авторы насчитали [1 272 пары «утверждение и источник»][count]. На одну страницу можно сослаться несколько раз."
+      }],
+      ["p", "Так и хочется вычесть 38,9 % из 100 % и написать, что в 61,1 % случаев модель ошиблась в фактах. Вот я и допустил бы ещё одну ошибку."],
+      ["h2", "Что видела модель, которая проверяла ссылки?"],
+      ["p", "На [два последних вопроса отвечала языковая модель][judge]. На последнем этапе она ставила ноль в трёх случаях. Источник противоречил утверждению, подтверждения в нём не было или модель сомневалась. Я бы в каждом случае правил текст по-разному."],
+      ["p", "Допустим, в отчёте написано, что магазин открылся в Берлине в 2019 году. По ссылке я вижу адрес и часы работы. Адрес оставлю, для года открытия поищу второй источник. Если не найду, уберу год."],
+      ["p", "Есть ещё вопрос, к какому предложению относится сноска. Если поставить одну ссылку в конце абзаца, программа может приписать её всем предыдущим предложениям этого абзаца, у которых нет своего источника. Прежде чем ставить оценку автору, я бы проверил, что с чем сопоставила программа."],
+      ["h2", "Помог бы мне ещё один поиск?"],
+      ["p", "Исследователи также [меняли лимит вызовов инструментов][depth]. Когда GPT-5.4 разрешили вызвать инструменты максимум два раза, последнюю проверку прошли 78,6 % пар. При лимите в 150 вызовов доля снизилась до 16,7 %. У Claude Opus 4.6 она упала с 80 % до 57,9 %."],
+      ["p", "Как читателю мне интересно, сколько полезной информации не попало в короткий отчёт. Можно привести всего несколько фактов со ссылками и за них получить высший балл."],
+      ["p", "В истории с числом 26 нужная статья у меня уже была. Я бы попросил агента показать название строки, единицу измерения и сам расчёт. А потом спросил бы, что именно считали исследователи. Даже с правильной суммой назвать эти 13 запросов «13 утечками» было бы ошибкой."],
+      ["p", "Если бы вы могли поручить агенту перепроверить только одно число в своём последнем отчёте, какое бы выбрали?"]
+    ]
+  }
+}

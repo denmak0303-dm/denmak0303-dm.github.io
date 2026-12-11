@@ -1,0 +1,123 @@
+{
+  "sources": {
+    "study": "https://arxiv.org/abs/2606.09863",
+    "corpus": "https://arxiv.org/html/2606.09863v1#S3.SS2",
+    "filter": "https://arxiv.org/html/2606.09863v1#A6.T11",
+    "table": "https://arxiv.org/html/2606.09863v1#S3.T2",
+    "scope": "https://arxiv.org/html/2606.09863v1#S5"
+  },
+  "en": {
+    "title": "The AI agent said “Done.” Did anything actually happen?",
+    "description": "Agents reported success in 75.8% of the failed runs researchers examined in AppWorld. What does that tell me about the meeting my agent just moved?",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "Suppose I ask my assistant to move my weekly client call from Tuesday to Thursday. Just this week, please."],
+      ["p", "“Done.”"],
+      ["p", "I open Thursday in my calendar. There’s the call, right where I wanted it."],
+      ["p", "How many of us would go back and check Tuesday?"],
+      ["h2", "The number that made me check the table"],
+      ["p", "I had to read one result in [Laksh Advani’s June 2026 preprint][study] twice. The number was 75.8%. I wanted to know how much faith I could put in an agent telling me it had finished a job. The paper started at the other end."],
+      ["p", "Take a pile of jobs we already know went wrong. How many times did the agent tell us everything went fine?"],
+      ["p", "Advani looked at [8,190 recorded runs in AppWorld][corpus], a collection of simulated tasks in apps for things like email, shopping and calendars. Automated tests checked what had changed in the apps. Separately, an agent could record success or failure in a database. Nobody had to guess what “Done” meant from the tone of a message."],
+      ["p", "Here’s the part I find extraordinary. [Two of the four agent designs][filter] recorded success every single time they reported a status. They had never recorded a failure. Advani set those two designs aside and also excluded runs with no status."],
+      ["p", "That left [1,879 failed runs with a status][table] in the two remaining designs. The agents acknowledged failure 454 times. They claimed success 1,425 times. Divide 1,425 by 1,879 and you get 75.8%."],
+      ["note", "A detail for anyone checking the arithmetic. [Table 2][table] splits the 454 acknowledged failures into 295 and 159. [Table 11][filter] lists 293 and 161 failure reports for the same two designs. Both sum to 454. I’ve used the combined figures."],
+      ["h2", "What if I start with “Done”?"],
+      ["p", "To answer my calendar question, I’d pull out every job the agent marked as done, including all the jobs it actually completed. Here’s how much that can change the picture."],
+      ["grid", {
+        "caption": "Imagine 100 requests to move a meeting",
+        "head": ["What the agent said", "Moved correctly", "Something went wrong"],
+        "rows": [
+          ["Done", "96", "3"],
+          ["Couldn’t do it", "0", "1"]
+        ],
+        "note": "I made up these 100 results to illustrate the calculation. The AppWorld counts are in [Table 2][table]."
+      }],
+      ["p", "Read down the last column. Of the four jobs that went wrong, the agent claimed success on three. That’s 75%."],
+      ["p", "Now read across the first row. I heard “Done” 99 times. Three of those assurances were wrong. That’s about 3%."],
+      ["p", "Same three mistakes. The first calculation tells me how often I’ll be left in the dark when something breaks. The second tells me how often I’ll find a problem if I check every “Done”."],
+      ["p", "I wouldn’t use either percentage to predict how your assistant will behave. [The study covered simulations][scope] and the AppWorld figure depends on which agents could report failure in the first place."],
+      ["h2", "One more Tuesday"],
+      ["p", "Back to my calendar. Suppose the agent created a new event on Thursday and left the original meeting on Tuesday. My first check would have passed."],
+      ["p", "I’d have the app look up the original meeting after the change. I’d check the new time, the guest list and whether this week’s Tuesday slot is free of that meeting. Then I’d check next Tuesday. I did say “just this week”."],
+      ["p", "If the app can’t confirm the change, I’d like the agent to tell me which part it couldn’t verify. I can check that myself before anyone gets a second invitation."],
+      ["p", "Think of the last thing an AI agent did for you. Where could you check the result without asking the agent again?"]
+    ]
+  },
+  "de": {
+    "title": "Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?",
+    "description": "Bei 75,8 % der untersuchten Fehlversuche meldeten die Agenten Erfolg. Was sagt mir das über den Termin, den mein Assistent gerade verschoben hat?",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "Angenommen, ich bitte meinen Assistenten, meinen wöchentlichen Kundentermin von Dienstag auf Donnerstag zu verschieben. Nur diese Woche."],
+      ["p", "„Erledigt.“"],
+      ["p", "Ich öffne im Kalender den Donnerstag. Da steht der Termin, genau zur gewünschten Zeit."],
+      ["p", "Wie viele von uns würden jetzt noch mal am Dienstag nachsehen?"],
+      ["h2", "Eine Zahl, bei der ich in der Tabelle nachgesehen habe"],
+      ["p", "Ein Ergebnis in [Laksh Advanis Preprint vom Juni 2026][study] musste ich zweimal lesen. Es ging um 75,8 %. Ich wollte wissen, wie sehr ich mich auf die Erfolgsmeldung eines Agenten verlassen kann. Die Studie ging die Sache vom anderen Ende her an."],
+      ["p", "Nehmen wir einen Stapel Aufträge, bei denen nachweislich etwas schiefgegangen ist. Wie oft hat uns der Agent trotzdem gesagt, alles sei in Ordnung?"],
+      ["p", "Advani untersuchte [8.190 protokollierte Durchläufe in AppWorld][corpus]. Dort erledigen Agenten Aufgaben in simulierten Apps, etwa für E-Mails, Einkäufe oder Termine. Automatische Tests prüften, was sich in den Apps tatsächlich geändert hatte. Unabhängig davon konnte der Agent Erfolg oder Misserfolg in einer Datenbank vermerken. Niemand musste am Tonfall einer Nachricht ablesen, was der Agent mit „erledigt“ meinte."],
+      ["p", "Ein Detail finde ich erstaunlich. Bei [zwei der vier getesteten Varianten][filter] lautete jede einzelne Statusmeldung „Erfolg“. Kein einziges Mal hatten diese Agenten einen Fehlschlag gemeldet. Advani ließ beide Varianten außen vor. Auch Durchläufe ohne Statusmeldung schloss er aus."],
+      ["p", "Bei den beiden übrigen Varianten blieben [1.879 gescheiterte Versuche mit Statusmeldung][table]. 454-mal meldeten die Agenten den Fehlschlag. 1.425-mal meldeten sie Erfolg. Teilt man 1.425 durch 1.879, kommt man auf 75,8 %."],
+      ["note", "Zum Nachrechnen noch ein Detail. [Tabelle 2][table] teilt die 454 gemeldeten Fehlschläge in 295 und 159 auf. In [Tabelle 11][filter] stehen für dieselben beiden Varianten 293 und 161 Fehlermeldungen. Beide Summen ergeben 454. Ich verwende die Gesamtzahlen."],
+      ["h2", "Was passiert, wenn ich bei „Erledigt“ anfange?"],
+      ["p", "Für meine Kalenderfrage würde ich alle Aufträge heraussuchen, die der Agent als erledigt gemeldet hat. Dazu gehören auch die, die er tatsächlich erledigt hat. Wie viel das ausmacht, zeigt ein kleines Beispiel."],
+      ["grid", {
+        "caption": "Stell dir 100 Terminverschiebungen vor",
+        "head": ["Meldung des Agenten", "Korrekt verschoben", "Etwas ging schief"],
+        "rows": [
+          ["Erledigt", "96", "3"],
+          ["Hat nicht geklappt", "0", "1"]
+        ],
+        "note": "Die 100 Ergebnisse habe ich mir für das Rechenbeispiel ausgedacht. Die Zahlen aus AppWorld stehen in [Tabelle 2][table]."
+      }],
+      ["p", "Lies die letzte Spalte von oben nach unten. Bei vier Aufträgen ging etwas schief. In drei dieser Fälle meldete der Agent Erfolg. Das sind 75 %."],
+      ["p", "Jetzt lies die erste Zeile von links nach rechts. 99-mal habe ich „Erledigt“ gehört. Dreimal stimmte es nicht. Das sind rund 3 %."],
+      ["p", "Es sind dieselben drei Fehler. Die erste Rechnung zeigt mir, wie oft ich im Dunkeln tappe, wenn etwas schiefgeht. Die zweite zeigt mir, wie oft ich ein Problem finde, wenn ich jede Erfolgsmeldung überprüfe."],
+      ["p", "Wie sich dein eigener Assistent verhält, würde ich aus keinem der beiden Prozentsätze ableiten. [Die Studie arbeitete mit Simulationen][scope]. In AppWorld hing das Ergebnis auch davon ab, welche Agenten überhaupt Fehlschläge meldeten."],
+      ["h2", "Noch ein Dienstag"],
+      ["p", "Zurück zu meinem Kalender. Angenommen, der Agent hat für Donnerstag einen neuen Termin angelegt und den ursprünglichen am Dienstag stehen lassen. Meine erste Prüfung hätte er bestanden."],
+      ["p", "Ich würde die App nach der Änderung den ursprünglichen Termin aufrufen lassen. Ich würde die neue Uhrzeit und die Gästeliste prüfen und nachsehen, ob der Termin am Dienstag dieser Woche verschwunden ist. Dann noch ein Blick auf nächsten Dienstag. Ich hatte schließlich „nur diese Woche“ gesagt."],
+      ["p", "Kann die App die Änderung nicht bestätigen, soll mir der Agent sagen, welchen Teil er nicht prüfen konnte. Dann sehe ich selbst nach, bevor jemand eine zweite Einladung bekommt."],
+      ["p", "Denk an den letzten Auftrag, den ein KI-Agent für dich erledigt hat. Wo könntest du das Ergebnis überprüfen, ohne den Agenten noch einmal zu fragen?"]
+    ]
+  },
+  "ru": {
+    "title": "ИИ-агент ответил «Готово». А что-нибудь вообще изменилось?",
+    "description": "В 75,8 % отобранных неудачных попыток агенты отчитались об успехе. Что это говорит о встрече, которую мой ассистент только что перенёс в календаре?",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "Допустим, я прошу ассистента перенести мой еженедельный созвон с клиентом со вторника на четверг. Только на этой неделе, пожалуйста."],
+      ["p", "«Готово»."],
+      ["p", "Открываю в календаре четверг. Вот и созвон, ровно в то время, в которое я хотел."],
+      ["p", "Многие из нас после этого заглянут ещё и во вторник?"],
+      ["h2", "Из-за какой цифры я полез в таблицу"],
+      ["p", "Один результат в [препринте Лакша Адвани за июнь 2026 года][study] я перечитал дважды. Речь шла о 75,8 %. Мне хотелось понять, насколько можно верить агенту, который говорит, что выполнил задание. Автор исследования зашёл с другого конца."],
+      ["p", "Возьмём только те задания, с которыми агент заведомо не справился. Как часто он уверял нас, что всё прошло хорошо?"],
+      ["p", "Адвани изучил [записи 8 190 запусков в AppWorld][corpus]. Там агенты выполняют задания в имитациях разных приложений, в том числе почты, магазина и календаря. Автоматические тесты проверяли, что изменилось в приложениях. Отдельно агент мог записать в базу, выполнил он задание или нет. Никому не приходилось гадать по тону сообщения, что имелось в виду под словом «готово»."],
+      ["p", "Больше всего меня удивила одна деталь. В [двух из четырёх конфигураций][filter] агенты всякий раз, когда указывали статус, сообщали об успехе. Ни одного сообщения о неудаче. Адвани исключил эти две конфигурации из анализа. Запуски, в которых агент вообще не указал статус, он тоже отложил в сторону."],
+      ["p", "У двух оставшихся вариантов нашлось [1 879 неудачных попыток с указанным статусом][table]. В 454 случаях агенты сообщили, что не справились. В 1 425 отчитались об успехе. Делим 1 425 на 1 879 и получаем 75,8 %."],
+      ["note", "Для тех, кто захочет перепроверить арифметику. В [таблице 2][table] 454 сообщения о неудаче распределены между двумя вариантами как 295 и 159. В [таблице 11][filter] по тем же вариантам указаны 293 и 161. В сумме оба раза получается 454. Я использую общие числа."],
+      ["h2", "А если начать со слова «готово»?"],
+      ["p", "Чтобы ответить на мой вопрос про календарь, я бы отобрал все задания, которые агент пометил как выполненные. В том числе и те, с которыми он действительно справился. Покажу на примере, насколько меняется картина."],
+      ["grid", {
+        "caption": "Представьте, что мы 100 раз просили перенести встречу",
+        "head": ["Ответ агента", "Перенёс правильно", "Что-то пошло не так"],
+        "rows": [
+          ["Готово", "96", "3"],
+          ["Не получилось", "0", "1"]
+        ],
+        "note": "Эти 100 результатов я придумал для примера. Данные AppWorld приведены в [таблице 2][table]."
+      }],
+      ["p", "Посмотрите на последний столбец. В четырёх случаях что-то пошло не так. В трёх из них агент отчитался об успехе. Получается 75 %."],
+      ["p", "Теперь прочитайте первую строку. Я услышал «готово» 99 раз. В трёх случаях это оказалось неправдой. Получается около 3 %."],
+      ["p", "Ошибки всё те же три. Первый расчёт показывает, как часто я останусь в неведении, если что-то пойдёт не так. Второй показывает, как часто я буду находить проблему, если стану проверять каждое «готово»."],
+      ["p", "Я бы не стал по этим процентам предсказывать поведение вашего ассистента. [В исследовании использовали симуляции][scope], а результат в AppWorld ещё и зависит от того, какие агенты вообще сообщали о неудачах."],
+      ["h2", "Ещё один вторник"],
+      ["p", "Вернёмся к моему календарю. Допустим, агент создал новую встречу на четверг, а исходную во вторник оставил на месте. Мою первую проверку он бы прошёл."],
+      ["p", "Я бы попросил приложение после переноса открыть исходную встречу. Проверил бы новое время, список участников и убедился бы, что во вторник на этой неделе встречи уже нет. А потом заглянул бы в следующий вторник. Я ведь просил перенести созвон «только на этой неделе»."],
+      ["p", "Если приложение не может подтвердить изменение, я хочу, чтобы агент сказал, что именно он не смог проверить. Я успею разобраться сам, пока никому не ушло второе приглашение."],
+      ["p", "Вспомните последнее поручение, которое за вас выполнил ИИ-агент. Где вы можете проверить результат, не спрашивая агента ещё раз?"]
+    ]
+  }
+}

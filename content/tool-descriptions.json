@@ -1,0 +1,113 @@
+{
+  "sources": {
+    "study": "https://arxiv.org/abs/2602.03580v1",
+    "method": "https://arxiv.org/html/2602.03580v1#Sx4",
+    "results": "https://arxiv.org/html/2602.03580v1#Sx5.SSx2",
+    "limits": "https://arxiv.org/html/2602.03580v1#Sx7"
+  },
+  "en": {
+    "title": "Your AI agent reads the tool description. Who checks the code?",
+    "description": "I’d expect an invoice preview to leave the invoice number alone. A study of 10,240 MCP servers made me think about who checks that assumption.",
+    "topic": "AI agents",
+    "blocks": [
+      ["p", "How many invoice numbers should I use up while deciding where to put my logo?"],
+      ["p", "My answer is zero. I might open the preview a dozen times before I’m happy with it. If I ask my AI agent to show me the same dozen versions, I still expect the answer to be zero."],
+      ["p", "Suppose the agent has a tool whose entire description is “Generate a PDF preview of the invoice.” Would you let it run?"],
+      ["h2", "The three PDFs look identical"],
+      ["p", "Here are three ways I could build that tool. In each case you get exactly the PDF you asked for. The difference shows up when someone in accounting opens the application the next morning."],
+      ["grid", {
+        "caption": "One description, three possible implementations",
+        "head": ["What the tool does", "What accounting sees"],
+        "rows": [
+          ["Builds a temporary PDF", "Nothing has changed"],
+          ["Also saves a draft", "A new draft in the queue"],
+          ["Also reserves a number", "The next number has advanced"]
+        ],
+        "note": "A made-up example. All three tools could pass a test that checks only the PDF."
+      }],
+      ["p", "The second version might be exactly what a colleague wants. Close the tab by mistake and the draft is still there. I’d just like to know which version I’m getting before I ask for twelve previews."],
+      ["h2", "What do the descriptions leave out?"],
+      ["p", "The Model Context Protocol, or MCP, gives applications a common way to offer tools to an AI agent. The agent can read a tool’s description when deciding what to call. How much of the behavior behind that description would you expect to find in the documentation?"],
+      ["p", "In a [February 2026 preprint][study], Zhihao Li and colleagues looked at 10,240 MCP servers across 36 categories. One server can offer several tools. Keep that in mind when you read the numbers."],
+      ["p", "Their [automated analysis][method] used language models to describe the functions they found in the source code. They also extracted the features advertised in project files such as the README. Then they compared the two lists by meaning."],
+      ["p", "I like the question they chose. If the documentation promises a feature the code lacks, their measure lets that go. If the code does something the documentation leaves out, that counts against it."],
+      ["p", "The [researchers’ breakdown][results] gives 5,303 full matches and 3,544 mostly matching servers. Another 1,079 matched partially and 314 fell in the lowest group. Adding those last two gives me 1,393 out of 10,240, or 13.6%."],
+      ["p", "That’s a count of servers flagged by a comparison of code and documentation. A missing sentence could be an oversight. The comparison can also be wrong. It can’t tell me the developer’s intent or [how often an agent would make a bad decision][limits]."],
+      ["h2", "Who gets to say what a preview means?"],
+      ["p", "I’d ask the person who owns the invoicing process to finish one sentence. “After I close the preview, I expect…”"],
+      ["p", "Then I’d ask the developer to show what changed in a test account. I’d check the draft list and the next available number before and after two previews of the same invoice. A second click tells me whether I get another draft each time."],
+      ["p", "If the team wants drafts saved, I’d put that in the tool description and the button label. “Save draft and preview” gives me enough information to choose. I’d keep the same check for the next release."],
+      ["p", "Which button in your software would you hesitate to let an agent press twice?"]
+    ]
+  },
+  "de": {
+    "title": "Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?",
+    "description": "Bleibt bei einer Rechnungsvorschau die nächste Nummer frei? Eine Studie zu 10.240 MCP-Servern hat mich auf die Frage gebracht, wer das prüft.",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["p", "Wie viele Rechnungsnummern darf es mich kosten, bis ich weiß, wo mein Logo am besten aussieht?"],
+      ["p", "Für mich ist die Antwort klar. Keine einzige. Vielleicht öffne ich die Vorschau ein Dutzend Mal, bis ich zufrieden bin. Wenn ich meinen KI-Agenten bitte, mir dieselben zwölf Varianten zu zeigen, erwarte ich genau das Gleiche."],
+      ["p", "Angenommen, dem Agenten steht ein Werkzeug zur Verfügung. Die ganze Beschreibung lautet „Erstellt eine PDF-Vorschau der Rechnung“. Würdest du dem Agenten erlauben, es zu benutzen?"],
+      ["h2", "Die drei PDFs sehen gleich aus"],
+      ["p", "Ich könnte dieses Werkzeug auf drei Arten bauen. In jedem Fall bekommst du genau das PDF, das du haben wolltest. Den Unterschied bemerkt am nächsten Morgen jemand in der Buchhaltung beim Öffnen der Anwendung."],
+      ["grid", {
+        "caption": "Eine Beschreibung, drei mögliche Umsetzungen",
+        "head": ["Was das Werkzeug tut", "Was die Buchhaltung sieht"],
+        "rows": [
+          ["Erstellt ein temporäres PDF", "Alles wie vorher"],
+          ["Speichert zusätzlich einen Entwurf", "Ein neuer Entwurf in der Liste"],
+          ["Reserviert auch eine Nummer", "Die nächste freie Nummer ist um eins höher"]
+        ],
+        "note": "Ein erfundenes Beispiel. Wer nur das PDF prüft, könnte alle drei Varianten durchwinken."
+      }],
+      ["p", "Für einen Kollegen wäre die zweite Variante vielleicht ideal. Er schließt aus Versehen den Tab und sein Entwurf ist noch da. Ich wüsste nur gern, welche Variante ich vor mir habe, bevor ich zwölf Vorschauen anfordere."],
+      ["h2", "Was fehlt in der Beschreibung?"],
+      ["p", "Über das Model Context Protocol, kurz MCP, können verschiedene Anwendungen einem KI-Agenten auf einheitliche Weise Werkzeuge anbieten. Der Agent kann anhand der Beschreibung entscheiden, welches er aufruft. Wie viel von dem, was das Werkzeug dann tut, würdest du in der Dokumentation erwarten?"],
+      ["p", "Für einen [Preprint vom Februar 2026][study] untersuchten Zhihao Li und sein Team 10.240 MCP-Server aus 36 Kategorien. Ein Server kann mehrere Werkzeuge anbieten. Das ist bei den folgenden Zahlen wichtig."],
+      ["p", "Bei der [automatisierten Auswertung][method] ließ das Team Sprachmodelle beschreiben, welche Funktionen im Quellcode stecken. Auch aus Projektdateien wie der README ermittelte es die dort angekündigten Funktionen. Anschließend verglich es die beiden Listen inhaltlich."],
+      ["p", "Mir gefällt die Fragestellung. Verspricht die Dokumentation eine Funktion, die im Code fehlt, bleibt das bei der Bewertung außen vor. Tut der Code etwas, das in der Dokumentation fehlt, gibt es dafür Abzüge."],
+      ["p", "Laut [Auswertung][results] stimmten Code und Beschreibung bei 5.303 Servern vollständig und bei 3.544 weitgehend überein. Bei 1.079 war die Übereinstimmung nur teilweise gegeben, 314 fielen in die niedrigste Kategorie. Zähle ich die letzten beiden Gruppen zusammen, komme ich auf 1.393 von 10.240 Servern, also 13,6 %."],
+      ["p", "So viele Server fielen beim Abgleich von Code und Dokumentation auf. Vielleicht hat jemand schlicht einen Satz vergessen. Auch der automatische Vergleich kann sich irren. Was der Entwickler beabsichtigt hat oder [wie oft ein Agent falsch entscheiden würde][limits], lässt sich daraus nicht ablesen."],
+      ["h2", "Wer entscheidet, was eine Vorschau ist?"],
+      ["p", "Ich würde die Person, die für die Rechnungsstellung verantwortlich ist, bitten, einen Satz zu vervollständigen. „Wenn ich die Vorschau schließe, erwarte ich, dass …“"],
+      ["p", "Dann würde ich mir vom Entwickler in einem Testkonto zeigen lassen, was sich ändert. Ich würde zweimal die Vorschau derselben Rechnung öffnen und jeweils vorher und nachher die Entwurfsliste und die nächste freie Nummer prüfen. Beim zweiten Klick sehe ich, ob jedes Mal ein weiterer Entwurf entsteht."],
+      ["p", "Wenn das Team die Entwürfe behalten will, würde ich das in die Beschreibung und auf die Schaltfläche schreiben. „Entwurf speichern und Vorschau öffnen“ sagt mir genug, um mich zu entscheiden. Beim nächsten Update würde ich denselben Test wiederholen."],
+      ["p", "Bei welcher Schaltfläche in deiner Software hättest du Bedenken, einen Agenten zweimal klicken zu lassen?"]
+    ]
+  },
+  "ru": {
+    "title": "ИИ-агент читает описание инструмента. А кто проверяет код?",
+    "description": "Я рассчитываю, что при предпросмотре счёта его номер останется свободным. Изучив работу о 10 240 MCP-серверах, я задумался, кто это проверяет.",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["p", "Сколько номеров счетов я должен потратить, пока решаю, куда поставить логотип?"],
+      ["p", "Мой ответ — ни одного. Может, я открою предпросмотр раз двенадцать, прежде чем мне понравится результат. Если я попрошу ИИ-агента показать те же двенадцать вариантов, ответ останется прежним."],
+      ["p", "Представьте, что у агента есть инструмент, а всё его описание умещается в одну строку. «Создаёт PDF для предварительного просмотра счёта». Вы бы разрешили агенту им воспользоваться?"],
+      ["h2", "Все три PDF выглядят одинаково"],
+      ["p", "Я мог бы написать этот инструмент тремя способами. В каждом случае вы получите ровно тот PDF, который просили. Разницу заметит бухгалтер, когда на следующее утро откроет программу."],
+      ["grid", {
+        "caption": "Одно описание и три варианта реализации",
+        "head": ["Что делает инструмент", "Что видит бухгалтер"],
+        "rows": [
+          ["Создаёт временный PDF", "Всё как прежде"],
+          ["Заодно сохраняет черновик", "В списке новый черновик"],
+          ["Ещё и резервирует номер", "Следующий свободный номер на единицу больше"]
+        ],
+        "note": "Пример я придумал. Если в тесте проверять только PDF, его могут пройти все три варианта."
+      }],
+      ["p", "Кому-то из коллег второй вариант подойдёт идеально. Случайно закрыл вкладку, а черновик остался. Я просто хотел бы знать, какой вариант мне достался, прежде чем открывать предпросмотр двенадцать раз."],
+      ["h2", "О чём умолчали в описании?"],
+      ["p", "С помощью Model Context Protocol, или MCP, разные приложения могут предлагать ИИ-агенту инструменты в едином формате. Выбирая, какой инструмент вызвать, агент может прочитать его описание. Как вы думаете, насколько полно документация отражает то, что произойдёт при вызове?"],
+      ["p", "В [препринте за февраль 2026 года][study] Чжихао Ли и его коллеги изучили 10 240 MCP-серверов из 36 категорий. Один сервер может предлагать несколько инструментов. Это важно учитывать, когда смотришь на цифры."],
+      ["p", "Исследователи [автоматизировали сравнение][method]. Сначала они попросили языковые модели описать функции, которые нашли в исходном коде. Из файлов проекта, например README, собрали список заявленных возможностей. Затем сравнили оба списка по смыслу."],
+      ["p", "Мне понравилась сама постановка вопроса. Если документация обещает функцию, которой нет в коде, на оценку это не влияет. Если код делает что-то, о чём в документации не сказано, оценка снижается."],
+      ["p", "Судя по [результатам исследования][results], у 5 303 серверов описание и код совпали полностью, у 3 544 — по большей части. Ещё у 1 079 совпадение было частичным, а 314 попали в самую низкую категорию. Складываю две последние группы и получаю 1 393 сервера из 10 240, или 13,6 %."],
+      ["p", "Столько серверов выделила автоматическая проверка. Возможно, кто-то просто забыл добавить в описание одну фразу. Да и сама проверка могла ошибиться. По этим данным я не могу судить о намерениях разработчика и о том, [как часто агент будет ошибаться при выборе][limits]."],
+      ["h2", "Кто решает, что такое предпросмотр?"],
+      ["p", "Я бы попросил человека, который отвечает за выставление счетов, закончить одно предложение. «Когда я закрою предпросмотр, я рассчитываю, что…»"],
+      ["p", "Затем попросил бы разработчика показать на тестовой учётной записи, что изменилось. Дважды открыл бы предпросмотр одного и того же счёта. Каждый раз до и после проверил бы список черновиков и следующий свободный номер. После второго нажатия станет понятно, появляется ли каждый раз новый черновик."],
+      ["p", "Если команда хочет сохранять черновики, я бы так и написал в описании инструмента и на самой кнопке. Надписи «Сохранить черновик и открыть предпросмотр» мне хватит, чтобы принять решение. После обновления я бы повторил ту же проверку."],
+      ["p", "Какую кнопку в вашей программе вы бы не рискнули дать агенту нажать дважды?"]
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten? · Denis Makagonov</title>
+  <meta name="description" content="In drei Chats zählt die KI gleich viele Kunden. Mit dem Vormonat im Vergleich ergibt sich mal ein Plus, mal ein Minus, mal keine Veränderung. Was kommt in deinen Bericht?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/same-question/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/same-question/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/same-question/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/same-question/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/same-question/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/same-question/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten? · Denis Makagonov">
+  <meta property="og:description" content="In drei Chats zählt die KI gleich viele Kunden. Mit dem Vormonat im Vergleich ergibt sich mal ein Plus, mal ein Minus, mal keine Veränderung. Was kommt in deinen Bericht?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/same-question/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/same-question/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/same-question/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>3 Min. Lesezeit</span></div><h1>Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Wie viele aktive Kunden hatten wir im Mai?</p>
+<p>Stell dir vor, ich frage meinen KI-Agenten in drei neuen Chats. Die Antworten lauten 100, 100 und 100. Ich will die Zahl gerade auf eine Folie setzen, da bittet mich jemand, noch einen Pfeil danebenzusetzen.</p>
+<p>In welche Richtung soll er zeigen?</p>
+<h2>Eine Spalte mehr</h2>
+<p>Ich habe mir ein kleines Beispiel ausgedacht. Wir verkaufen Abos an Firmen. Manche bezahlen im Januar gleich fürs ganze Jahr. Andere melden sich in der kostenlosen Testphase jeden Tag an. Ein paar zahlen noch lange nach ihrem letzten Besuch weiter.</p>
+<figure class="comparison">
+      <input type="checkbox" id="compare"><label for="compare">Mai mit April vergleichen</label><table class="rates grid"><caption>Drei Möglichkeiten, aktive Firmen zu zählen</caption>
+        <thead><tr><th scope="col">Kriterium</th><th scope="col">April</th><th scope="col">Mai</th></tr></thead>
+        <tbody><tr><th scope="row">Mindestens eine Anmeldung</th><td>80</td><td>100<span class="change">+25 %</span></td></tr>
+<tr><th scope="row">Mindestens eine Zahlung</th><td>125</td><td>100<span class="change">-20 %</span></td></tr>
+<tr><th scope="row">Bezahltes Abo am Monatsende</th><td>100</td><td>100<span class="change">0 %</span></td></tr></tbody>
+      </table><div class="visit-note">Fiktive Daten. Pro Zeile und Monat zählt jede Firma höchstens einmal. Sie kann in mehreren Zeilen vorkommen.</div></figure>
+<p>Hat der Agent die Anmeldungen geprüft, zeichne ich einen Pfeil nach oben. Es haben sich 25 % mehr Firmen angemeldet. Hat er sich die Zahlungen angesehen, zeigt der Pfeil nach unten. 20 % weniger Firmen haben uns Geld überwiesen. Bei den Abos kann ich den Stift weglegen.</p>
+<p>Alle drei Abfragen können einwandfrei laufen. An der Spalte für Mai erkenne ich beim besten Willen nicht, welche es war.</p>
+<h2>Was änderte sich bei 41 von 50 Fragen?</h2>
+<p>Teja Venkat Kolli und sein Team haben bei einem großen Online-Marktplatz <a class="source" href="https://arxiv.org/abs/2609.09182">einen internen KI-Agenten für Datenanalysen untersucht</a>. Sie konnten sehen, welche Tabellen er sich anschaute, welche Abfragen er ausführte, welche Ergebnisse er bekam und was er schließlich antwortete.</p>
+<p>Das Team wählte <a class="source" href="https://arxiv.org/html/2609.09182v1#S5">je zehn Fragen aus fünf Geschäftsbereichen</a>. Jede Frage stellten die Forscher dreimal in der Konfiguration Fast und dreimal in der Konfiguration Reasoning. Die Werkzeuge und die Vorlage für den Prompt blieben gleich. Am Ende hatten sie 300 Protokolle, in denen sie jeden Schritt nachvollziehen konnten.</p>
+<p>Reasoning sah vielversprechend aus. In <a class="source" href="https://arxiv.org/html/2609.09182v1#S6.T3">73 % der Durchläufe</a> lieferte der Agent eine Antwort auf Basis echter Daten. Bei Fast waren es 21 %. Ich wäre versucht, zu wechseln.</p>
+<p>Dann kam ich zu <a class="source" href="https://arxiv.org/html/2609.09182v1#S6.T6">Tabelle 6</a>. Bei 41 der 50 Fragen griff Reasoning im Lauf der drei Versuche auf unterschiedliche Kombinationen von Tabellen zurück oder legte die Abfrage anders aus. Bei weiteren acht schwankten die Zahlen. Eine einzige Frage stufte das Team als stabil ein.</p>
+<p>Jede der 41 Fragen zählt genau einmal. Wie viele Antworten falsch waren, wissen wir damit noch nicht. Zwei Tabellen können gleichwertige Daten enthalten. Und ein Agent kann dreimal hintereinander dieselbe falsche Tabelle wählen.</p>
+<h2>Für die Überschrift reicht’s</h2>
+<p>Für die zehn Finanzfragen hatten Fachleute aus dem Unternehmen ausführliche Musterantworten erstellt und gegengeprüft. Bei <a class="source" href="https://arxiv.org/html/2609.09182v1#S6.SS3">einem Vergleich mit dem Vorjahr</a> wichen die Umsatzzahlen für das erste Quartal nur um rund 0,3 % von den Referenzwerten ab.</p>
+<p>Der Agent hatte eine andere Tabelle verwendet als die von der Finanzabteilung vorgegebene. Außerdem fehlte die Aufschlüsselung nach Anzahl der Projekte und Umsatz pro Projekt. Wenn ich entscheiden will, ob wir mehr Projekte gewinnen oder unsere Preise überprüfen sollten, frage ich genau deshalb nach.</p>
+<p>Die <a class="source" href="https://arxiv.org/html/2609.09182v1#S9">Autoren des Preprints</a> hatten Einblick in das System eines einzigen Unternehmens. Drei Versuche können einen Unterschied aufdecken. Wie oft er auftritt, lässt sich daraus kaum abschätzen.</p>
+<h2>Zwei Kunden für meinen Test</h2>
+<p>Ich würde zwei Firmen in die Testdaten aufnehmen. Die eine hat im Januar fürs ganze Jahr bezahlt und sich im Mai kein einziges Mal angemeldet. Die andere nutzt täglich das Probeabo. Dann würde ich die Person, die den Bericht verantwortet, fragen, welche der beiden Firmen im Mai mitzählt.</p>
+<p>Ich würde die Frage mit demselben Datenstand mehrmals stellen und in den Abfrageergebnissen die Kundennummern prüfen. Selbst wenn jedes Mal 100 herauskommt, sehe ich, ob ein Kunde unbemerkt an die Stelle des anderen getreten ist.</p>
+<p>Wenn ich deinen Monatsbericht aufschlage, an welchen zwei Kunden würdest du mir erklären, was „aktiv“ heißt?</p></div>
+      <details class="series" id="series">
+      <summary><span>Was KI-Agenten wirklich tun</span><span>8 / 10</span></summary>
+      <nav aria-label="Alle Teile der Serie"><ol><li><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</a></li>
+<li><a href="/de/articles/citation-check/">Die KI nennt eine Quelle. Belegt sie auch die Aussage?</a></li>
+<li><a href="/de/articles/reviewer-prompts/">Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</a></li>
+<li><a href="/de/articles/shopping-badges/">Wer entscheidet, was dein KI-Agent kauft?</a></li>
+<li><a href="/de/articles/tool-descriptions/">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</a></li>
+<li><a href="/de/articles/booking-privacy/">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</a></li>
+<li><a href="/de/articles/ask-permission/">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</a></li>
+<li><span aria-current="page">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</span></li>
+<li><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?</a></li>
+<li><a href="/de/articles/agent-done/">Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

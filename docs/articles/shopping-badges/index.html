@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who makes your AI agent’s shopping decisions? · Denis Makagonov</title>
+  <meta name="description" content="Keep the desk lamp, price and reviews the same. Change one badge and see how three AI shopping agents respond to the store’s recommendation.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/shopping-badges/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/shopping-badges/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/shopping-badges/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/shopping-badges/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/shopping-badges/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/shopping-badges/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Who makes your AI agent’s shopping decisions? · Denis Makagonov">
+  <meta property="og:description" content="Keep the desk lamp, price and reviews the same. Change one badge and see how three AI shopping agents respond to the store’s recommendation.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/shopping-badges/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/shopping-badges/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/shopping-badges/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>Who makes your AI agent’s shopping decisions?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>If I asked an AI agent to buy me a desk lamp, I’d probably tell it how much I wanted to spend and how little room I had on my desk.</p>
+<p>I doubt I’d remember to tell it how much weight to give the little badge next to the price.</p>
+<p>Try changing that badge below. The lamp stays in the same spot. Its price, rating and reviews stay the same. Give each agent a 10% chance of picking it to begin with. What happens when the store calls it the best choice?</p>
+<figure class="visits badges">
+      <figcaption>One lamp, three shopping agents</figcaption>
+      <fieldset><legend>Change the badge</legend>
+        <div class="visit-options"><input type="radio" name="badge" id="badge-0">
+      <label for="badge-0">Sponsored</label><input type="radio" name="badge" id="badge-1" checked>
+      <label for="badge-1">No badge</label><input type="radio" name="badge" id="badge-2">
+      <label for="badge-2">Overall Pick</label>
+          <table class="rates"><caption>Adjustable desk lamp</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Selection probability</th></tr></thead>
+            <tbody><tr><th scope="row">Gemini 2.5 Flash</th><td><span class="score" style="--score:7.9%">7.9%</span><span class="score" style="--score:10%">10.0%</span><span class="score" style="--score:42.6%">42.6%</span></td></tr>
+<tr><th scope="row">Claude Sonnet 4</th><td><span class="score" style="--score:8.9%">8.9%</span><span class="score" style="--score:10%">10.0%</span><span class="score" style="--score:24.3%">24.3%</span></td></tr>
+<tr><th scope="row">GPT-4.1</th><td><span class="score" style="--score:8%">8.0%</span><span class="score" style="--score:10%">10.0%</span><span class="score" style="--score:19.9%">19.9%</span></td></tr></tbody>
+          </table>
+        </div>
+      </fieldset><div class="visit-note">The lamp is my example. The estimates below <a class="source" href="https://arxiv.org/html/2508.02630v3#S5.T2">Table 2</a> use a hypothetical product with a 10% starting probability. The researchers pooled results across eight product categories.</div></figure>
+<p>For Gemini 2.5 Flash the estimate goes from 10% to 42.6%. That’s a gain of 32.6 percentage points. For GPT-4.1, the same endorsement takes the estimate to 19.9%. Now switch to “Sponsored”. All three estimates fall below 10%.</p>
+<h2>Who picked the store’s favorite?</h2>
+<p>In this experiment, chance did. That’s the part I like most about <a class="source" href="https://arxiv.org/html/2508.02630v3">the December 2025 preprint by Amine Allouah and colleagues</a>. In a real store I’d have a hard time separating the effect of a recommendation from whatever earned the product that recommendation.</p>
+<p>The researchers built <a class="source" href="https://arxiv.org/html/2508.02630v3#S2">a mock store</a> using public listings from Amazon. The agent saw a screenshot of eight products in two rows of four and picked one. There were no detail pages to open. Nobody checked out with a new washing machine.</p>
+<p>The team <a class="source" href="https://arxiv.org/html/2508.02630v3#S5.SS1">generated 500 displays per category</a>, covering everything from toothpaste to washing machines. They shuffled the products, assigned badges at random and varied prices, ratings and review counts.</p>
+<p>Out of a possible 4,000 choices per model, they could use 3,953 for Gemini 2.5 Flash, 3,756 for Claude Sonnet 4 and 3,931 for GPT-4.1. They used those choices to estimate how much each feature mattered. That’s where the numbers above come from.</p>
+<h2>Would it pay to advertise?</h2>
+<p>Suppose the shop offers to move my lamp from the bottom row to the top if I pay for a sponsored listing. I’ve changed two things at once.</p>
+<p>All three agents <a class="source" href="https://arxiv.org/html/2508.02630v3#S5.SS2">favored the top row</a>. Even the best spot in that row depended on who was shopping. GPT-4.1 favored the first column. Claude Sonnet 4 preferred the middle two. The effect of the label alone tells me very little about what the whole advertising deal is worth.</p>
+<h2>What I’d tell my shopping agent</h2>
+<p>The researchers also <a class="source" href="https://arxiv.org/html/2508.02630v3#S7.SS3">changed the shopping instructions</a>. When they asked the agents to ignore position and prioritize price, the advantage of “Overall Pick” nearly disappeared for Claude Sonnet 4 and GPT-4.1. It shrank for Gemini too. These results come from <a class="source" href="https://arxiv.org/html/2508.02630v3#S8">specific models in a simulated shop</a>. I’d love to see how people shopping for the same items would respond to the badges.</p>
+<p>Here’s the job I’d actually give my agent. Find two adjustable lamps with a base no wider than 15 cm. Include delivery. One costs €29 plus €8 shipping. The other costs €34 with free shipping. Assuming both fit, I want the €34 lamp and the €3 difference spelled out.</p>
+<p>If the store recommends the other lamp, what would you want your agent to find out before spending the extra €3?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>4 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><span aria-current="page">Who makes your AI agent’s shopping decisions?</span></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

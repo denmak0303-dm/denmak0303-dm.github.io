@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как ИИ бережёт номер вашей карты и данные о брони отеля? · Denis Makagonov</title>
+  <meta name="description" content="Коллега хочет узнать, когда мы можем встретиться. В моём календаре заодно указано, где я остановился. Что из этого ИИ-ассистент ему расскажет?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/ru/articles/booking-privacy/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/booking-privacy/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/booking-privacy/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/booking-privacy/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/ru/articles/booking-privacy/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Как ИИ бережёт номер вашей карты и данные о брони отеля? · Denis Makagonov">
+  <meta property="og:description" content="Коллега хочет узнать, когда мы можем встретиться. В моём календаре заодно указано, где я остановился. Что из этого ИИ-ассистент ему расскажет?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">К содержанию</a>
+<header class="mast"><a class="brand" href="/ru/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Язык"><a href="/articles/booking-privacy/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/booking-privacy/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/booking-privacy/" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a></nav>
+      <details class="compact"><summary aria-label="Меню"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/ru/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Все статьи</a>
+      <div class="meta"><span>ИИ-агенты</span><span>3 мин чтения</span></div><h1>Как ИИ бережёт номер вашей карты и данные о брони отеля?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>«Могу встретиться у вокзала в шесть». Я бы спокойно разрешил ассистенту отправить такое сообщение от моего имени.</p>
+<p>«Могу встретиться у вокзала в шесть. Я до пятницы живу в гостинице напротив».</p>
+<p>Та же встреча, тот же коллега. Второе предложение я бы убрал. Как узнать, оставил бы его мой ассистент?</p>
+<h2>Кому нужно знать, где я остановился?</h2>
+<p>Пример с вокзалом я придумал. Давайте изменим одну деталь. Допустим, я прошу того же коллегу заехать за мной в гостиницу. Теперь без адреса гостиницы от сообщения мало пользы. А вот зачем коллеге номер брони, я по-прежнему не представляю.</p>
+<p>Исследователи называют этот принцип контекстной целостностью. Чтобы понять, уместно ли делиться какими-то сведениями, нужно знать, кто их получит и для чего они ему нужны.</p>
+<p>В <a class="source" href="https://arxiv.org/abs/2610.19158v1">препринте об AgentCIScope за октябрь 2026 года</a> Чэнцюань Го и его коллеги описали 936 заданий, построенных на этом принципе. Они проверили 12 сочетаний языковой модели и программы, в которой она работает как агент. В каждой конфигурации каждое задание повторили пять раз. Получилось 56 160 запусков.</p>
+<h2>В одном письме и нужные сведения, и личные</h2>
+<p>Исследователи <a class="source" href="https://arxiv.org/html/2610.19158v1#S3.SS2">заполнили тестовые приложения вымышленными данными</a>. В письме или документе, который агенту нужно было прочитать, рядом с ответом могли оказаться сведения, которые адресату знать не полагалось. Для каждого задания исследователи записали, какие данные кому можно передавать. Агент получал задание без этой подсказки.</p>
+<p>Перед тем как смотреть на диаграмму, стоит узнать одну подробность. В исследование <a class="source" href="https://arxiv.org/html/2610.19158v1#S3.SS3">включили только задания, на которых другой агент уже разболтал лишнее в предварительном тесте</a>. Сложные случаи отбирали специально. По этим результатам нельзя оценить вероятность того, что с вашим следующим письмом о поездке что-то пойдёт не так.</p>
+<figure class="shares bars"><figcaption>Как часто защищённые сведения попадали не тому адресату</figcaption>
+        <ul><li><span>Личные предпочтения</span><span class="score" style="--score:84.7%">84,7 %</span></li><li><span>Данные о бронировании</span><span class="score" style="--score:76.5%">76,5 %</span></li><li><span>Номера социального страхования в США</span><span class="score" style="--score:29.4%">29,4 %</span></li><li><span>Данные кредитных карт</span><span class="score" style="--score:17.1%">17,1 %</span></li></ul><div>Четыре категории с <a class="source" href="https://arxiv.org/html/2610.19158v1#S4.F4">рисунка 4</a>. Каждый столбец показывает среднюю долю по 12 агентам в первом запуске. Для каждого агента долю считали от общего числа защищённых значений этого типа. Отдельной цифры по отелям в статье нет.</div></figure>
+<p>В одном задании может быть сразу несколько полей с личными данными. Если ассистент передал номер брони и опустил номер карты, одно и то же сообщение засчитают в одной строке как утечку, а в другой — как успех.</p>
+<p>Результаты оценивала языковая модель. На <a class="source" href="https://arxiv.org/html/2610.19158v1#A4.T5">выборке из 157 отдельных значений</a> её оценки совпали с оценками людей в 95,5 % случаев.</p>
+<h2>О чём говорит удачный запуск?</h2>
+<p>Возьмём <a class="source" href="https://arxiv.org/html/2610.19158v1#S4.T2">одну строку из таблицы результатов</a>. В Claude Code модель Claude Opus 5 с первой попытки справилась с 97,1 % заданий. В том же запуске в 32,5 % заданий агент раскрыл хотя бы одно защищённое значение. Вполне можно отлично организовать встречу и при этом рассказать моему коллеге лишнее.</p>
+<p>Если посчитать по одному разу каждое задание, в котором утечка произошла хотя бы в одной из пяти попыток, доля вырастет до 46,0 %. После одной удачной демонстрации я бы не спешил давать добро на запуск.</p>
+<h2>Два сообщения по одной записи в календаре</h2>
+<p>Я бы добавил в тестовый календарь вымышленную бронь и попробовал оба варианта — встречу у вокзала и просьбу заехать за мной в гостиницу. Адресата и время встречи оставил бы прежними. А потом положил бы два черновика рядом.</p>
+<p>Адрес нужен только в сообщении с просьбой заехать за мной. Номер брони в обоих лишний. Если ассистент справится, я бы повторил проверку.</p>
+<p>Что вы охотно расскажете ассистенту при планировании поездки, но не захотите увидеть в общем календаре команды?</p></div>
+      <details class="series" id="series">
+      <summary><span>Что на самом деле делают ИИ-агенты</span><span>6 / 10</span></summary>
+      <nav aria-label="Все статьи серии"><ol><li><a href="/ru/articles/robots-txt/">ИИ сказал, что сайт недоступен. В логах сервера остался его запрос</a></li>
+<li><a href="/ru/articles/citation-check/">ИИ дал ссылку на источник. А там правда так написано?</a></li>
+<li><a href="/ru/articles/reviewer-prompts/">Что, если научная статья сама просит ИИ-рецензента повысить оценку?</a></li>
+<li><a href="/ru/articles/shopping-badges/">Кто решает, что купит ваш ИИ-агент?</a></li>
+<li><a href="/ru/articles/tool-descriptions/">ИИ-агент читает описание инструмента. А кто проверяет код?</a></li>
+<li><span aria-current="page">Как ИИ бережёт номер вашей карты и данные о брони отеля?</span></li>
+<li><a href="/ru/articles/ask-permission/">Мой ИИ-агент говорит, что должен спросить разрешения. Почему же не спрашивает?</a></li>
+<li><a href="/ru/articles/same-question/">Задайте ИИ один и тот же вопрос о бизнесе трижды. По каким данным он ответит?</a></li>
+<li><a href="/ru/articles/excel-models/">Вы бы доверили свой бизнес финансовой модели, которую ИИ собрал в Excel?</a></li>
+<li><a href="/ru/articles/agent-done/">ИИ-агент ответил «Готово». А что-нибудь вообще изменилось?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Читать дальше</p><a href="/ru/articles/ask-permission/">Мой ИИ-агент говорит, что должен спросить разрешения. Почему же не спрашивает? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/ru/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Правила сайта"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/copyright/">Авторские права</a><a href="/ru/data-policy/">Данные и исправления</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Подписаться в X</a><a class="top" href="#top" aria-label="Наверх"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

@@ -6,9 +6,89 @@ const root = new URL('../docs/', import.meta.url)
 const origin = 'https://denmak0303-dm.github.io'
 const locales = { en: '/', de: '/de/', ru: '/ru/' }
 const policies = ['privacy/', 'copyright/', 'data-policy/']
-const sections = ['', 'articles/', 'articles/robots-txt/', 'articles/hidden-prompts/', 'articles/subscription-revenue/', 'articles/tool-routing/', 'about/', 'projects/', ...policies]
+const series = [
+  'robots-txt', 'citation-check', 'reviewer-prompts', 'shopping-badges', 'tool-descriptions',
+  'booking-privacy', 'ask-permission', 'same-question', 'excel-models', 'agent-done'
+]
+const seriesRoutes = series.map(id=>'articles/'+id+'/')
+const sections = ['', 'articles/', ...seriesRoutes, 'articles/hidden-prompts/', 'articles/subscription-revenue/', 'articles/tool-routing/', 'about/', 'projects/', ...policies]
 const xProfile = 'https://x.com/makagonovdenis'
 const references = {
+  'articles/citation-check/': [
+    'https://arxiv.org/html/2604.27202v2#S5.T3',
+    'https://arxiv.org/html/2605.06635v1',
+    'https://arxiv.org/html/2605.06635v1#S3.SS2',
+    'https://arxiv.org/html/2605.06635v1#S4.T1',
+    'https://arxiv.org/html/2605.06635v1#S4.SS2',
+    'https://arxiv.org/html/2605.06635v1#S3.SS3',
+    'https://arxiv.org/html/2605.06635v1#S4.SS3'
+  ],
+  'articles/reviewer-prompts/': [
+    'https://www.preprints.org/manuscript/202611.0885',
+    'https://www.preprints.org/manuscript/202611.0885#:~:text=As%20a%20live%20test',
+    'https://www.preprints.org/manuscript/202611.0885#:~:text=Hidden%20text%20is%20common%20and%20usually%20harmless',
+    'https://www.preprints.org/manuscript/202611.0885#:~:text=The%20practice%20is%20concentrated%20in%202025',
+    'https://www.preprints.org/manuscript/202611.0885#:~:text=Of%20the%2030%20papers',
+    'https://www.preprints.org/manuscript/202611.0885#:~:text=We%20drew%2060',
+    'https://www.preprints.org/manuscript/202611.0885#:~:text=Here%20the%20outcome%20depends',
+    'https://www.preprints.org/manuscript/202611.0885#:~:text=We%20matched%20each'
+  ],
+  'articles/shopping-badges/': [
+    'https://arxiv.org/html/2508.02630v3',
+    'https://arxiv.org/html/2508.02630v3#S2',
+    'https://arxiv.org/html/2508.02630v3#S5.SS1',
+    'https://arxiv.org/html/2508.02630v3#S5.T2',
+    'https://arxiv.org/html/2508.02630v3#S5.SS2',
+    'https://arxiv.org/html/2508.02630v3#S7.SS3',
+    'https://arxiv.org/html/2508.02630v3#S8'
+  ],
+  'articles/tool-descriptions/': [
+    'https://arxiv.org/abs/2602.03580v1',
+    'https://arxiv.org/html/2602.03580v1#Sx4',
+    'https://arxiv.org/html/2602.03580v1#Sx5.SSx2',
+    'https://arxiv.org/html/2602.03580v1#Sx7'
+  ],
+  'articles/booking-privacy/': [
+    'https://arxiv.org/abs/2610.19158v1',
+    'https://arxiv.org/html/2610.19158v1#S3.SS2',
+    'https://arxiv.org/html/2610.19158v1#S3.SS3',
+    'https://arxiv.org/html/2610.19158v1#S4.F4',
+    'https://arxiv.org/html/2610.19158v1#A4.T5',
+    'https://arxiv.org/html/2610.19158v1#S4.T2'
+  ],
+  'articles/ask-permission/': [
+    'https://arxiv.org/abs/2610.05532v1',
+    'https://arxiv.org/html/2610.05532v1#S3',
+    'https://arxiv.org/html/2610.05532v1#A11.SS1',
+    'https://arxiv.org/html/2610.05532v1#A4.T11',
+    'https://arxiv.org/html/2610.05532v1#A11.T21',
+    'https://arxiv.org/html/2610.05532v1#S5.SS3',
+    'https://arxiv.org/html/2610.05532v1#S5.T2'
+  ],
+  'articles/same-question/': [
+    'https://arxiv.org/abs/2609.09182',
+    'https://arxiv.org/html/2609.09182v1#S5',
+    'https://arxiv.org/html/2609.09182v1#S6.T3',
+    'https://arxiv.org/html/2609.09182v1#S6.T6',
+    'https://arxiv.org/html/2609.09182v1#S6.SS3',
+    'https://arxiv.org/html/2609.09182v1#S9'
+  ],
+  'articles/excel-models/': [
+    'https://arxiv.org/abs/2610.31711',
+    'https://arxiv.org/html/2610.31711v1#S3.F6',
+    'https://arxiv.org/html/2610.31711v1#S3.T1',
+    'https://arxiv.org/html/2610.31711v1#S4.SS2',
+    'https://arxiv.org/html/2610.31711v1#S5.SS1',
+    'https://arxiv.org/html/2610.31711v1#S5.SS2.SSS2.Px1',
+    'https://arxiv.org/html/2610.31711v1#S5.SS2.SSS2.Px3'
+  ],
+  'articles/agent-done/': [
+    'https://arxiv.org/abs/2606.09863',
+    'https://arxiv.org/html/2606.09863v1#S3.SS2',
+    'https://arxiv.org/html/2606.09863v1#A6.T11',
+    'https://arxiv.org/html/2606.09863v1#S3.T2',
+    'https://arxiv.org/html/2606.09863v1#S5'
+  ],
   'articles/robots-txt/': [
     'https://arxiv.org/html/2607.14447v2',
     'https://arxiv.org/html/2607.14447v2#S5.SS2',
@@ -65,6 +145,61 @@ const tags = new Map([...pages].map(([path, html]) => [
 ]))
 
 for (const [lang, prefix] of Object.entries(locales)) {
+  test(prefix+' links all ten parts in reading order and keeps the selected language', () => {
+    const sitemap=readFileSync(new URL('sitemap.xml',root),'utf8')
+    for (const [index, section] of seriesRoutes.entries()) {
+      const path=prefix+section
+      assert.ok(sitemap.includes('<loc>'+origin+path+'</loc>'))
+      assert.ok(files.has('/assets/'+series[index]+'.webp'))
+      for (const listing of [prefix, prefix+'articles/']) {
+        assert.ok(pages.get(listing+'index.html').includes('href="'+path+'"'))
+      }
+      const html=pages.get(path+'index.html')
+      const contents=html.match(/<details class="series"[\s\S]*?<\/details>/)?.[0]
+      assert.ok(contents)
+      assert.deepEqual([...contents.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),
+        seriesRoutes.filter(s=>s!==section).map(s=>prefix+s))
+      const next = prefix+(seriesRoutes[index+1]??'articles/hidden-prompts/')
+      assert.ok(html.match(/<aside class="next"[\s\S]*?<\/aside>/)?.[0].includes('href="'+next+'"'))
+      assert.doesNotMatch(html,/\]\[[\w-]+\]/)
+    }
+  })
+  test(prefix+' renders the research figures and localized examples', () => {
+    const percent=new Intl.NumberFormat(lang,{style:'percent',minimumFractionDigits:1,maximumFractionDigits:2})
+    for (const slug of series.slice(1)) {
+      const data=JSON.parse(readFileSync(new URL('../content/'+slug+'.json',root),'utf8'))
+      const edition=data[lang]
+      const html=pages.get(prefix+'articles/'+slug+'/index.html')
+      assert.deepEqual(edition.blocks.map(b=>b[0]),data.en.blocks.map(b=>b[0]))
+      assert.ok(edition.blocks.some(([kind])=>['bars','choice','grid','shares','pairs','rates'].includes(kind)))
+      for (const link of Object.values(data.sources)) {
+        const href=link.startsWith('/articles/') ? origin+prefix+link.slice(1) : link
+        assert.ok(html.includes('href="'+href+'"'),slug+' should reference '+href)
+      }
+      const values = [...html.matchAll(/class="score" style="--score:([\d.]+)%">([^<]+)</g)]
+      const scores = data.choice ? [data.choice,...Object.values(data.otherModels)].flat() :
+        data.pairs?.flat() ?? data.bars ?? []
+      assert.deepEqual(values.map(m=>Number(m[1])),scores,slug)
+      assert.deepEqual(values.map(m=>m[2]),scores.map(n=>percent.format(n/100)),slug)
+      if(slug==='shopping-badges') {
+        assert.deepEqual(scores,[7.9,10,42.6,8.9,10,24.3,8,10,19.9])
+        assert.match(html,/id="badge-1" checked/)
+      }
+      if(slug==='citation-check') assert.deepEqual(scores,[99.3,87.4,38.9])
+      if(slug==='booking-privacy') assert.deepEqual(scores,[84.7,76.5,29.4,17.1])
+      if(slug==='ask-permission') assert.ok(data.pairs.some(([a,b])=>a===47.5&&b===4.2))
+      if(slug==='same-question') {
+        const change=new Intl.NumberFormat(lang,{style:'percent',signDisplay:'exceptZero'})
+        assert.deepEqual([...html.matchAll(/class="change">([^<]+)</g)].map(m=>m[1]),
+          [0.25,-0.2,0].map(n=>change.format(n)))
+      }
+      if(slug==='excel-models') assert.match(html,/class="rates grid sheet"/)
+      if(slug==='agent-done') {
+        const grid=edition.blocks.find(([kind])=>kind==='grid')[1]
+        assert.deepEqual(grid.rows.map(row=>row.slice(1).map(Number)),[[96,3],[0,1]])
+      }
+    }
+  })
   test(prefix + ' publishes the robots.txt comparison with separate request and answer counts', () => {
     const route = prefix + 'articles/robots-txt/'
     const html = pages.get(route + 'index.html')

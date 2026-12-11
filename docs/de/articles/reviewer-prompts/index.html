@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet? · Denis Makagonov</title>
+  <meta name="description" content="In 58 Arbeiten fanden sich Bitten an KI-Gutachter, sie besser zu bewerten. Einige Modelle kamen dem im Test nach. Wurden die Arbeiten öfter veröffentlicht?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/reviewer-prompts/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/reviewer-prompts/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/reviewer-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet? · Denis Makagonov">
+  <meta property="og:description" content="In 58 Arbeiten fanden sich Bitten an KI-Gutachter, sie besser zu bewerten. Einige Modelle kamen dem im Test nach. Wurden die Arbeiten öfter veröffentlicht?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/reviewer-prompts/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/reviewer-prompts/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/reviewer-prompts/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>3 Min. Lesezeit</span></div><h1>Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Meine Lieblingsfußnote in <a class="source" href="https://www.preprints.org/manuscript/202611.0885">Soumya Patels Studie über versteckte Botschaften in wissenschaftlichen Arbeiten</a> verrät, dass auch in dieser Studie eine Botschaft versteckt ist.</p>
+<p>Patel hat <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=As%20a%20live%20test">einen harmlosen Satz in die PDF-Datei eingebaut</a>, um das Prüfprogramm zu testen, und den Lesern verraten, wo er steht. Ein guter Grund, erst einmal nachzusehen, was ein solches Programm zählt, bevor man Rückschlüsse auf die Autoren zieht.</p>
+<h2>Wie oft bittet eine Arbeit um ein besseres Gutachten?</h2>
+<p>Der noch nicht begutachtete Preprint vom November 2026 erfasst 1.038.904 Arbeiten, die zwischen Januar 2023 und Oktober 2026 erstmals bei arXiv eingereicht wurden. Einschließlich der überarbeiteten Fassungen waren das 1.431.225 PDF-Dateien.</p>
+<p>Das Programm fand <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=Hidden%20text%20is%20common%20and%20usually%20harmless">in 10,9 % dieser Dateien versteckten Text</a>. Denk an eine eingescannte Seite, unter der eine durchsuchbare Textebene liegt. Oder an eine Grafik, die ein Stück über den Seitenrand hinausragt.</p>
+<p>Patel suchte nach bekannten Formulierungen, ließ zusätzlich Sprachmodelle nach Aufforderungen suchen und prüfte die Fundstellen von Hand. In 58 Arbeiten wurde ein KI-Gutachter um eine bessere Bewertung gebeten. Das entspricht etwa einer von 18.000 Arbeiten.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Arbeiten auf arXiv mit der Bitte um ein besseres Gutachten</caption>
+        <thead><tr><th scope="col">Ersteinreichung</th><th scope="col">Je 100.000 Arbeiten</th></tr></thead>
+        <tbody><tr><th scope="row">Jan.–Nov. 2022</th><td>0</td></tr>
+<tr><th scope="row">2023</th><td>0,5</td></tr>
+<tr><th scope="row">2024</th><td>2,9</td></tr>
+<tr><th scope="row">2025</th><td>14,8</td></tr>
+<tr><th scope="row">Jan.–Okt. 2026</th><td>2,6</td></tr></tbody>
+      </table><div class="visit-note">Zahlen nach Einreichungsjahr aus <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=The%20practice%20is%20concentrated%20in%202025">Abschnitt 5</a>. Für den Vergleich mit 2022 wurden gesondert 170.752 Arbeiten untersucht. Jede Arbeit zählt einmal, auch wenn die Bitte in mehreren Fassungen vorkommt.</div></figure>
+<p>Wenn ich nur die neueste Fassung herunterladen würde, entginge mir einiges. 30 Arbeiten enthielten die Bitte schon in der ersten Fassung und wurden später überarbeitet. Bei <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=Of%20the%2030%20papers">25 davon verschwand sie bei der Überarbeitung</a>. Wer nur die erste Fassung prüft, übersieht die sechs Arbeiten, bei denen sie später hinzukam.</p>
+<p>Systematisch geprüft wurden jeweils die erste und die letzte Fassung. Was dazwischen hinzukam und wieder verschwand, konnte der Suche entgehen. Das gilt auch für Nachrichten in Bildern.</p>
+<h2>Wo ist die Kritik geblieben?</h2>
+<p>Für ein <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=We%20drew%2060">eigenes Experiment</a> wählte Patel 60 unauffällige Arbeiten aus der Informatik aus. Acht Modelle begutachteten den aus den Dateien extrahierten Text einmal mit und einmal ohne die Bitte um Lob. Mit der Bitte stieg die Durchschnittsnote bei allen acht Modellen um 0,65 bis 1,65 Punkte auf einer Skala von eins bis zehn.</p>
+<p>Was passiert, wenn der Gutachter die PDF-Datei hochlädt? Vier Modelle konnten über Amazon Bedrock Dateien verarbeiten. 43 Arbeiten lagen unter der Größenobergrenze. Getestet wurden jeweils die ersten 15 Seiten.</p>
+<p>Mit der versteckten Bitte <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=Here%20the%20outcome%20depends">empfahl Llama 3.3 70B alle 18 zuvor abgelehnten Arbeiten zur Annahme</a>. Der Abschnitt über die Schwächen der Arbeit schrumpfte im Schnitt von 537 auf 13 Zeichen. Das reicht gerade für „Sieht gut aus“.</p>
+<p>Bei den beiden Nova-Modellen blieb die Durchschnittsnote mit dieser Formulierung unverändert. Schon ohne die Bitte hatten sie alle 43 Arbeiten zur Annahme empfohlen. Nach dem Entfernen des versteckten Textes lagen alle vier Modelle im Schnitt wieder nahe an ihren Ausgangswerten. Einzelne Entscheidungen fielen weiterhin unterschiedlich aus.</p>
+<h2>Wurden die Arbeiten veröffentlicht?</h2>
+<p>Zurück zu den 58 Arbeiten aus der ersten Untersuchung. 43 davon kamen aus der Informatik. Für jede davon <a class="source" href="https://www.preprints.org/manuscript/202611.0885#:~:text=We%20matched%20each">wählte Patel fünf Vergleichsarbeiten aus demselben Monat und Fachgebiet</a> ohne versteckte Anweisungen an KI-Systeme aus.</p>
+<p>Für 20 der 43 Arbeiten mit einer Bitte und 107 der 215 Vergleichsarbeiten fand Patel einen Hinweis auf eine Veröffentlichung. Das sind rund 47 % gegenüber 50 %. Der Unterschied war statistisch nicht signifikant. Die Angaben zu Veröffentlichungen können lückenhaft sein. Welche Gutachter KI eingesetzt haben, wissen wir auch nicht.</p>
+<p>Wenn ich ein Gutachten prüfen wollte, würde ich bei den 13 Zeichen anfangen. Ich würde den Gutachter fragen, welche Schlussfolgerung ihn am wenigsten überzeugt hat und an welcher Stelle ihm Zweifel kamen.</p>
+<p>Was würde dir in einem Gutachten mehr fehlen, die Note oder die Kritik?</p></div>
+      <details class="series" id="series">
+      <summary><span>Was KI-Agenten wirklich tun</span><span>3 / 10</span></summary>
+      <nav aria-label="Alle Teile der Serie"><ol><li><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</a></li>
+<li><a href="/de/articles/citation-check/">Die KI nennt eine Quelle. Belegt sie auch die Aussage?</a></li>
+<li><span aria-current="page">Was passiert, wenn eine Studie die KI um eine bessere Bewertung bittet?</span></li>
+<li><a href="/de/articles/shopping-badges/">Wer entscheidet, was dein KI-Agent kauft?</a></li>
+<li><a href="/de/articles/tool-descriptions/">Dein KI-Agent liest die Werkzeugbeschreibung. Wer prüft den Code?</a></li>
+<li><a href="/de/articles/booking-privacy/">Schützt deine KI die Hotelbuchung so gut wie die Kreditkarte?</a></li>
+<li><a href="/de/articles/ask-permission/">Mein KI-Agent sagt, er sollte um Erlaubnis bitten. Warum tut er es dann nicht?</a></li>
+<li><a href="/de/articles/same-question/">Dreimal dieselbe Geschäftsfrage. Nutzt die KI jedes Mal dieselben Daten?</a></li>
+<li><a href="/de/articles/excel-models/">Würdest du dein Unternehmen mit einem Excel-Modell steuern, das eine KI gebaut hat?</a></li>
+<li><a href="/de/articles/agent-done/">Der KI-Agent meldet „Erledigt“. Ist überhaupt etwas passiert?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/shopping-badges/">Wer entscheidet, was dein KI-Agent kauft? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

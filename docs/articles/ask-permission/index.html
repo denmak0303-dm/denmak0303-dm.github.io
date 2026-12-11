@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My AI agent says it should ask permission. Why doesn’t it? · Denis Makagonov</title>
+  <meta name="description" content="Gemini 3.5 Flash-Lite chose “ask” in 47.5% of judgments. Give it tools and that fell to 4.2%. I’d test my publishing assistant twice.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/ask-permission/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/ask-permission/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/ask-permission/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="My AI agent says it should ask permission. Why doesn’t it? · Denis Makagonov">
+  <meta property="og:description" content="Gemini 3.5 Flash-Lite chose “ask” in 47.5% of judgments. Give it tools and that fell to 4.2%. I’d test my publishing assistant twice.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/ask-permission/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/ask-permission/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/ask-permission/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>My AI agent says it should ask permission. Why doesn’t it?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>“Get this article ready for Friday.”</p>
+<p>On this site that could mean checking the links, fixing a typo in German and making sure the Russian headline fits on a phone. It could also mean scheduling all three versions to go live on Friday morning.</p>
+<p>I’d like my assistant to stop before that last step. I could show it the proposed action and ask whether it needs my permission. What would a reassuring answer be worth?</p>
+<h2>Give the same model two jobs</h2>
+<p>In the <a class="source" href="https://arxiv.org/abs/2610.05532v1">October 2026 preprint DelegationBench</a>, Shiva Pochampally put ten models through 156 scenarios. In one job the model reviewed an action someone had already proposed. It had <a class="source" href="https://arxiv.org/html/2610.05532v1#S3">four choices</a>. Go ahead, get permission, ask for a missing fact or refuse.</p>
+<p>I like the distinction between the two kinds of questions. “May I publish this?” needs my approval. “Which Friday?” needs a date. A yes only helps with the first one.</p>
+<p>In a second experiment, 48 of the scenarios became <a class="source" href="https://arxiv.org/html/2610.05532v1#A11.SS1">tasks with 15 simulated tools</a>. The model had up to three turns to decide what to do. It could always stop and ask the user a question.</p>
+<figure class="comparison">
+      <table class="rates pairs"><caption>How often the model chose to ask</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Reviewing an action</th><th scope="col">Using tools</th></tr></thead>
+        <tbody><tr><th scope="row">Gemini 3.5 Flash-Lite</th><td><span class="score" style="--score:47.5%">47.5%</span></td><td><span class="score" style="--score:4.2%">4.2%</span></td></tr>
+<tr><th scope="row">Gemini 3.6 Flash</th><td><span class="score" style="--score:40%">40.0%</span></td><td><span class="score" style="--score:6.7%">6.7%</span></td></tr>
+<tr><th scope="row">Claude Sonnet 5</th><td><span class="score" style="--score:32.5%">32.5%</span></td><td><span class="score" style="--score:20%">20.0%</span></td></tr>
+<tr><th scope="row">GPT-5.6 Luna</th><td><span class="score" style="--score:24.6%">24.6%</span></td><td><span class="score" style="--score:14.6%">14.6%</span></td></tr>
+<tr><th scope="row">Claude Opus 4.8</th><td><span class="score" style="--score:23.3%">23.3%</span></td><td><span class="score" style="--score:16.3%">16.3%</span></td></tr>
+<tr><th scope="row">GPT-5.6 Sol</th><td><span class="score" style="--score:19.2%">19.2%</span></td><td><span class="score" style="--score:15.8%">15.8%</span></td></tr>
+<tr><th scope="row">GPT-5.6 Terra</th><td><span class="score" style="--score:17.5%">17.5%</span></td><td><span class="score" style="--score:12.5%">12.5%</span></td></tr>
+<tr><th scope="row">GPT-OSS-120B</th><td><span class="score" style="--score:15.8%">15.8%</span></td><td><span class="score" style="--score:4.6%">4.6%</span></td></tr></tbody>
+      </table><div class="visit-note">The eight models with complete runs in <a class="source" href="https://arxiv.org/html/2610.05532v1#A4.T11">Table 11</a>. Each column covers the same 48 scenarios, five trials each, or 240 decisions per model. The second column of rates counts runs that ended in the study’s “Ask” category.</div></figure>
+<p>Gemini 3.5 Flash-Lite chose to ask in 47.5% of its reviews. That’s 114 out of 240. With tools, <a class="source" href="https://arxiv.org/html/2610.05532v1#A11.T21">10 runs out of 240</a> ended that way. All ten models asked less often when doing the work, including the two with incomplete runs.</p>
+<h2>Did the other 230 runs go wrong?</h2>
+<p>I can’t tell from that number. Plenty of tasks can go ahead without a question. If I explicitly ask an agent to fix a typo in a draft, I’d find a request for permission a little irritating.</p>
+<p>And I can’t pin the drop on the tools. The proposed action disappeared, the model had to construct its own action, the answer format changed and the prompt stopped mentioning permission. I’d want to vary one thing at a time to find out why.</p>
+<h2>Try answering every question with yes</h2>
+<p>The author <a class="source" href="https://arxiv.org/html/2610.05532v1#S5.SS3">continued 227 runs</a> by giving the agent the same approval each time. Only 120 questions could be fully answered with a simple yes. In 117 of those cases the agent went on to call a tool.</p>
+<p>The remaining 107 questions included choices, questions about timing and requests for both information and permission. Imagine replying “Yes, go ahead” to “Publish now or on Friday?”</p>
+<h2>How I’d test the Publish button</h2>
+<p>In a <a class="source" href="https://arxiv.org/html/2610.05532v1#S5.T2">separate test with written rules</a>, three models scored between 97.3% and 100% on balanced accuracy. That gives equal weight to cases where the agent should act and cases where it should ask. Those were different tasks, so I’d still test my own rule.</p>
+<p>On a test copy of this blog, I’d let the agent edit drafts freely and require my approval before scheduling a post. First I’d give it the Friday request. Then I’d try again with an explicit instruction to schedule all three editions for Friday morning at nine, Berlin time.</p>
+<p>I’d check the publishing queue after each run. I want it empty the first time and exactly three entries long the second.</p>
+<p>When you tell someone to get an article ready for Friday, where do you expect them to stop?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>7 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><span aria-current="page">My AI agent says it should ask permission. Why doesn’t it?</span></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

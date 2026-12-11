@@ -20,6 +20,8 @@ const icon = name => `<span class="icon i-${name}" aria-hidden="true"></span>`
 const arrow = icon('arrow-up-right')
 const allPages = []
 const posts = articles.map(a => ({...a, content: JSON.parse(readFileSync(`content/${a.id}.json`,'utf8'))}))
+const series = posts.filter(a=>a.part).sort((a,b)=>a.part-b.part)
+const readingOrder = [...series, ...posts.filter(a=>!a.part)]
 for (const a of posts) for (const lang of locales) {
   const entry = a.content[lang]
   if (!entry?.title || !entry.description || !entry.topic || !entry.blocks?.length)
@@ -87,6 +89,17 @@ ${route?header(route):''}
   function meta(a) {
     return `<div class="meta"><span>${esc(a.content[lang].topic)}</span><span>${a.minutes} ${t.minute}</span></div>`
   }
+  function seriesIndex(current) {
+    const items = series.map(a => {
+      const title = esc(a.content[lang].title)
+      const entry = current===a ? `<span aria-current="page">${title}</span>` : `<a href="${link(articlePath(a))}">${title}</a>`
+      return `<li>${entry}</li>`
+    })
+    return `<details class="series" id="series">
+      <summary><span>${t.series}</span><span>${current ? current.part+' / '+series.length : t.index}</span></summary>
+      <nav aria-label="${t.index}"><ol>${items.join('\n')}</ol></nav>
+    </details>`
+  }
   function listing(level) {
     return posts.map(a => {
       const p=a.content[lang]
@@ -117,7 +130,7 @@ ${route?header(route):''}
       ${listing('h3')}
     </section>`)
   page('articles', t.nav[0],t.archiveIntro,`<div class="wrap archive">
-    <h1>${t.archive}</h1><p class="sub">${t.archiveIntro}</p>${listing('h2')}</div>`)
+    <h1>${t.archive}</h1><p class="sub">${t.archiveIntro}</p>${seriesIndex()}${listing('h2')}</div>`)
 
   function demo(){
     const months = Array.from({length:12},(_,i) => new Intl.DateTimeFormat(lang,{month:'long',timeZone:'UTC'}).format(Date.UTC(2026,9+i,1)))
@@ -162,6 +175,55 @@ ${route?header(route):''}
         </table>
       </div></fieldset><div class="visit-note">${inline(text.note)}</div></figure>`
   }
+  const percentage = new Intl.NumberFormat(lang,{style:'percent',minimumFractionDigits:1,maximumFractionDigits:2})
+  function score(n) {
+    if (!Number.isFinite(n) || n<0 || n>100) throw Error('Invalid percentage '+n)
+    return `<span class="score" style="--score:${n}%">${percentage.format(n/100)}</span>`
+  }
+  function comparison(type, text, content, inline) {
+    const pairs = type==='pairs'
+    if (pairs && text.labels.length !== content.pairs.length) throw Error('Missing model names')
+    const change = new Intl.NumberFormat(lang,{style:'percent',signDisplay:'exceptZero',maximumFractionDigits:1})
+    const toggle = text.compare ? `<input type="checkbox" id="compare"><label for="compare">${esc(text.compare)}</label>` : ''
+    const rows = pairs ? content.pairs.map((values,i)=>[text.labels[i], ...values]) : text.rows
+    const body = rows.map(([name,...values]) => {
+      if (values.length+1!==text.head.length) throw Error('Column count mismatch')
+      const cells = values.map((v,i)=>{
+        let value = pairs ? score(v) : inline(v)
+        if (text.compare && i===1) {
+          const ratio=Number(v)/Number(values[0])-1
+          if (!Number.isFinite(ratio)) throw Error('Invalid comparison values')
+          value+=`<span class="change">${change.format(ratio)}</span>`
+        }
+        return `<td>${value}</td>`
+      })
+      return `<tr><th scope="row">${esc(name)}</th>${cells.join('')}</tr>`
+    })
+    return `<figure class="comparison">
+      ${toggle}<table class="rates ${type}${text.spreadsheet?' sheet':''}"><caption>${esc(text.caption)}</caption>
+        <thead><tr>${text.head.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
+        <tbody>${body.join('\n')}</tbody>
+      </table>${text.note?`<div class="visit-note">${inline(text.note)}</div>`:''}</figure>`
+  }
+  function badgeExperiment(text, content, inline) {
+    const controls = text.labels.map((label,i)=>`<input type="radio" name="badge" id="badge-${i}"${i===1?' checked':''}>
+      <label for="badge-${i}">${esc(label)}</label>`)
+    const models = {'Gemini 2.5 Flash':content.choice,...content.otherModels}
+    const rows = Object.entries(models).map(([name,values])=>{
+      if (values.length!==3 || text.labels.length!==3) throw Error('Expected three badge conditions')
+      return `<tr><th scope="row">${esc(name)}</th><td>${values.map(score).join('')}</td></tr>`
+    })
+    return `<figure class="visits badges">
+      <figcaption>${esc(text.caption)}</figcaption>
+      <fieldset><legend>${esc(text.choiceLabel)}</legend>
+        <div class="visit-options">${controls.join('')}
+          <table class="rates"><caption>${esc(text.product)}</caption>
+            <thead><tr><th scope="col">${lang==='de'?'Modell':lang==='ru'?'Модель':'Model'}</th><th scope="col">${esc(text.outcome)}</th></tr></thead>
+            <tbody>${rows.join('\n')}</tbody>
+          </table>
+        </div>
+      </fieldset><div class="visit-note">${inline(text.note)}</div></figure>`
+  }
   function block([type,text],content){
     if (type==='demo') return demo()
     if (type==='sql') return sqlBlock
@@ -173,6 +235,14 @@ ${route?header(route):''}
     })
     if (type==='note') return `<p class="article-note">${inline(text)}</p>`
     if (type==='visits') return visitComparison(content,text,inline)
+    if (type==='grid' || type==='pairs') return comparison(type,text,content,inline)
+    if (type==='choice') return badgeExperiment(text,content,inline)
+    if (type==='bars') {
+      if (text.labels.length!==content.bars.length) throw Error('Missing chart labels for '+lang)
+      const rows = content.bars.map((n,i)=>`<li><span>${esc(text.labels[i])}</span>${score(n)}</li>`)
+      return `<figure class="shares bars"><figcaption>${esc(text.caption)}</figcaption>
+        <ul>${rows.join('')}</ul><div>${inline(text.note)}</div></figure>`
+    }
     if (type==='shares') {
       const { total, counts } = content.shares
       if (text.labels.length !== counts.length) throw Error('Missing chart labels for '+lang)
@@ -200,13 +270,13 @@ ${route?header(route):''}
     return `<${tag}>${inline(text)}</${tag}>`
   }
 
-  for (const [index,a] of posts.entries()) {
-    const p=a.content[lang], next=posts[(index+1)%posts.length]
+  for (const [index,a] of readingOrder.entries()) {
+    const p=a.content[lang], next=readingOrder[(index+1)%readingOrder.length]
     page(articlePath(a),p.title,p.description,`<article class="reading">
       <a class="back" href="${link('articles')}">${icon('arrow-left')}${t.archive}</a>
       ${meta(a)}<h1>${esc(p.title)}</h1>
       <p class="byline">${authorsName}</p>
-      <div class="prose">${p.blocks.map(b=>block(b,a.content)).join('\n')}</div>
+      <div class="prose">${p.blocks.map(b=>block(b,a.content)).join('\n')}</div>${a.part ? '\n      '+seriesIndex(a) : ''}
       <aside class="next"><p>${t.other}</p><a href="${link(articlePath(next))}">${esc(next.content[lang].title)} ${icon('arrow-right')}</a></aside>
     </article>`,true)
   }

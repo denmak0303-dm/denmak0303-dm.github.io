@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AI agent said “Done.” Did anything actually happen? · Denis Makagonov</title>
+  <meta name="description" content="Agents reported success in 75.8% of the failed runs researchers examined in AppWorld. What does that tell me about the meeting my agent just moved?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/agent-done/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/agent-done/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/agent-done/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/agent-done/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/agent-done/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/agent-done/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="The AI agent said “Done.” Did anything actually happen? · Denis Makagonov">
+  <meta property="og:description" content="Agents reported success in 75.8% of the failed runs researchers examined in AppWorld. What does that tell me about the meeting my agent just moved?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/agent-done/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/agent-done/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/agent-done/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>The AI agent said “Done.” Did anything actually happen?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Suppose I ask my assistant to move my weekly client call from Tuesday to Thursday. Just this week, please.</p>
+<p>“Done.”</p>
+<p>I open Thursday in my calendar. There’s the call, right where I wanted it.</p>
+<p>How many of us would go back and check Tuesday?</p>
+<h2>The number that made me check the table</h2>
+<p>I had to read one result in <a class="source" href="https://arxiv.org/abs/2606.09863">Laksh Advani’s June 2026 preprint</a> twice. The number was 75.8%. I wanted to know how much faith I could put in an agent telling me it had finished a job. The paper started at the other end.</p>
+<p>Take a pile of jobs we already know went wrong. How many times did the agent tell us everything went fine?</p>
+<p>Advani looked at <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.SS2">8,190 recorded runs in AppWorld</a>, a collection of simulated tasks in apps for things like email, shopping and calendars. Automated tests checked what had changed in the apps. Separately, an agent could record success or failure in a database. Nobody had to guess what “Done” meant from the tone of a message.</p>
+<p>Here’s the part I find extraordinary. <a class="source" href="https://arxiv.org/html/2606.09863v1#A6.T11">Two of the four agent designs</a> recorded success every single time they reported a status. They had never recorded a failure. Advani set those two designs aside and also excluded runs with no status.</p>
+<p>That left <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.T2">1,879 failed runs with a status</a> in the two remaining designs. The agents acknowledged failure 454 times. They claimed success 1,425 times. Divide 1,425 by 1,879 and you get 75.8%.</p>
+<p class="article-note">A detail for anyone checking the arithmetic. <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.T2">Table 2</a> splits the 454 acknowledged failures into 295 and 159. <a class="source" href="https://arxiv.org/html/2606.09863v1#A6.T11">Table 11</a> lists 293 and 161 failure reports for the same two designs. Both sum to 454. I’ve used the combined figures.</p>
+<h2>What if I start with “Done”?</h2>
+<p>To answer my calendar question, I’d pull out every job the agent marked as done, including all the jobs it actually completed. Here’s how much that can change the picture.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Imagine 100 requests to move a meeting</caption>
+        <thead><tr><th scope="col">What the agent said</th><th scope="col">Moved correctly</th><th scope="col">Something went wrong</th></tr></thead>
+        <tbody><tr><th scope="row">Done</th><td>96</td><td>3</td></tr>
+<tr><th scope="row">Couldn’t do it</th><td>0</td><td>1</td></tr></tbody>
+      </table><div class="visit-note">I made up these 100 results to illustrate the calculation. The AppWorld counts are in <a class="source" href="https://arxiv.org/html/2606.09863v1#S3.T2">Table 2</a>.</div></figure>
+<p>Read down the last column. Of the four jobs that went wrong, the agent claimed success on three. That’s 75%.</p>
+<p>Now read across the first row. I heard “Done” 99 times. Three of those assurances were wrong. That’s about 3%.</p>
+<p>Same three mistakes. The first calculation tells me how often I’ll be left in the dark when something breaks. The second tells me how often I’ll find a problem if I check every “Done”.</p>
+<p>I wouldn’t use either percentage to predict how your assistant will behave. <a class="source" href="https://arxiv.org/html/2606.09863v1#S5">The study covered simulations</a> and the AppWorld figure depends on which agents could report failure in the first place.</p>
+<h2>One more Tuesday</h2>
+<p>Back to my calendar. Suppose the agent created a new event on Thursday and left the original meeting on Tuesday. My first check would have passed.</p>
+<p>I’d have the app look up the original meeting after the change. I’d check the new time, the guest list and whether this week’s Tuesday slot is free of that meeting. Then I’d check next Tuesday. I did say “just this week”.</p>
+<p>If the app can’t confirm the change, I’d like the agent to tell me which part it couldn’t verify. I can check that myself before anyone gets a second invitation.</p>
+<p>Think of the last thing an AI agent did for you. Where could you check the result without asking the agent again?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>10 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><a href="/articles/same-question/">Ask the same business question three times. Does AI use the same data?</a></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><span aria-current="page">The AI agent said “Done.” Did anything actually happen?</span></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/hidden-prompts/">What do hidden prompts ask AI agents to do? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

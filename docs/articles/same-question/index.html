@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the same business question three times. Does AI use the same data? · Denis Makagonov</title>
+  <meta name="description" content="Three chats, three identical customer counts. Add last month’s figure and one shows growth, one shows a decline and one shows no change. Which one goes into your report?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/same-question/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/same-question/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/same-question/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/same-question/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/same-question/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/same-question/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Ask the same business question three times. Does AI use the same data? · Denis Makagonov">
+  <meta property="og:description" content="Three chats, three identical customer counts. Add last month’s figure and one shows growth, one shows a decline and one shows no change. Which one goes into your report?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/same-question/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/same-question/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/same-question/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>3 min read</span></div><h1>Ask the same business question three times. Does AI use the same data?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>How many active customers did we have in May?</p>
+<p>Imagine I ask my analytics agent in three fresh chats. I get 100, 100 and 100. I’m about to put that number on a slide when someone asks me to add an arrow.</p>
+<p>Which way should it point?</p>
+<h2>One more column</h2>
+<p>I made up a small example. We sell subscriptions to companies. Some pay for the whole year in January. Some sign in every day during a free trial. A few keep paying long after their last visit.</p>
+<figure class="comparison">
+      <input type="checkbox" id="compare"><label for="compare">Compare May with April</label><table class="rates grid"><caption>Three ways to count active companies</caption>
+        <thead><tr><th scope="col">What counted</th><th scope="col">April</th><th scope="col">May</th></tr></thead>
+        <tbody><tr><th scope="row">At least one sign-in</th><td>80</td><td>100<span class="change">+25%</span></td></tr>
+<tr><th scope="row">At least one payment</th><td>125</td><td>100<span class="change">-20%</span></td></tr>
+<tr><th scope="row">Paid subscription at month-end</th><td>100</td><td>100<span class="change">0%</span></td></tr></tbody>
+      </table><div class="visit-note">Fictional data. Each company counts at most once per row per month. A company can appear in several rows.</div></figure>
+<p>If the agent checked sign-ins, I’d draw an arrow up. We had 25% more companies logging in. If it looked at payments, I’d draw an arrow down. We had 20% fewer companies paying us. If it checked subscriptions, I can put the pen away.</p>
+<p>All three queries could run perfectly. The May column alone gives me no clue which one ran.</p>
+<h2>What changed in 41 out of 50 questions?</h2>
+<p>Teja Venkat Kolli and his co-authors <a class="source" href="https://arxiv.org/abs/2609.09182">studied an internal analytics agent</a> at a large online marketplace. They could see the tables it inspected, the queries it ran, the results it got back and the answer it gave the user.</p>
+<p>They took <a class="source" href="https://arxiv.org/html/2609.09182v1#S5">ten questions from each of five business areas</a>. They ran each question three times with a setup they called Fast and three times with another called Reasoning. Same tools, same prompt template. That gave them 300 records of what the agent actually did.</p>
+<p>Reasoning looked promising. In <a class="source" href="https://arxiv.org/html/2609.09182v1#S6.T3">73% of its runs</a> it answered using real data, compared with 21% for Fast. I’d be tempted to switch.</p>
+<p>Then I got to <a class="source" href="https://arxiv.org/html/2609.09182v1#S6.T6">Table 6</a>. For 41 of the 50 questions, Reasoning changed the set of tables it used or the way it interpreted the query across the three attempts. For another eight, the values varied. The researchers classified one question as stable.</p>
+<p>Those 41 are questions, each counted once. We still don’t know how many answers were wrong. Two tables can hold equivalent data, and an agent can pick the wrong table three times in a row.</p>
+<h2>Close enough for the headline</h2>
+<p>For the ten finance questions, the team had detailed answers prepared and reviewed by people who knew the business. In <a class="source" href="https://arxiv.org/html/2609.09182v1#S6.SS3">one year-over-year comparison</a>, the agent got first-quarter revenue within about 0.3% of the reference figures.</p>
+<p>It used a different table from the one finance specified. It also skipped the split into number of projects and revenue per project. If I’m deciding whether to go after more projects or revisit our pricing, that split is the reason I asked.</p>
+<p>The <a class="source" href="https://arxiv.org/html/2609.09182v1#S9">authors of the preprint</a> had access to one company’s system. Three attempts can expose a difference. They’re too few to say how often it will happen.</p>
+<h2>Two customers I’d put in the test</h2>
+<p>I’d add a company that paid for the year in January and never signed in during May, and a trial customer who signed in every day. Then I’d ask the person who owns the report which of the two belongs in May’s count.</p>
+<p>I’d rerun the question against a fixed copy of the data and check which company IDs the query included. Even if I get 100 every time, I’ll know whether one customer quietly took the other’s place.</p>
+<p>If I opened your monthly report, which two customers would you use to show me what “active” means?</p></div>
+      <details class="series" id="series">
+      <summary><span>What AI agents actually do</span><span>8 / 10</span></summary>
+      <nav aria-label="Series index"><ol><li><a href="/articles/robots-txt/">The AI said it couldn’t reach the site. The logs disagree.</a></li>
+<li><a href="/articles/citation-check/">The AI gave me a source. Does it support the claim?</a></li>
+<li><a href="/articles/reviewer-prompts/">What happens when a paper asks its AI reviewer for a better score?</a></li>
+<li><a href="/articles/shopping-badges/">Who makes your AI agent’s shopping decisions?</a></li>
+<li><a href="/articles/tool-descriptions/">Your AI agent reads the tool description. Who checks the code?</a></li>
+<li><a href="/articles/booking-privacy/">Will your AI guard your hotel booking as carefully as your credit card?</a></li>
+<li><a href="/articles/ask-permission/">My AI agent says it should ask permission. Why doesn’t it?</a></li>
+<li><span aria-current="page">Ask the same business question three times. Does AI use the same data?</span></li>
+<li><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business?</a></li>
+<li><a href="/articles/agent-done/">The AI agent said “Done.” Did anything actually happen?</a></li></ol></nav>
+    </details>
+      <aside class="next"><p>Read next</p><a href="/articles/excel-models/">Would you trust an AI-generated Excel model with your business? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>
