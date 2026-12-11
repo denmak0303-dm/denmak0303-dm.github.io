@@ -2,7 +2,19 @@
 
 [English](https://denmak0303-dm.github.io/) · [Deutsch](https://denmak0303-dm.github.io/de/) · [Русский](https://denmak0303-dm.github.io/ru/)
 
-Personal blog about AI agents, analytics and data engineering. GitHub Pages serves the committed `docs/` directory on `main`. All pages are pre-rendered. The calculator, responsive menu and CSV export work in the browser. The site has no runtime server, tracking scripts or third-party assets.
+Personal blog about AI agents, analytics and data engineering. GitHub Pages serves the committed `docs/` directory on `main`. All pages are pre-rendered. The calculator, responsive menu and CSV export work in the browser. The site serves its fonts, scripts and illustrations locally, with no tracking scripts.
+
+## Rights and policies
+
+© 2026 Denis Makagonov. All rights reserved where applicable. This public repository grants no blanket licence to republish articles, illustrations, code or data. Statutory exceptions, existing licences, third-party rights and permissions under GitHub's terms remain unaffected.
+
+| English | Deutsch | Русский |
+|---|---|---|
+| [Privacy](docs/privacy/index.html) | [Datenschutz](docs/de/privacy/index.html) | [Конфиденциальность](docs/ru/privacy/index.html) |
+| [Copyright](docs/copyright/index.html) | [Urheberrecht](docs/de/copyright/index.html) | [Авторские права](docs/ru/copyright/index.html) |
+| [Data and corrections](docs/data-policy/index.html) | [Daten und Korrekturen](docs/de/data-policy/index.html) | [Данные и исправления](docs/ru/data-policy/index.html) |
+
+Edit the three language versions together in `content/privacy.mjs`, `content/rights.mjs` and `content/publication.mjs`. Update the review date in `scripts/policies.mjs`. Reassess the privacy notice before adding external embeds, analytics, a form or a new hosting provider.
 
 ## Local preview
 
@@ -27,7 +39,14 @@ Open http://127.0.0.1:4173/ and refresh after editing. Set the PORT environment 
 
 The subscription example uses fictional data. Its calculator appears in the article and on the Projects page. See `scripts/build.mjs` for the markup and `docs/assets/site.js` for the calculations. The standalone SQLite query uses the default inputs. The CSV follows the reader’s current inputs.
 
-For an open-data project, publish only the shareable data extract alongside the assets. Include the dataset source, licence, retrieval date and method alongside each visualization. Add translated copy and a static route in the generator. Check the mobile layout, navigation and language links before publishing.
+### Review before committing data
+
+- Keep confidential research, personal data, unapproved extracts, private correspondence and credentials outside this public repository. Every tracked branch and historical commit may be copied.
+- Verify the original publisher, source URL, release or retrieval date, licence, attribution and permission to redistribute derivatives. When redistribution is uncertain, link to the original source and omit the file.
+- Publish only the minimum approved extract. Check identifiers, free text, metadata, small groups and combinations that could identify people. Aggregate, suppress or withhold the data as needed.
+- Label synthetic material. Document units, filters, transformations, assumptions, rounding and limitations. Reproduce the result from the released files. Review calculated exports as well as visible charts.
+- Add the release notes and reuse terms in all three languages. Review each new file and update the approved file list in `tests/site.test.mjs` only after review. The filename test cannot establish privacy or licence compliance.
+- Inspect the staged diff, build and test. For a confirmed error, update the affected outputs and translations together and record the date, correction and impact beside the affected analysis.
 
 ## Assets
 

@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { languages, origin, social, ui, articles } from '../content/site.mjs'
+import { dataLink, policyNav, renderPolicies } from './policies.mjs'
 
 const locales = Object.keys(languages)
 const authorsName = 'Denis Makagonov'
@@ -76,7 +77,7 @@ function renderSite(lang) {
   <a class="skip" href="#main">${t.skip}</a>
 ${route?header(route):''}
   <main id="main">${body}</main>
-  <footer class="wrap"><a href="${home}">© ${authorsName}</a>${x()}<a class="top" href="#top" aria-label="${t.top}">${icon('arrow-up')}</a></footer>
+  <footer class="wrap"><a href="${home}">© ${authorsName}</a>${policyNav(lang,link)}${x()}<a class="top" href="#top" aria-label="${t.top}">${icon('arrow-up')}</a></footer>
 </body>
 </html>`
     file(link(route), 'index.html', content)
@@ -134,6 +135,7 @@ ${route?header(route):''}
         <div>${t.service}<output id="service" for="count price month">${currency(10000)}</output><meter aria-label="${t.service}" min="0" max="120000" value="10000"></meter></div>
       </div>
       <a class="download" href="/assets/subscriptions.csv" download="subscriptions.csv">${icon('download')}${t.csv}</a>
+      ${dataLink(lang,link)}
     </section>`
   }
   const sqlBlock = `<pre tabindex="0"><code>${esc(sql)}</code></pre><a class="download" href="/assets/subscriptions.sql" download>${icon('download')}${t.sql}</a>`
@@ -165,6 +167,7 @@ ${route?header(route):''}
     <h1>${t.nav[2]}</h1><div class="prose">${t.bio.map(s=>`<p>${s}</p>`).join('')}
     <section id="contact"><h2>${t.nav[3]}</h2><p>${t.invite}</p>${x(t.contact)}</section>
     </div></div>`)
+  renderPolicies({lang, t, link, page, esc, authorsName})
 }
 
 for (const locale of locales) renderSite(locale)
@@ -175,5 +178,6 @@ ${allPages.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}
 file('', 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml`)
 file('', '404.html', `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 · ${authorsName}</title><link rel="stylesheet" href="/assets/site.css"><main class="reading"><h1>404</h1>
-${locales.map(lang=>`<p lang="${lang}">${ui[lang].missing}. <a class="more" href="${base(lang)}">${ui[lang].home} ${arrow}</a></p>`).join('')}</main></html>`)
+${locales.map(lang=>`<section class="missing" lang="${lang}"><p>${ui[lang].missing}. <a class="more" href="${base(lang)}">${ui[lang].home} ${arrow}</a></p>
+${policyNav(lang,route=>path(lang,route))}</section>`).join('')}</main></html>`)
 console.log(`Built ${allPages.length} static pages in ${locales.length} languages.`)
