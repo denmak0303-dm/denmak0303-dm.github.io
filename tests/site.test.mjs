@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 
 const root = new URL('../docs/', import.meta.url)
-const origin = 'https://denmak0303-dm.github.io'
+const origin = 'https://denmak.ai'
 const locales = { en: '/', de: '/de/', ru: '/ru/' }
 const policies = ['privacy/', 'copyright/', 'data-policy/']
 const series = [
@@ -126,6 +126,11 @@ function listFiles(dir, prefix = '/') {
     return entry.isDirectory() ? listFiles(new URL(entry.name + '/', dir), path + '/') : [path]
   })
 }
+
+test('GitHub Pages and the sitemap use the public domain', () => {
+  assert.equal(readFileSync(new URL('CNAME', root), 'utf8').trim(), new URL(origin).hostname)
+  assert.ok(readFileSync(new URL('robots.txt', root), 'utf8').includes('Sitemap: ' + origin + '/sitemap.xml'))
+})
 
 const files = new Set(listFiles(root))
 const pages = new Map([...files].filter(path => path.endsWith('.html')).map(path => [

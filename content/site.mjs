@@ -1,4 +1,4 @@
-export const origin = 'https://denmak0303-dm.github.io'
+export const origin = 'https://denmak.ai'
 export const social = 'https://x.com/makagonovdenis'
 export const languages = { en:'English', de:'Deutsch', ru:'Русский' }
 export const articles = [

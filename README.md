@@ -1,6 +1,6 @@
 # Denis Makagonov
 
-[English](https://denmak0303-dm.github.io/) · [Deutsch](https://denmak0303-dm.github.io/de/) · [Русский](https://denmak0303-dm.github.io/ru/)
+[English](https://denmak.ai/) · [Deutsch](https://denmak.ai/de/) · [Русский](https://denmak.ai/ru/)
 
 Personal blog about AI agents, analytics and data engineering. GitHub Pages serves the committed `docs/` directory on `main`. All pages are pre-rendered. The calculator, responsive menu and CSV export work in the browser. The site serves its fonts, scripts and illustrations locally, with no tracking scripts.
 
@@ -17,6 +17,8 @@ Personal blog about AI agents, analytics and data engineering. GitHub Pages serv
 Edit the three language versions together in `content/privacy.mjs`, `content/rights.mjs` and `content/publication.mjs`. Update the review date in `scripts/policies.mjs`. Reassess the privacy notice before adding external embeds, analytics, a form or a new hosting provider.
 
 ## Local preview
+
+The build uses `origin` in `content/site.mjs` for the GitHub Pages domain in `docs/CNAME`, canonical URLs, language links and the sitemap.
 
 Use Node.js 20 or newer. The build has no npm dependencies.
 
