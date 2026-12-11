@@ -294,7 +294,8 @@ ${route?header(route):''}
 }
 
 for (const locale of locales) renderSite(locale)
-file('', 'CNAME', new URL(origin).hostname)
+// Match the exact file GitHub writes when the Pages domain is saved.
+writeFileSync('docs/CNAME', new URL(origin).hostname)
 file('', 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${allPages.map(url=>`  <url><loc>${url}</loc></url>`).join('\n')}
