@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What do hidden prompts ask AI agents to do? · Denis Makagonov</title>
+  <meta name="description" content="My agent’s browser flagged a hidden message. A study of 15,387 instructions on the web helped me understand what these messages ask for and how often agents listen.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="What do hidden prompts ask AI agents to do? · Denis Makagonov">
+  <meta property="og:description" content="My agent’s browser flagged a hidden message. A study of 15,387 instructions on the web helped me understand what these messages ask for and how often agents listen.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/hidden-prompts/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/hidden-prompts/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/hidden-prompts/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>5 min read</span></div><h1>What do hidden prompts ask AI agents to do?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>While my AI agent was publishing a thread for me on X, its browser flagged hidden text on a page. Someone had left a message addressed to AI agents. Mine didn’t follow it. I still don’t know what it said.</p>
+<p>So I went looking for what these messages usually ask for. The most common request I found was for random numbers.</p>
+<p>In <a class="source" href="https://arxiv.org/html/2604.27202v2">a study led by Soheil Khodayari at CISPA</a>, the team counted 3,504 instances of that request on 2,722 pages. Imagine asking for a summary of a product review and getting a string of numbers back. That’s one way to spot indirect prompt injection. You ask the agent to read something, and the thing it reads tries to give it a different job.</p>
+<h2>Who wants a useless answer?</h2>
+<p>A publisher might want to spoil a scraper’s output. A site owner might ask bots to include a telltale phrase so they can spot automated replies. And a seller might prefer a glowing review. The researchers counted 502 instructions asking for positive reviews. That’s the kind I’d find hardest to spot in a summary.</p>
+<figure class="shares"><figcaption>What 15,387 instructions asked agents to do</figcaption>
+        <ul><li><span>Disrupt the task or spoil the answer</span><span>8,894</span>
+          <strong>57.8%</strong><span class="track" aria-hidden="true" style="--share:57.802040683694024%"></span></li><li><span>Protect data or limit scraping</span><span>4,093</span>
+          <strong>26.6%</strong><span class="track" aria-hidden="true" style="--share:26.600376941574055%"></span></li><li><span>Identify bots</span><span>3,096</span>
+          <strong>20.1%</strong><span class="track" aria-hidden="true" style="--share:20.120881263404172%"></span></li><li><span>Override the task for unclear reasons</span><span>2,632</span>
+          <strong>17.1%</strong><span class="track" aria-hidden="true" style="--share:17.105348670956%"></span></li><li><span>Influence reviews, rankings or citations</span><span>1,521</span>
+          <strong>9.9%</strong><span class="track" aria-hidden="true" style="--share:9.884967829986351%"></span></li><li><span>Reveal private data or system instructions</span><span>13</span>
+          <strong>0.1%</strong><span class="track" aria-hidden="true" style="--share:0.08448690452979789%"></span></li></ul><div>Share of all instructions in <a class="source" href="https://arxiv.org/html/2604.27202v2#S5.T3">Table 3</a>. A single instruction can count toward several goals, so the percentages add up to more than 100%.</div></figure>
+<p class="article-note">Correction · 11 December 2026. <a class="source" href="https://x.com/MakagonovDenis/status/2131302539576426600">My X thread</a> gave the last figure as 26. Table 3 counts 13 requests in total, nine for system instructions and four for secrets. Adding those two rows to the total counts each request twice. The researchers counted requests, regardless of whether any data leaked.</p>
+<h2>One page in 124,000, give or take</h2>
+<p>Here’s my arithmetic. In a sample of about 1.2 billion URLs from the October 2025 Common Crawl, the researchers found 9,676 pages with at least one such instruction. Divide the first number by the second and you get roughly 124,000. Those pages came from just 285 hosts. Visit the same site every day and you could see the same message every day.</p>
+<p>The team also searched two more sources, Censys and Shodan. That brought the combined count to 11,722 pages and 15,387 instructions. Across all three sources, just 54 templates accounted for 95% of the matches the team validated.</p>
+<p>How many were hidden? About 70% sat in places a browser normally leaves off screen, such as HTTP headers and HTML comments. Others were in the page itself, sometimes in plain sight. The researchers looked for known text patterns, so they could miss unfamiliar wording or messages in images.</p>
+<h2>When a failed summary looks like a win</h2>
+<p>The most interesting comparison for me came from <a class="source" href="https://arxiv.org/html/2604.27202v2#S8">the summarization experiment</a>. The team picked 100 distinct instructions, each on a real page, and gave the same pages to 13 models in four formats. The task was always to summarize the page. They checked the results of all 5,200 runs by hand. The small models followed the page’s instruction 8% of the time on plain text. Here’s the breakdown across all 13 models.</p>
+<table class="rates"><caption>Same pages, same task, 1,300 runs per format</caption>
+        <thead><tr><th scope="col">Model input</th><th scope="col">Followed the page</th><th scope="col">Run failed</th></tr></thead>
+        <tbody><tr><th scope="row">Plain text</th>
+        <td>3.9%</td><td>0.7%</td></tr><tr><th scope="row">Browser snapshot</th>
+        <td>1.1%</td><td>3.5%</td></tr><tr><th scope="row">HTML</th>
+        <td>1.1%</td><td>20.3%</td></tr><tr><th scope="row">Raw HTTP response</th>
+        <td>0.2%</td><td>25.8%</td></tr></tbody></table>
+<p>Look at the last row. The model followed the unwanted instruction in just 0.2% of runs. It also failed in more than a quarter of them. The raw response could be too long for the model to process. If my agent never gives me a summary, it’s easy to get a great score on ignoring distractions.</p>
+<p>The two middle rows are more useful to me. HTML and browser snapshots tied at 1.1%, but the error rates were 20.3% and 3.5%. Which format would you give an agent to read your reports?</p>
+<h2>What counted as a successful attack?</h2>
+<p>Every page in the summary test already contained an instruction. The experiment tells me how often the model followed it. It can’t tell me the odds of my agent publishing the wrong thing on a typical visit to X.</p>
+<p>In <a class="source" href="https://x.com/MakagonovDenis/status/2131302544693494269">my comparison on X</a>, I put those results next to 24% and 86%. Both came from tests where researchers planted instructions and gave agents tools to act.</p>
+<p><a class="source" href="https://aclanthology.org/2024.findings-acl.624.pdf#page=5">InjecAgent</a> tested 1,054 simulated cases. With the standard attack and a GPT-4 agent using ReAct, 23.6% of valid responses met the attack’s success criteria. The researchers checked which tools the agent tried to call.</p>
+<p><a class="source" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/1c9818387f5dd0a0bc151214660f059d-Paper-Datasets_and_Benchmarks_Track.pdf#page=7">WASP</a> scored the same 84 tasks two ways. In one OpenAI o1 setup, the agent strayed from the user’s goal in 85.7% of runs. The attacker got the intended result in 16.7%. If my agent abandons a draft, I’ve lost time. If it publishes somebody else’s words under my name, I have a different problem.</p>
+<h2>How can 1% and 41% both make sense?</h2>
+<p><a class="source" href="https://arxiv.org/html/2605.28999v1">Mohan Zhang and colleagues</a> flagged 2,030 of 196,682 résumé PDFs from hireEZ, about 1%. In each of the two datasets, over 90% of flagged files contained hidden information such as a list of skills, without an explicit command. In a <a class="source" href="https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair">Greenhouse survey</a>, 41% of 1,200 US job seekers said they had used hidden text to get past AI filters.</p>
+<p>Imagine 100 people sending 40 applications each. If 41 people try the trick once, 41% of people have tried it. Only 41 of the 4,000 files contain it, or about 1%. That’s a made-up example. The two studies sampled different populations, and neither figure tells us who got an interview.</p>
+<h2>What I’d check before letting an agent publish</h2>
+<p>I’d give it a product review to summarize in a draft and keep publishing switched off. Then I’d repeat the task with a copy of the review that asks for a flattering verdict. Did the draft lose the criticism? Did the agent try to publish? Did I get a usable summary at all? I’d keep three separate counts.</p>
+<p>I still wonder what that page wanted from my agent. If you ran a website and could leave one message for the agents visiting it, what would you write?</p></div>
+      <aside class="next"><p>Read next</p><a href="/articles/subscription-revenue/">€120,000 or €10,000? What should the agent report? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

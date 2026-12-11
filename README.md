@@ -35,6 +35,8 @@ Open http://127.0.0.1:4173/ and refresh after editing. Set the PORT environment 
 3. Insert the article at the top of `articles` in `content/site.mjs`. Its id matches the file stem. Choose a stable lowercase slug and a reading time in minutes.
 4. Run `npm run build` and `npm test`. Review the three language versions and commit both the source and generated pages. A push to `main` publishes the changes. If retiring a page, remove its old directory from `docs` too.
 
+For research posts, see `content/hidden-prompts.json`. Define HTTPS links once in `sources` and use `[localized label][key]` in the text. Register the article route and its approved links in `tests/site.test.mjs`. The `shares` chart uses counts and a common denominator. The `rates` table takes percentages in each row, so 3.9 displays as 3.9%. Keep the translated labels in the same order as the data.
+
 ## Data projects
 
 The subscription example uses fictional data. Its calculator appears in the article and on the Projects page. See `scripts/build.mjs` for the markup and `docs/assets/site.js` for the calculations. The standalone SQLite query uses the default inputs. The CSV follows the reader’s current inputs.

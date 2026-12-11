@@ -139,12 +139,40 @@ ${route?header(route):''}
     </section>`
   }
   const sqlBlock = `<pre tabindex="0"><code>${esc(sql)}</code></pre><a class="download" href="/assets/subscriptions.sql" download>${icon('download')}${t.sql}</a>`
-  function block([type,text]){
+  function block([type,text],content){
     if (type==='demo') return demo()
     if (type==='sql') return sqlBlock
+    const inline = value => esc(value).replace(/\[([^\]]+)\]\[([\w-]+)\]/g, (_,label,key) => {
+      const url = content.sources?.[key]
+      if (!url?.startsWith('https://')) throw Error('Invalid article source '+key)
+      return `<a class="source" href="${esc(url)}">${label}</a>`
+    })
+    if (type==='note') return `<p class="article-note">${inline(text)}</p>`
+    if (type==='shares') {
+      const { total, counts } = content.shares
+      if (text.labels.length !== counts.length) throw Error('Missing chart labels for '+lang)
+      const number = new Intl.NumberFormat(lang,{useGrouping:'always'})
+      const percent = new Intl.NumberFormat(lang,{style:'percent',minimumFractionDigits:1})
+      const rows = counts.map((n,i) => {
+        const share = n / total
+        return `<li><span>${esc(text.labels[i])}</span><span>${number.format(n)}</span>
+          <strong>${percent.format(share)}</strong><span class="track" aria-hidden="true" style="--share:${share*100}%"></span></li>`
+      })
+      return `<figure class="shares"><figcaption>${esc(text.caption)}</figcaption>
+        <ul>${rows.join('')}</ul><div>${inline(text.note)}</div></figure>`
+    }
+    if (type==='rates') {
+      if (text.labels.length !== content.rates.length) throw Error('Missing table labels for '+lang)
+      const percent = new Intl.NumberFormat(lang,{style:'percent',minimumFractionDigits:1})
+      const rows = content.rates.map((row,i) => `<tr><th scope="row">${esc(text.labels[i])}</th>
+        ${row.map(n=>`<td>${percent.format(n/100)}</td>`).join('')}</tr>`)
+      return `<table class="rates"><caption>${esc(text.caption)}</caption>
+        <thead><tr>${text.head.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
+        <tbody>${rows.join('')}</tbody></table>`
+    }
     const tag=({p:'p',h2:'h2',quote:'blockquote'})[type]
     if (!tag) throw Error('Unsupported article block '+type)
-    return `<${tag}>${esc(text)}</${tag}>`
+    return `<${tag}>${inline(text)}</${tag}>`
   }
 
   for (const [index,a] of posts.entries()) {
@@ -153,7 +181,7 @@ ${route?header(route):''}
       <a class="back" href="${link('articles')}">${icon('arrow-left')}${t.archive}</a>
       ${meta(a)}<h1>${esc(p.title)}</h1>
       <p class="byline">${authorsName}</p>
-      <div class="prose">${p.blocks.map(block).join('\n')}</div>
+      <div class="prose">${p.blocks.map(b=>block(b,a.content)).join('\n')}</div>
       <aside class="next"><p>${t.other}</p><a href="${link(articlePath(next))}">${esc(next.content[lang].title)} ${icon('arrow-right')}</a></aside>
     </article>`,true)
   }

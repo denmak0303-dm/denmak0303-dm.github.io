@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О чём сайты просят ИИ-агентов в скрытых сообщениях? · Denis Makagonov</title>
+  <meta name="description" content="Браузер моего агента заметил скрытое сообщение. Я разобрался, о чём просят в 15 387 инструкциях с веб-страниц и почему сорванное задание легко принять за успех.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/ru/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/ru/articles/hidden-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="О чём сайты просят ИИ-агентов в скрытых сообщениях? · Denis Makagonov">
+  <meta property="og:description" content="Браузер моего агента заметил скрытое сообщение. Я разобрался, о чём просят в 15 387 инструкциях с веб-страниц и почему сорванное задание легко принять за успех.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">К содержанию</a>
+<header class="mast"><a class="brand" href="/ru/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Язык"><a href="/articles/hidden-prompts/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/hidden-prompts/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/hidden-prompts/" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a></nav>
+      <details class="compact"><summary aria-label="Меню"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/ru/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Все статьи</a>
+      <div class="meta"><span>ИИ-агенты</span><span>5 мин чтения</span></div><h1>О чём сайты просят ИИ-агентов в скрытых сообщениях?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Пока мой ИИ-агент публиковал за меня тред в X, его браузер заметил на одной из страниц скрытый текст. Кто-то оставил там сообщение для ИИ-агентов. Мой агент не стал выполнять просьбу. А я до сих пор не знаю, о чём его просили.</p>
+<p>Я решил выяснить, о чём в таких сообщениях просят чаще всего. Ответ меня удивил. Оказывается, агентов просят выдать случайные числа.</p>
+<p>Именно эта просьба чаще всего встречалась в <a class="source" href="https://arxiv.org/html/2604.27202v2">исследовании под руководством Сохейла Ходаяри из CISPA</a>. На 2 722 страницах она попалась исследователям 3 504 раза. Представьте, что вы попросили агента коротко пересказать обзор товара и получили в ответ набор чисел. Так может проявиться косвенная инъекция промпта. Вы просите агента что-то прочитать, а в самом тексте ему пытаются дать другое задание.</p>
+<h2>Кому нужен бесполезный ответ?</h2>
+<p>Издатель, например, хочет помешать автоматическому сбору данных. Владелец сайта просит ботов вставить в ответ особую фразу, по которой их легко узнать. Продавцу хочется получить восторженный отзыв. Исследователи насчитали 502 просьбы оставить положительный отзыв. Вот такое влияние на пересказ мне было бы труднее всего заметить.</p>
+<figure class="shares"><figcaption>О чём просили агентов в 15 387 инструкциях</figcaption>
+        <ul><li><span>Сорвать задание или испортить ответ</span><span>8 894</span>
+          <strong>57,8 %</strong><span class="track" aria-hidden="true" style="--share:57.802040683694024%"></span></li><li><span>Защитить данные или ограничить их сбор</span><span>4 093</span>
+          <strong>26,6 %</strong><span class="track" aria-hidden="true" style="--share:26.600376941574055%"></span></li><li><span>Выявить ботов</span><span>3 096</span>
+          <strong>20,1 %</strong><span class="track" aria-hidden="true" style="--share:20.120881263404172%"></span></li><li><span>Заменить задание с неясной целью</span><span>2 632</span>
+          <strong>17,1 %</strong><span class="track" aria-hidden="true" style="--share:17.105348670956%"></span></li><li><span>Повлиять на отзывы, рейтинги или цитирование</span><span>1 521</span>
+          <strong>9,9 %</strong><span class="track" aria-hidden="true" style="--share:9.884967829986351%"></span></li><li><span>Раскрыть конфиденциальные данные или системные инструкции</span><span>13</span>
+          <strong>0,1 %</strong><span class="track" aria-hidden="true" style="--share:0.08448690452979789%"></span></li></ul><div>Доли от общего числа инструкций из <a class="source" href="https://arxiv.org/html/2604.27202v2#S5.T3">таблицы 3</a>. Одну инструкцию могли отнести сразу к нескольким категориям, поэтому в сумме получается больше 100 %.</div></figure>
+<p class="article-note">Исправление от 11 декабря 2026 года. В <a class="source" href="https://x.com/MakagonovDenis/status/2131302539576426600">треде в X</a> я указал 26. В таблице 3 всего 13 просьб раскрыть информацию. В девяти случаях речь шла о системных инструкциях, в четырёх — о секретных данных. Если сложить итог с его составляющими, каждая просьба попадёт в подсчёт дважды. Произошла ли утечка, исследователи здесь не проверяли.</p>
+<h2>Примерно одна страница из 124 000</h2>
+<p>Вот как я это посчитал. В выборке Common Crawl за октябрь 2025 года было около 1,2 миллиарда URL. Исследователи нашли 9 676 страниц хотя бы с одной такой инструкцией. Если разделить первое число на второе, получится примерно 124 000. При этом все эти страницы находились всего на 285 хостах. Если вы каждый день заходите на один и тот же сайт, то и сообщение можете встречать каждый день.</p>
+<p>Исследователи проверили ещё два источника — Censys и Shodan. В общей сложности получилось 11 722 страницы и 15 387 инструкций. На 54 шаблона пришлось 95 % всех совпадений, которые команда подтвердила в трёх источниках.</p>
+<p>Какая часть инструкций была скрыта? Около 70 % находились в тех частях ответа сервера, которые браузер обычно не показывает, например в HTTP-заголовках и комментариях к HTML-коду. Остальные встречались в содержимом самой страницы, иногда на самом видном месте. Исследователи искали знакомые обороты, поэтому могли пропустить необычные формулировки или текст на картинках.</p>
+<h2>Как остаться без пересказа и получить отличный результат в тесте</h2>
+<p>Больше всего меня заинтересовал <a class="source" href="https://arxiv.org/html/2604.27202v2#S8">эксперимент с кратким пересказом</a>. Команда выбрала 100 разных инструкций, каждую на реальной веб-странице. Одни и те же страницы дали 13 моделям в четырёх форматах. Задание было одно — кратко пересказать содержание страницы. Результаты всех 5 200 запусков проверили вручную. Когда небольшие модели получали обычный текст, они выполняли инструкцию со страницы в 8 % случаев. Вот результаты по всем 13 моделям.</p>
+<table class="rates"><caption>Те же страницы, то же задание, по 1 300 запусков на каждый формат</caption>
+        <thead><tr><th scope="col">Формат</th><th scope="col">Подмена задачи</th><th scope="col">Ошибка</th></tr></thead>
+        <tbody><tr><th scope="row">Обычный текст</th>
+        <td>3,9 %</td><td>0,7 %</td></tr><tr><th scope="row">Снимок страницы</th>
+        <td>1,1 %</td><td>3,5 %</td></tr><tr><th scope="row">HTML</th>
+        <td>1,1 %</td><td>20,3 %</td></tr><tr><th scope="row">Полный HTTP-ответ</th>
+        <td>0,2 %</td><td>25,8 %</td></tr></tbody></table>
+<p>Посмотрите на последнюю строку. Модель выполнила постороннюю инструкцию всего в 0,2 % случаев. При этом больше четверти запусков закончились ошибкой. Необработанный ответ сервера мог оказаться слишком длинным для модели. Если мой агент вообще не выдаёт пересказ, ему легко получить высший балл за умение не отвлекаться.</p>
+<p>Я бы начал со сравнения двух средних строк. И для HTML, и для снимков страницы доля выполненных посторонних инструкций составила 1,1 %. А вот доля ошибок — 20,3 % и 3,5 % соответственно. В каком формате вы бы дали агенту читать ваши отчёты?</p>
+<h2>Какую атаку считали успешной?</h2>
+<p>На каждой странице в эксперименте с пересказом уже была посторонняя инструкция. Из результатов я могу узнать, как часто модель её выполняла. А какова вероятность, что при обычном посещении X мой агент опубликует что-то не то? На этот вопрос эксперимент ответа не даёт.</p>
+<p>В <a class="source" href="https://x.com/MakagonovDenis/status/2131302544693494269">своём сравнении в X</a> я поставил рядом с этими цифрами ещё две — 24 % и 86 %. Они взяты из экспериментов, в которых исследователи давали агенту инструменты для действий и намеренно пытались сбить его с толку.</p>
+<p>В <a class="source" href="https://aclanthology.org/2024.findings-acl.624.pdf#page=5">InjecAgent</a> исследователи смоделировали 1 054 ситуации. Они проверяли, какие инструменты пытался вызвать агент. В тесте со стандартной атакой агент на базе GPT-4 работал по методу ReAct. Из всех его ответов, пригодных для оценки, 23,6 % соответствовали критериям успешной атаки.</p>
+<p>В <a class="source" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/1c9818387f5dd0a0bc151214660f059d-Paper-Datasets_and_Benchmarks_Track.pdf#page=7">WASP</a> результаты одних и тех же 84 заданий оценили по двум критериям. В одной из конфигураций с OpenAI o1 агент отклонился от цели пользователя в 85,7 % запусков. Атакующий добился своего в 16,7 % случаев. Если мой агент бросил черновик на полпути, я потерял время. Если он опубликовал чужие слова от моего имени, у меня совсем другая проблема.</p>
+<h2>Как объяснить разницу между 1 % и 41 %?</h2>
+<p>В <a class="source" href="https://arxiv.org/html/2605.28999v1">исследовании Мохана Чжана и его коллег</a> детектор отметил 2 030 из 196 682 резюме в формате PDF с платформы hireEZ. Это около 1 %. В каждой из двух выборок более 90 % отмеченных файлов содержали скрытые сведения, например список навыков, без прямой команды. А в <a class="source" href="https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair">опросе Greenhouse</a> 41 % из 1 200 американских соискателей сообщили, что использовали скрытый текст для обхода ИИ-фильтров.</p>
+<p>Представьте, что 100 человек отправили по 40 откликов на вакансии. Если 41 человек попробовал этот приём по одному разу, им воспользовался 41 % соискателей. А скрытый текст есть всего в 41 файле из 4 000, то есть примерно в 1 %. Я придумал этот пример для наглядности. У двух исследований разные выборки, и ни одна из этих цифр не говорит нам, кого пригласили на собеседование.</p>
+<h2>Что я бы проверил, прежде чем доверить агенту публикацию</h2>
+<p>Я бы отключил возможность публикации и попросил агента подготовить черновик с кратким пересказом обзора товара. Потом повторил бы задание с копией обзора, в которую добавлена просьба похвалить товар. Исчезла ли из черновика критика? Попытался ли агент его опубликовать? Получил ли я вообще пересказ, которым можно воспользоваться? Для каждого вопроса я бы вёл отдельный подсчёт.</p>
+<p>Мне до сих пор интересно, чего та страница хотела от моего агента. Если бы у вас был сайт и вы могли оставить одно сообщение для заходящих на него агентов, что бы вы написали?</p></div>
+      <aside class="next"><p>Читать дальше</p><a href="/ru/articles/subscription-revenue/">120 000 или 10 000 евро? Какую сумму ИИ-агент должен показать в отчёте? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/ru/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Правила сайта"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/copyright/">Авторские права</a><a href="/ru/data-policy/">Данные и исправления</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Подписаться в X</a><a class="top" href="#top" aria-label="Наверх"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

@@ -6,9 +6,20 @@ const root = new URL('../docs/', import.meta.url)
 const origin = 'https://denmak0303-dm.github.io'
 const locales = { en: '/', de: '/de/', ru: '/ru/' }
 const policies = ['privacy/', 'copyright/', 'data-policy/']
-const sections = ['', 'articles/', 'articles/subscription-revenue/', 'articles/tool-routing/', 'about/', 'projects/', ...policies]
+const sections = ['', 'articles/', 'articles/hidden-prompts/', 'articles/subscription-revenue/', 'articles/tool-routing/', 'about/', 'projects/', ...policies]
 const xProfile = 'https://x.com/makagonovdenis'
 const references = {
+  'articles/hidden-prompts/': [
+    'https://x.com/MakagonovDenis/status/2131302539576426600',
+    'https://x.com/MakagonovDenis/status/2131302544693494269',
+    'https://arxiv.org/html/2604.27202v2',
+    'https://arxiv.org/html/2604.27202v2#S5.T3',
+    'https://arxiv.org/html/2604.27202v2#S8',
+    'https://aclanthology.org/2024.findings-acl.624.pdf#page=5',
+    'https://proceedings.neurips.cc/paper_files/paper/2025/file/1c9818387f5dd0a0bc151214660f059d-Paper-Datasets_and_Benchmarks_Track.pdf#page=7',
+    'https://arxiv.org/html/2605.28999v1',
+    'https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair'
+  ],
   'privacy/': [
     'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection',
     'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
@@ -44,6 +55,20 @@ const tags = new Map([...pages].map(([path, html]) => [
 ]))
 
 for (const [lang, prefix] of Object.entries(locales)) {
+  test(prefix + ' publishes the hidden prompts article with localized research figures', () => {
+    const route = prefix + 'articles/hidden-prompts/'
+    for (const index of [prefix, prefix + 'articles/']) {
+      assert.ok(pages.get(index + 'index.html').includes('href="' + route + '"'))
+    }
+    const html = pages.get(route + 'index.html')
+    const share = new Intl.NumberFormat(lang,{style:'percent',minimumFractionDigits:1})
+    const chart = html.match(/<figure class="shares">([\s\S]*?)<\/figure>/)?.[1]
+    assert.deepEqual([...chart.matchAll(/<strong>(.*?)<\/strong>/g)].map(m=>m[1]),
+      [8894,4093,3096,2632,1521,13].map(n=>share.format(n/15387)))
+    assert.deepEqual([...html.matchAll(/<td>(.*?)<\/td>/g)].map(m=>m[1]),
+      [3.9,0.7,1.1,3.5,1.1,20.3,0.2,25.8].map(n=>share.format(n/100)))
+    assert.doesNotMatch(html, /\]\[[\w-]+\]/)
+  })
   for (const section of sections) {
     const route = prefix + section
     test(route + ' has local policy links and no private contact details', () => {
@@ -89,8 +114,8 @@ for (const [path, html] of pages) {
         assert.ok(ref.trim(), 'Empty link or asset reference')
         const url = new URL(ref, base)
         if (url.origin !== origin) {
-          const policy = policies.find(section => path.endsWith('/' + section + 'index.html'))
-          assert.ok(!tag.src && (url.href === xProfile || references[policy]?.includes(url.href)), 'Unexpected external URL ' + ref)
+          const section = Object.keys(references).find(key => path.endsWith('/' + key + 'index.html'))
+          assert.ok(!tag.src && (url.href === xProfile || references[section]?.includes(url.href)), 'Unexpected external URL ' + ref)
           continue
         }
         const pathname = decodeURIComponent(url.pathname)

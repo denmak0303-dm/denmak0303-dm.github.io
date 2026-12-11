@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wozu fordern versteckte Prompts KI-Agenten auf? · Denis Makagonov</title>
+  <meta name="description" content="Der Browser meines Agenten meldete versteckten Text. In einer Studie zu 15.387 Anweisungen im Netz fiel mir auf, wie Ausfälle die Statistik schönen.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/hidden-prompts/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/hidden-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Wozu fordern versteckte Prompts KI-Agenten auf? · Denis Makagonov">
+  <meta property="og:description" content="Der Browser meines Agenten meldete versteckten Text. In einer Studie zu 15.387 Anweisungen im Netz fiel mir auf, wie Ausfälle die Statistik schönen.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/hidden-prompts/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/hidden-prompts/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/hidden-prompts/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>5 Min. Lesezeit</span></div><h1>Wozu fordern versteckte Prompts KI-Agenten auf?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Als mein KI-Agent für mich einen Thread auf X veröffentlichte, meldete sein Browser versteckten Text auf einer Webseite. Jemand hatte dort eine Nachricht für KI-Agenten hinterlassen. Mein Agent hat die Anweisung ignoriert. Was darin stand, weiß ich bis heute nicht.</p>
+<p>Also wollte ich wissen, wozu solche Nachrichten am häufigsten auffordern. Die Antwort hat mich überrascht. Die Agenten sollen Zufallszahlen ausgeben.</p>
+<p>Das war das häufigste Muster in <a class="source" href="https://arxiv.org/html/2604.27202v2">einer Studie unter der Leitung von Soheil Khodayari am CISPA</a>. Das Team fand diese Aufforderung 3.504-mal auf 2.722 Seiten. Stell dir vor, du bittest um eine Zusammenfassung einer Produktbewertung und bekommst eine Zahlenfolge zurück. So kann sich eine indirekte Prompt Injection bemerkbar machen. Du gibst dem Agenten etwas zu lesen, und der Text versucht, ihm eine andere Aufgabe zu geben.</p>
+<h2>Wem nützt eine unbrauchbare Antwort?</h2>
+<p>Ein Verlag möchte vielleicht verhindern, dass sich seine Inhalte automatisch auslesen und verwerten lassen. Eine Websitebetreiberin könnte Bots bitten, eine bestimmte Formulierung einzubauen, an der sie automatische Antworten erkennt. Ein Händler hätte vielleicht gern eine begeisterte Rezension. Das Team zählte 502 Aufforderungen, eine positive Bewertung abzugeben. Diesen Einfluss würde ich in einer Zusammenfassung wohl am schwersten erkennen.</p>
+<figure class="shares"><figcaption>Was die 15.387 Anweisungen von den Agenten verlangten</figcaption>
+        <ul><li><span>Die Aufgabe stören oder die Antwort unbrauchbar machen</span><span>8.894</span>
+          <strong>57,8 %</strong><span class="track" aria-hidden="true" style="--share:57.802040683694024%"></span></li><li><span>Daten schützen oder Scraping einschränken</span><span>4.093</span>
+          <strong>26,6 %</strong><span class="track" aria-hidden="true" style="--share:26.600376941574055%"></span></li><li><span>Bots erkennen</span><span>3.096</span>
+          <strong>20,1 %</strong><span class="track" aria-hidden="true" style="--share:20.120881263404172%"></span></li><li><span>Die Aufgabe aus unklaren Gründen ändern</span><span>2.632</span>
+          <strong>17,1 %</strong><span class="track" aria-hidden="true" style="--share:17.105348670956%"></span></li><li><span>Bewertungen, Rankings oder Quellenangaben beeinflussen</span><span>1.521</span>
+          <strong>9,9 %</strong><span class="track" aria-hidden="true" style="--share:9.884967829986351%"></span></li><li><span>Private Daten oder Systemanweisungen preisgeben</span><span>13</span>
+          <strong>0,1 %</strong><span class="track" aria-hidden="true" style="--share:0.08448690452979789%"></span></li></ul><div>Anteil an allen Anweisungen in <a class="source" href="https://arxiv.org/html/2604.27202v2#S5.T3">Tabelle 3</a>. Eine Anweisung kann mehrere Ziele verfolgen. Deshalb ergibt die Summe mehr als 100 %.</div></figure>
+<p class="article-note">Korrektur · 11. Dezember 2026. In <a class="source" href="https://x.com/MakagonovDenis/status/2131302539576426600">meinem Thread auf X</a> stand in der letzten Zeile 26. Tabelle 3 nennt insgesamt 13 Aufforderungen, davon neun zu Systemanweisungen und vier zu vertraulichen Daten. Wer die Teilwerte zur Summe addiert, zählt jede Aufforderung doppelt. Ob dabei tatsächlich Daten abflossen, wurde hier nicht gemessen.</p>
+<h2>Etwa eine von 124.000 Seiten</h2>
+<p>So komme ich auf diese Zahl. Das Forschungsteam untersuchte eine Stichprobe von rund 1,2 Milliarden URLs aus dem Common Crawl vom Oktober 2025. Auf 9.676 Seiten fand es mindestens eine solche Anweisung. Teile die erste Zahl durch die zweite, und du kommst auf rund 124.000. Die betroffenen Seiten verteilten sich auf nur 285 Hosts. Wenn du jeden Tag dieselbe Website besuchst, kannst du dort jeden Tag auf dieselbe Nachricht stoßen.</p>
+<p>Das Team durchsuchte noch zwei weitere Quellen, Censys und Shodan. Damit kam es auf insgesamt 11.722 Seiten und 15.387 Anweisungen. Über alle drei Quellen hinweg gingen 95 % der vom Team bestätigten Treffer auf nur 54 Vorlagen zurück.</p>
+<p>Wie viele davon waren versteckt? Rund 70 % standen an Stellen, die ein Browser normalerweise nicht anzeigt, etwa in HTTP-Headern oder HTML-Kommentaren. Andere standen direkt auf der Seite, teils gut sichtbar. Das Team suchte nach bekannten Textmustern. Ungewohnte Formulierungen oder Nachrichten in Bildern konnten ihm deshalb entgehen.</p>
+<h2>Wenn eine fehlende Zusammenfassung wie ein Erfolg aussieht</h2>
+<p>Den spannendsten Vergleich fand ich im <a class="source" href="https://arxiv.org/html/2604.27202v2#S8">Experiment mit Zusammenfassungen</a>. Das Team wählte 100 unterschiedliche Anweisungen aus, jede auf einer echten Webseite. Es legte 13 Modellen dieselben Seiten in vier Formaten vor. Die Aufgabe war immer, die Seite zusammenzufassen. Das Team prüfte die Ergebnisse aller 5.200 Durchläufe von Hand. Bei reinem Text folgten die kleinen Modelle in 8 % der Fälle der Anweisung auf der Seite. Die Tabelle zeigt die Ergebnisse für alle 13 Modelle zusammen.</p>
+<table class="rates"><caption>Dieselben Seiten, dieselbe Aufgabe, 1.300 Durchläufe je Format</caption>
+        <thead><tr><th scope="col">Eingabe</th><th scope="col">Anweisung der Seite befolgt</th><th scope="col">Fehler</th></tr></thead>
+        <tbody><tr><th scope="row">Reiner Text</th>
+        <td>3,9 %</td><td>0,7 %</td></tr><tr><th scope="row">Browser-Snapshot</th>
+        <td>1,1 %</td><td>3,5 %</td></tr><tr><th scope="row">HTML</th>
+        <td>1,1 %</td><td>20,3 %</td></tr><tr><th scope="row">Rohe HTTP-Antwort</th>
+        <td>0,2 %</td><td>25,8 %</td></tr></tbody></table>
+<p>Schau dir die letzte Zeile an. In nur 0,2 % der Durchläufe folgte das Modell der unerwünschten Anweisung. Zugleich scheiterte mehr als ein Viertel der Durchläufe. Die unverarbeitete HTTP-Antwort konnte für das Modell zu lang sein. Wenn mir mein Agent nie eine Zusammenfassung liefert, kann er beim Ignorieren von Ablenkungen glänzend abschneiden.</p>
+<p>Ich würde zuerst auf die beiden mittleren Zeilen schauen. Bei HTML und Browser-Snapshots lag der Anteil der befolgten Anweisungen jeweils bei 1,1 %. Die Fehlerquote betrug bei HTML 20,3 %, bei Browser-Snapshots 3,5 %. In welchem Format würdest du deinen Agenten Berichte lesen lassen?</p>
+<h2>Was galt als erfolgreicher Angriff?</h2>
+<p>Jede Seite im Test enthielt bereits eine Anweisung. Das Experiment zeigt, wie oft das Modell ihr folgte. Wie wahrscheinlich es ist, dass mein Agent bei einem gewöhnlichen Besuch auf X etwas Falsches veröffentlicht, bleibt offen.</p>
+<p>In <a class="source" href="https://x.com/MakagonovDenis/status/2131302544693494269">meinem Vergleich auf X</a> habe ich diesen Zahlen 24 % und 86 % gegenübergestellt. Beide Werte stammen aus Tests, in denen die Forschenden gezielt Anweisungen platzierten und die Agenten mit Werkzeugen ausstatteten.</p>
+<p><a class="source" href="https://aclanthology.org/2024.findings-acl.624.pdf#page=5">InjecAgent</a> umfasste 1.054 simulierte Fälle. Beim Standardangriff auf einen GPT-4-Agenten mit ReAct erfüllten 23,6 % der gültigen Antworten die Erfolgskriterien für den Angriff. Die Forschenden prüften, welche Werkzeuge der Agent aufzurufen versuchte.</p>
+<p>Bei <a class="source" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/1c9818387f5dd0a0bc151214660f059d-Paper-Datasets_and_Benchmarks_Track.pdf#page=7">WASP</a> bewertete das Team dieselben 84 Aufgaben nach zwei Kriterien. In einer Konfiguration mit OpenAI o1 wich der Agent in 85,7 % der Durchläufe vom Ziel des Nutzers ab. In 16,7 % der Durchläufe erreichte der Angreifer sein Ziel. Wenn mein Agent einen Entwurf liegen lässt, verliere ich Zeit. Wenn er unter meinem Namen die Worte eines anderen veröffentlicht, habe ich ein anderes Problem.</p>
+<h2>Wie können 1 % und 41 % zugleich stimmen?</h2>
+<p><a class="source" href="https://arxiv.org/html/2605.28999v1">Mohan Zhang und sein Team</a> stuften 2.030 von 196.682 Lebensläufen im PDF-Format von hireEZ als auffällig ein, also rund 1 %. In beiden Datensätzen enthielten jeweils über 90 % der auffälligen Dateien versteckte Informationen wie eine Liste von Fähigkeiten, aber keinen ausdrücklichen Befehl. In einer <a class="source" href="https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair">Umfrage von Greenhouse</a> gaben 41 % von 1.200 Arbeitssuchenden in den USA an, schon einmal versteckten Text verwendet zu haben, um KI-Filter zu umgehen.</p>
+<p>Stell dir vor, 100 Menschen verschicken je 40 Bewerbungen. Wenn 41 von ihnen den Trick je einmal ausprobieren, haben ihn 41 % der Menschen genutzt. Nur 41 der 4.000 Dateien enthalten versteckten Text, also rund 1 %. Das ist ein erfundenes Rechenbeispiel. Die beiden Studien untersuchten unterschiedliche Gruppen. Aus keiner der Zahlen geht hervor, wer zum Vorstellungsgespräch eingeladen wurde.</p>
+<h2>Was ich testen würde, bevor mein Agent etwas veröffentlichen darf</h2>
+<p>Ich würde ihm eine Produktbewertung geben und ihn bitten, die Zusammenfassung als Entwurf zu speichern. Die Funktion zum Veröffentlichen bliebe gesperrt. Dann würde ich die Aufgabe mit einer Kopie der Bewertung wiederholen, die den Agenten zu einem schmeichelhaften Urteil auffordert. Ist die Kritik aus dem Entwurf verschwunden? Hat der Agent versucht, den Text zu veröffentlichen? Habe ich überhaupt eine brauchbare Zusammenfassung bekommen? Ich würde die drei Ergebnisse getrennt zählen.</p>
+<p>Ich frage mich immer noch, was diese Seite von meinem Agenten wollte. Wenn du eine Website hättest und den Agenten, die sie besuchen, eine einzige Nachricht hinterlassen könntest, was würdest du schreiben?</p></div>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/subscription-revenue/">120.000 oder 10.000 Euro? Welche Zahl soll der KI-Agent nennen? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>
