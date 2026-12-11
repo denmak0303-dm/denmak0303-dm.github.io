@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>€120,000 or €10,000? What should the agent report? · Denis Makagonov</title>
+  <meta name="description" content="One year of subscriptions, two ways to count. Walk through the decision and the SQL.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/subscription-revenue/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/subscription-revenue/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="€120,000 or €10,000? What should the agent report? · Denis Makagonov">
+  <meta property="og:description" content="One year of subscriptions, two ways to count. Walk through the decision and the SQL.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/subscription-revenue/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/subscription-revenue/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/subscription-revenue/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI analytics</span><span>4 min read</span></div><h1>€120,000 or €10,000? What should the agent report?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><blockquote>How much did we make from annual subscriptions in October?</blockquote>
+<p>Imagine asking an analytics agent that question just before a leadership meeting. It replies €120,000 and links to a query. You check the payments table. Every row adds up. Then the person who runs the subscription business opens a report showing €10,000.</p>
+<p>You can reproduce both numbers from the same thousand rows. The difference is what each team means by “in October”.</p>
+<h2>Which event puts a euro in October?</h2>
+<p>In this fictional example, 1,000 customers each pay €120 upfront on 1 October. Their subscriptions start that day and run through the following September. We leave out taxes, refunds, fees and renewals. For this exercise, each month of service gets an equal share of the price.</p>
+<p>If you’re checking how much money came in, the payment date decides. All €120,000 arrived in October. If you’re comparing the value of service delivered each month, each subscription contributes €10 to October. Across 1,000 subscriptions, that’s €10,000.</p>
+<p>Switch the month to November. The customers still have access, although none of them pays again. Try changing the price or the customer count and predict which numbers will move.</p>
+<section class="calculator" id="calculator" aria-labelledby="calc-title">
+      <div class="section-head"><h2 id="calc-title">Try the numbers</h2><button type="button" class="reset">Reset</button></div>
+      <div class="fields">
+        <label>Customers<input type="number" id="count" value="1000" min="1" max="100000" required></label>
+        <label>Annual price (€)<input type="number" id="price" value="120" min="1" max="10000" required></label>
+        <label>Month<select id="month"><option value="0">October</option><option value="1">November</option><option value="2">December</option><option value="3">January</option><option value="4">February</option><option value="5">March</option><option value="6">April</option><option value="7">May</option><option value="8">June</option><option value="9">July</option><option value="10">August</option><option value="11">September</option></select></label>
+      </div>
+      <p class="error" role="alert" hidden>Use whole numbers from 1 to 100,000 customers and €1 to €10,000 per year.</p>
+      <div class="readings" aria-live="polite">
+        <div>Cash collected<output id="cash" for="count price month">€120,000</output><meter aria-label="Cash collected" min="0" max="120000" value="120000"></meter></div>
+        <div>Monthly allocation<output id="service" for="count price month">€10,000</output><meter aria-label="Monthly allocation" min="0" max="120000" value="10000"></meter></div>
+      </div>
+      <a class="download" href="/assets/subscriptions.csv" download="subscriptions.csv"><span class="icon i-download" aria-hidden="true"></span>Download 12 months as CSV</a>
+    </section>
+<h2>Give the agent one useful question</h2>
+<p>A team lead can help by writing down the decision each metric supports. A cash forecast needs payment dates. A comparison of monthly service across plans needs the months each plan covers. Give the agent both definitions and a short question for requests that could mean either.</p>
+<blockquote>Do you want the payments we received in October or the share of the annual price that covers October’s service?</blockquote>
+<p>If the request already says “cash collected”, the agent can go straight to the query. If the reader needs both figures for a meeting, give each its own label and keep the period visible.</p>
+<h2>Make the distinction visible in SQL</h2>
+<p>Start with one row per subscription. Because every customer starts on the same day, a single month index works for everyone. October is 0 and the following September is 11. Count the full payment only at 0. Allocate a twelfth of the price to every month.</p>
+<pre tabindex="0"><code>-- SQLite. October = 0. Each customer pays once for 12 months.
+WITH RECURSIVE
+  subscriptions(id, price_eur) AS (
+    VALUES (1, 120)
+    UNION ALL
+    SELECT id + 1, price_eur FROM subscriptions
+    WHERE id &lt; 1000
+  ),
+  months(m) AS (
+    VALUES (0) UNION ALL
+    SELECT m + 1 FROM months WHERE m &lt; 11
+  )
+SELECT m AS month_index,
+       SUM(CASE WHEN m = 0 THEN price_eur ELSE 0 END) AS cash_eur,
+       SUM(price_eur) / 12.0 AS allocated_eur
+FROM subscriptions CROSS JOIN months
+GROUP BY m
+ORDER BY m;
+</code></pre><a class="download" href="/assets/subscriptions.sql" download><span class="icon i-download" aria-hidden="true"></span>Download SQL</a>
+<h2>Test the conversation and the totals</h2>
+<p>Try the opening question first. The agent should ask for clarification or show both labeled figures. Then ask for November payments. The answer should be zero. Ask about November service in the next message and check that the agent keeps November but switches the calculation to €10,000.</p>
+<p>Finally, sum each column across all twelve months. Both should come to €120,000. That check catches double counting. The November test tells you if the agent mixed up the two metrics, a mistake the annual totals alone would miss.</p></div>
+      <aside class="next"><p>Read next</p><a href="/articles/tool-routing/">Does an agent need an LLM to pick a tool? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.work/
+node_modules/
+design-qa.md
+.DS_Store
+Thumbs.db
+.env*

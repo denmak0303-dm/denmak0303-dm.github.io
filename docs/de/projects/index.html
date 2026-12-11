@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projekte · Denis Makagonov</title>
+  <meta name="description" content="Hier kannst du die Daten aus meinen Artikeln selbst erkunden. Ändere eine Annahme und sieh dir an, wie sich die Zahlen verändern.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/projects/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/projects/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/projects/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/projects/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/projects/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Projekte · Denis Makagonov">
+  <meta property="og:description" content="Hier kannst du die Daten aus meinen Artikeln selbst erkunden. Ändere eine Annahme und sieh dir an, wie sich die Zahlen verändern.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/" aria-current="page">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/projects/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/projects/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/projects/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/" aria-current="page">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><div class="reading projects">
+    <h1>Projekte</h1><p class="sub">Hier kannst du die Daten aus meinen Artikeln selbst erkunden. Ändere eine Annahme und sieh dir an, wie sich die Zahlen verändern.</p>
+    <div class="prose"><p class="tag">Interaktives Beispiel · Beispieldaten</p><h2>Ein Jahr mit Jahresabos</h2><p>In diesem fiktiven Beispiel zahlen alle Kunden am 1. Oktober für zwölf Monate im Voraus. Vergleiche die Zahlungseingänge mit dem Betrag, der auf den jeweiligen Monat entfällt.</p></div>
+    <section class="calculator" id="calculator" aria-labelledby="calc-title">
+      <div class="section-head"><h2 id="calc-title">Selbst nachrechnen</h2><button type="button" class="reset">Zurücksetzen</button></div>
+      <div class="fields">
+        <label>Kunden<input type="number" id="count" value="1000" min="1" max="100000" required></label>
+        <label>Jahrespreis (€)<input type="number" id="price" value="120" min="1" max="10000" required></label>
+        <label>Monat<select id="month"><option value="0">Oktober</option><option value="1">November</option><option value="2">Dezember</option><option value="3">Januar</option><option value="4">Februar</option><option value="5">März</option><option value="6">April</option><option value="7">Mai</option><option value="8">Juni</option><option value="9">Juli</option><option value="10">August</option><option value="11">September</option></select></label>
+      </div>
+      <p class="error" role="alert" hidden>Gib ganze Zahlen ein. Die Kundenzahl darf zwischen 1 und 100.000 liegen, der Jahrespreis zwischen 1 und 10.000 €.</p>
+      <div class="readings" aria-live="polite">
+        <div>Zahlungseingänge<output id="cash" for="count price month">120.000 €</output><meter aria-label="Zahlungseingänge" min="0" max="120000" value="120000"></meter></div>
+        <div>Monatsanteil<output id="service" for="count price month">10.000 €</output><meter aria-label="Monatsanteil" min="0" max="120000" value="10000"></meter></div>
+      </div>
+      <a class="download" href="/assets/subscriptions.csv" download="subscriptions.csv"><span class="icon i-download" aria-hidden="true"></span>Zwölf Monate als CSV herunterladen</a>
+    </section><a class="more" href="/de/articles/subscription-revenue/">Artikel lesen <span class="icon i-arrow-right" aria-hidden="true"></span></a>
+  </div></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

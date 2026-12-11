@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does an agent need an LLM to pick a tool? · Denis Makagonov</title>
+  <meta name="description" content="Two requests about the same sales report call for different tools. Here’s how to test which routing decisions need a language model.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/tool-routing/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/tool-routing/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/tool-routing/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/tool-routing/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/tool-routing/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/tool-routing/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Does an agent need an LLM to pick a tool? · Denis Makagonov">
+  <meta property="og:description" content="Two requests about the same sales report call for different tools. Here’s how to test which routing decisions need a language model.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/tool-routing/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/tool-routing/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/tool-routing/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>2 min read</span></div><h1>Does an agent need an LLM to pick a tool?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><blockquote>Export the current table as a CSV.</blockquote>
+<p>A sales lead is looking at a filtered table of orders. The analytics app already knows which table is open and which filters are active. If the request comes from an Export button, a rule can send it straight to the CSV tool. The tool still checks whether the user can download those rows.</p>
+<h2>What changes in chat?</h2>
+<blockquote>Can you get me the numbers behind that dip?</blockquote>
+<p>The same person might want the individual orders or a breakdown of the decline by region. One task calls for an export. The other needs a comparison. Even a model that understands every word is missing a decision.</p>
+<p>Give the agent a third option. It can ask whether the reader wants the underlying rows or a comparison by region. Include that choice when you test the system.</p>
+<h2>Run a small routing test</h2>
+<p>Collect sample requests with the screen context available at the time. Ask an analyst to label each one as export, compare or clarify. Keep a separate set of unfamiliar phrasings for the final test.</p>
+<p>Try rules for explicit commands, a classifier trained on labeled examples and an LLM given short descriptions of the tools. Give all three the same context and choices.</p>
+<p>Count wrong exports separately from unnecessary questions. Record cost per request and how long the slowest 5% of requests take. Review the mistakes with the sales lead.</p>
+<p>If the model only helps with vague chat requests, use it there. Keep the button wired directly to the export tool.</p></div>
+      <aside class="next"><p>Read next</p><a href="/articles/subscription-revenue/">€120,000 or €10,000? What should the agent report? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

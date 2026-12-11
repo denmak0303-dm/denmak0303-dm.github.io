@@ -1,0 +1,56 @@
+{
+  "en": {
+    "title": "Does an agent need an LLM to pick a tool?",
+    "description": "Two requests about the same sales report call for different tools. Here’s how to test which routing decisions need a language model.",
+    "topic": "AI agents",
+    "blocks": [
+      ["quote", "Export the current table as a CSV."],
+      ["p", "A sales lead is looking at a filtered table of orders. The analytics app already knows which table is open and which filters are active. If the request comes from an Export button, a rule can send it straight to the CSV tool. The tool still checks whether the user can download those rows."],
+      ["h2", "What changes in chat?"],
+      ["quote", "Can you get me the numbers behind that dip?"],
+      ["p", "The same person might want the individual orders or a breakdown of the decline by region. One task calls for an export. The other needs a comparison. Even a model that understands every word is missing a decision."],
+      ["p", "Give the agent a third option. It can ask whether the reader wants the underlying rows or a comparison by region. Include that choice when you test the system."],
+      ["h2", "Run a small routing test"],
+      ["p", "Collect sample requests with the screen context available at the time. Ask an analyst to label each one as export, compare or clarify. Keep a separate set of unfamiliar phrasings for the final test."],
+      ["p", "Try rules for explicit commands, a classifier trained on labeled examples and an LLM given short descriptions of the tools. Give all three the same context and choices."],
+      ["p", "Count wrong exports separately from unnecessary questions. Record cost per request and how long the slowest 5% of requests take. Review the mistakes with the sales lead."],
+      ["p", "If the model only helps with vague chat requests, use it there. Keep the button wired directly to the export tool."]
+    ]
+  },
+  "de": {
+    "title": "Braucht ein KI-Agent für die Werkzeugwahl ein Sprachmodell?",
+    "description": "Zwei Anfragen zum selben Vertriebsbericht erfordern unterschiedliche Werkzeuge. So lässt sich testen, wann ein Sprachmodell bei der Auswahl hilft.",
+    "topic": "KI-Agenten",
+    "blocks": [
+      ["quote", "Exportiere die aktuelle Tabelle als CSV-Datei."],
+      ["p", "Eine Vertriebsleiterin schaut sich eine gefilterte Tabelle mit Bestellungen an. Die Anwendung weiß bereits, welche Tabelle geöffnet ist und welche Filter aktiv sind. Klickt die Vertriebsleiterin auf „Exportieren“, kann eine einfache Regel den CSV-Export direkt starten. Die Exportfunktion prüft weiterhin, ob die Nutzerin diese Zeilen herunterladen darf."],
+      ["h2", "Was ändert sich im Chat?"],
+      ["quote", "Kannst du mir die Zahlen hinter diesem Rückgang zeigen?"],
+      ["p", "Vielleicht möchte die Vertriebsleiterin die einzelnen Bestellungen sehen. Vielleicht will sie wissen, wie stark die Zahlen in den einzelnen Regionen gesunken sind. Dafür braucht sie entweder einen Export oder einen Vergleich. Selbst wenn das Modell jedes Wort versteht, bleibt diese Entscheidung offen."],
+      ["p", "Gib dem Agenten eine dritte Möglichkeit. Er kann fragen, ob die Vertriebsleiterin die einzelnen Bestellungen oder einen Vergleich nach Regionen sehen möchte. Berücksichtige diese Option auch im Test."],
+      ["h2", "Die Auswahl im Kleinen testen"],
+      ["p", "Sammle Beispielanfragen und halte jeweils fest, was auf dem Bildschirm zu sehen war. Lass einen Analysten jede Anfrage einer Kategorie zuordnen. Zur Wahl stehen Export, Vergleich und Rückfrage. Hebe einige ungewohnte Formulierungen für den Abschlusstest auf."],
+      ["p", "Teste feste Regeln für eindeutige Befehle, einen mit den Beispielen trainierten Klassifikator und ein Sprachmodell mit kurzen Beschreibungen der Werkzeuge. Gib allen drei Varianten dieselben Kontextinformationen und Auswahlmöglichkeiten."],
+      ["p", "Zähle irrtümliche Exporte und überflüssige Rückfragen getrennt. Erfasse die Kosten pro Anfrage und die Wartezeiten bei den langsamsten fünf Prozent der Anfragen. Besprich die Fehler mit der Vertriebsleiterin."],
+      ["p", "Wenn das Sprachmodell nur bei unklaren Chatnachrichten hilft, setze es dort ein. Die Schaltfläche kann den Export weiterhin direkt aufrufen."]
+    ]
+  },
+  "ru": {
+    "title": "Нужна ли ИИ-агенту языковая модель для выбора инструмента?",
+    "description": "Два вопроса об одном отчёте по продажам требуют разных инструментов. Как проверить, когда с выбором поможет языковая модель?",
+    "topic": "ИИ-агенты",
+    "blocks": [
+      ["quote", "Выгрузи текущую таблицу в CSV."],
+      ["p", "Руководитель отдела продаж смотрит на таблицу заказов. Приложение уже знает, какая таблица открыта и какие фильтры включены. Если руководитель нажал кнопку «Выгрузить», достаточно простого правила, которое сразу вызовет функцию экспорта в CSV. Сама функция по-прежнему проверяет, есть ли у пользователя право скачать эти строки."],
+      ["h2", "Что меняется в чате?"],
+      ["quote", "Покажи, пожалуйста, какие цифры стоят за этим спадом."],
+      ["p", "Возможно, руководитель хочет посмотреть отдельные заказы. А может, ему нужно понять, насколько упали продажи в каждом регионе. В первом случае нужна выгрузка, во втором — сравнение. Даже если модель прекрасно поняла каждое слово, ей не хватает информации для выбора."],
+      ["p", "Дайте агенту третий вариант. Он может спросить, нужны ли руководителю строки с заказами или сравнение по регионам. Учтите этот вариант и при тестировании."],
+      ["h2", "Как проверить выбор инструмента"],
+      ["p", "Соберите примеры запросов и для каждого запишите, что в тот момент было на экране. Попросите аналитика выбрать подходящее действие для каждого примера. Вариантов три — выгрузить данные, сравнить показатели или задать уточняющий вопрос. Часть запросов с непривычными формулировками отложите для итоговой проверки."],
+      ["p", "Попробуйте простые правила для явных команд, классификатор, обученный на размеченных примерах, и языковую модель с краткими описаниями инструментов. Всем трём дайте один и тот же контекст и одинаковый набор действий."],
+      ["p", "Отдельно посчитайте ошибочные выгрузки и лишние уточнения. Измерьте стоимость одного запроса и время ожидания для пяти процентов самых медленных запросов. Разберите ошибки вместе с руководителем отдела продаж."],
+      ["p", "Если модель помогает только с неоднозначными сообщениями в чате, используйте её там. Кнопка выгрузки по-прежнему может вызывать экспорт напрямую."]
+    ]
+  }
+}

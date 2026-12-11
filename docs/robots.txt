@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://denmak0303-dm.github.io/sitemap.xml

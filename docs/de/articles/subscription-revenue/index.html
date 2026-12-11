@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>120.000 oder 10.000 Euro? Welche Zahl soll der KI-Agent nennen? · Denis Makagonov</title>
+  <meta name="description" content="Ein Jahr, zwei Kennzahlen für dieselben Abos. So lässt sich die passende Zahl finden und mit SQL berechnen.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/subscription-revenue/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/subscription-revenue/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/subscription-revenue/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="120.000 oder 10.000 Euro? Welche Zahl soll der KI-Agent nennen? · Denis Makagonov">
+  <meta property="og:description" content="Ein Jahr, zwei Kennzahlen für dieselben Abos. So lässt sich die passende Zahl finden und mit SQL berechnen.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/subscription-revenue/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/subscription-revenue/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/subscription-revenue/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>Datenanalyse mit KI</span><span>4 Min. Lesezeit</span></div><h1>120.000 oder 10.000 Euro? Welche Zahl soll der KI-Agent nennen?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><blockquote>Wie viel haben uns die Jahresabos im Oktober gebracht?</blockquote>
+<p>Kurz vor der nächsten Besprechung mit der Geschäftsleitung stellst du einem KI-Agenten diese Frage. Er nennt 120.000 Euro und verlinkt auf die SQL-Abfrage. Du prüfst die Zahlungstabelle. Die Summe stimmt. Dann öffnet die Leiterin des Abo-Geschäfts ihren Bericht. Dort stehen 10.000 Euro.</p>
+<p>Beide Zahlen lassen sich aus denselben tausend Zeilen berechnen. Der Unterschied liegt darin, was die Teams unter „im Oktober“ verstehen.</p>
+<h2>Wann zählt ein Euro zum Oktober?</h2>
+<p>In unserem fiktiven Beispiel zahlen 1.000 Kunden am 1. Oktober jeweils 120 Euro im Voraus. Ihre Abos beginnen an diesem Tag und laufen bis Ende September des Folgejahres. Steuern, Erstattungen, Gebühren und Verlängerungen lassen wir außen vor. Für diese Übung verteilen wir den Preis gleichmäßig auf alle zwölf Monate.</p>
+<p>Wenn du die Zahlungseingänge prüfst, zählt das Zahlungsdatum. Die gesamten 120.000 Euro sind im Oktober eingegangen. Wenn du hingegen den Wert der monatlich erbrachten Leistung vergleichen willst, entfallen auf den Oktober pro Abo 10 Euro. Bei 1.000 Abos sind das 10.000 Euro.</p>
+<p>Wechsle zum November. Alle Kunden haben weiterhin Zugriff, obwohl niemand erneut zahlt. Ändere dann den Preis oder die Kundenzahl. Welche Werte werden sich wohl ändern?</p>
+<section class="calculator" id="calculator" aria-labelledby="calc-title">
+      <div class="section-head"><h2 id="calc-title">Selbst nachrechnen</h2><button type="button" class="reset">Zurücksetzen</button></div>
+      <div class="fields">
+        <label>Kunden<input type="number" id="count" value="1000" min="1" max="100000" required></label>
+        <label>Jahrespreis (€)<input type="number" id="price" value="120" min="1" max="10000" required></label>
+        <label>Monat<select id="month"><option value="0">Oktober</option><option value="1">November</option><option value="2">Dezember</option><option value="3">Januar</option><option value="4">Februar</option><option value="5">März</option><option value="6">April</option><option value="7">Mai</option><option value="8">Juni</option><option value="9">Juli</option><option value="10">August</option><option value="11">September</option></select></label>
+      </div>
+      <p class="error" role="alert" hidden>Gib ganze Zahlen ein. Die Kundenzahl darf zwischen 1 und 100.000 liegen, der Jahrespreis zwischen 1 und 10.000 €.</p>
+      <div class="readings" aria-live="polite">
+        <div>Zahlungseingänge<output id="cash" for="count price month">120.000 €</output><meter aria-label="Zahlungseingänge" min="0" max="120000" value="120000"></meter></div>
+        <div>Monatsanteil<output id="service" for="count price month">10.000 €</output><meter aria-label="Monatsanteil" min="0" max="120000" value="10000"></meter></div>
+      </div>
+      <a class="download" href="/assets/subscriptions.csv" download="subscriptions.csv"><span class="icon i-download" aria-hidden="true"></span>Zwölf Monate als CSV herunterladen</a>
+    </section>
+<h2>Eine gezielte Rückfrage genügt</h2>
+<p>Wer ein Team leitet, kann für jede Kennzahl festhalten, welche Entscheidung sie unterstützt. Für die Liquiditätsplanung ist wichtig, wann die Zahlungen eingehen. Wer die monatliche Leistung verschiedener Tarife vergleicht, muss wissen, welche Monate ein Abo abdeckt. Gib dem Agenten beide Definitionen und eine kurze Rückfrage für mehrdeutige Fälle mit.</p>
+<blockquote>Geht es dir um die Zahlungen, die im Oktober eingegangen sind, oder um den Anteil des Jahrespreises für die Leistung im Oktober?</blockquote>
+<p>Steht in der Frage bereits „Zahlungseingänge“, kann der Agent direkt die Abfrage ausführen. Werden für die Besprechung beide Zahlen gebraucht, sollte er jede eindeutig benennen und den Zeitraum angeben.</p>
+<h2>Den Unterschied in SQL abbilden</h2>
+<p>Ausgangspunkt ist eine Zeile pro Abo. Da alle Abos am selben Tag beginnen, können wir die Monate für alle gleich durchnummerieren. Der Oktober erhält die 0, der folgende September die 11. Die volle Zahlung zählen wir nur im Monat 0. Jedem Monat ordnen wir ein Zwölftel des Preises zu.</p>
+<pre tabindex="0"><code>-- SQLite. October = 0. Each customer pays once for 12 months.
+WITH RECURSIVE
+  subscriptions(id, price_eur) AS (
+    VALUES (1, 120)
+    UNION ALL
+    SELECT id + 1, price_eur FROM subscriptions
+    WHERE id &lt; 1000
+  ),
+  months(m) AS (
+    VALUES (0) UNION ALL
+    SELECT m + 1 FROM months WHERE m &lt; 11
+  )
+SELECT m AS month_index,
+       SUM(CASE WHEN m = 0 THEN price_eur ELSE 0 END) AS cash_eur,
+       SUM(price_eur) / 12.0 AS allocated_eur
+FROM subscriptions CROSS JOIN months
+GROUP BY m
+ORDER BY m;
+</code></pre><a class="download" href="/assets/subscriptions.sql" download><span class="icon i-download" aria-hidden="true"></span>SQL herunterladen</a>
+<h2>Den Dialog und die Summen testen</h2>
+<p>Stell zuerst die Einstiegsfrage. Der Agent sollte nachfragen oder beide Zahlen mit eindeutiger Bezeichnung anzeigen. Frag dann nach den Zahlungseingängen im November. Das Ergebnis muss null sein. Frag anschließend nach der Leistung im selben Monat. Der Agent sollte beim November bleiben und mit der anderen Berechnung auf 10.000 Euro kommen.</p>
+<p>Bilde zum Schluss für jede Spalte die Summe über alle zwölf Monate. Beide Summen sollten jeweils 120.000 Euro ergeben. So fallen Doppelzählungen auf. Der November-Test deckt auch eine Verwechslung der beiden Kennzahlen auf, die in den Jahressummen unsichtbar bleibt.</p></div>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/tool-routing/">Braucht ein KI-Agent für die Werkzeugwahl ein Sprachmodell? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

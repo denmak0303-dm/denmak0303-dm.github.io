@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проекты · Denis Makagonov</title>
+  <meta name="description" content="Здесь можно поработать с данными из статей. Измените одно условие и посмотрите, как изменятся цифры.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/ru/projects/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/projects/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/projects/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/projects/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/projects/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/ru/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Проекты · Denis Makagonov">
+  <meta property="og:description" content="Здесь можно поработать с данными из статей. Измените одно условие и посмотрите, как изменятся цифры.">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">К содержанию</a>
+<header class="mast"><a class="brand" href="/ru/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/ru/articles/">Статьи</a><a href="/ru/projects/" aria-current="page">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Язык"><a href="/projects/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/projects/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/projects/" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a></nav>
+      <details class="compact"><summary aria-label="Меню"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/ru/articles/">Статьи</a><a href="/ru/projects/" aria-current="page">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><div class="reading projects">
+    <h1>Проекты</h1><p class="sub">Здесь можно поработать с данными из статей. Измените одно условие и посмотрите, как изменятся цифры.</p>
+    <div class="prose"><p class="tag">Интерактивный пример · Учебные данные</p><h2>Годовые подписки по месяцам</h2><p>В этом вымышленном примере все клиенты 1 октября оплачивают год подписки. Сравните поступления денег и стоимость услуг за выбранный месяц.</p></div>
+    <section class="calculator" id="calculator" aria-labelledby="calc-title">
+      <div class="section-head"><h2 id="calc-title">Проверьте расчёт</h2><button type="button" class="reset">Сбросить</button></div>
+      <div class="fields">
+        <label>Клиенты<input type="number" id="count" value="1000" min="1" max="100000" required></label>
+        <label>Цена за год (€)<input type="number" id="price" value="120" min="1" max="10000" required></label>
+        <label>Месяц<select id="month"><option value="0">октябрь</option><option value="1">ноябрь</option><option value="2">декабрь</option><option value="3">январь</option><option value="4">февраль</option><option value="5">март</option><option value="6">апрель</option><option value="7">май</option><option value="8">июнь</option><option value="9">июль</option><option value="10">август</option><option value="11">сентябрь</option></select></label>
+      </div>
+      <p class="error" role="alert" hidden>Введите целые числа. Число клиентов от 1 до 100 000, цена за год от 1 до 10 000 евро.</p>
+      <div class="readings" aria-live="polite">
+        <div>Поступления<output id="cash" for="count price month">120 000 €</output><meter aria-label="Поступления" min="0" max="120000" value="120000"></meter></div>
+        <div>Доля за месяц<output id="service" for="count price month">10 000 €</output><meter aria-label="Доля за месяц" min="0" max="120000" value="10000"></meter></div>
+      </div>
+      <a class="download" href="/assets/subscriptions.csv" download="subscriptions.csv"><span class="icon i-download" aria-hidden="true"></span>Скачать данные за год в CSV</a>
+    </section><a class="more" href="/ru/articles/subscription-revenue/">Читать статью <span class="icon i-arrow-right" aria-hidden="true"></span></a>
+  </div></main>
+  <footer class="wrap"><a href="/ru/">© Denis Makagonov</a><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Подписаться в X</a><a class="top" href="#top" aria-label="Наверх"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>
