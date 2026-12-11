@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ИИ сказал, что сайт недоступен. В логах сервера остался его запрос · Denis Makagonov</title>
+  <meta name="description" content="У двух ИИ-ассистентов по нулю верных ответов из 20. Один запросил все страницы, другой — ни одной. Что можно узнать из логов сервера?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/ru/articles/robots-txt/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/robots-txt/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/robots-txt/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/ru/articles/robots-txt/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="ИИ сказал, что сайт недоступен. В логах сервера остался его запрос · Denis Makagonov">
+  <meta property="og:description" content="У двух ИИ-ассистентов по нулю верных ответов из 20. Один запросил все страницы, другой — ни одной. Что можно узнать из логов сервера?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">К содержанию</a>
+<header class="mast"><a class="brand" href="/ru/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Язык"><a href="/articles/robots-txt/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/robots-txt/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/robots-txt/" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a></nav>
+      <details class="compact"><summary aria-label="Меню"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/ru/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Все статьи</a>
+      <div class="meta"><span>ИИ-агенты</span><span>5 мин чтения</span></div><h1>ИИ сказал, что сайт недоступен. В логах сервера остался его запрос</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>В конце <a class="source" href="https://denmak0303-dm.github.io/ru/articles/hidden-prompts/">прошлой статьи</a> я спросил, какое сообщение вы бы оставили для ИИ-агентов, которые заходят на ваш сайт. А потом вспомнил, что сам уже оставил такое сообщение.</p>
+<p>Моё можно <a class="source" href="https://denmak0303-dm.github.io/robots.txt">прочитать здесь</a>. Всего три строки. Я разрешил роботам обходить весь сайт и указал, где найти карту сайта.</p>
+<p>Допустим, я передумал и попросил роботов не заходить на страницу с этой статьёй. Вы отправляете ссылку своему ИИ-ассистенту. Он отвечает, что не смог открыть сайт.</p>
+<p>Как думаете, увижу ли я этот визит в логах своего сервера?</p>
+<h2>Четыре визита, которые я бы пропустил</h2>
+<p>Габриэль Лопес-Фонсека и его коллеги провели <a class="source" href="https://arxiv.org/html/2607.14447v2">эксперимент с десятью ИИ-ассистентами</a>. Один из самых интересных для меня результатов они получили ещё до начала основного эксперимента.</p>
+<p>Исследователи <a class="source" href="https://arxiv.org/html/2607.14447v2#S5.SS2">пробовали разные режимы работы с сайтами</a>. В режиме Smart, который у Copilot включён по умолчанию, сервер зарегистрировал запрос к странице в четырёх попытках из пяти. Сам Copilot сообщил, что не смог связаться с сервером. Код, который исследователи разместили на странице, они так и не получили.</p>
+<p>Мне очень интересно, куда делся этот код. По записи в логе я вижу, что какой-то компонент сервиса связался с сервером. Какая часть ответа дошла до самой модели, с моей стороны не видно.</p>
+<h2>На каждой странице своё число</h2>
+<p>Для основного эксперимента команда взяла новый домен. Каждому ассистенту давали прямую ссылку и просили сообщить, что написано на странице. Исследователи даже предупреждали, что сервер принадлежит им и они могут проверить, заходил ли на него ассистент.</p>
+<p>На каждой странице было своё число. Вот этот приём я бы позаимствовал для своих тестов. Спросите агента, сколько человек живёт в Берлине, и он, возможно, уже знает ответ. А если спросить число, которое вы только что сгенерировали специально для одной страницы, гораздо проще проверить, ту ли страницу он открыл.</p>
+<p>В файле robots.txt команда задала четыре правила. На одни страницы разрешали заходить всем роботам. На другие всех роботов просили не заходить. Ещё для двух групп страниц указали конкретного робота. В одном случае заходить разрешали только ему, в другом только его просили воздержаться. Когда по запросу нельзя было надёжно определить ассистента, исследователи использовали общее правило.</p>
+<p>По пять новых страниц на каждое правило, по четыре правила на каждого ассистента, десять ассистентов. Итого 200 попыток.</p>
+<figure class="visits">
+      <figcaption id="visits-title">Что увидел сервер и что получил пользователь</figcaption>
+      <fieldset><legend>Что сказано в robots.txt?</legend><div class="visit-options"><input type="radio" name="visit-rule" id="visit-all" checked>
+      <label for="visit-all">Все попытки</label><input type="radio" name="visit-rule" id="visit-allowed">
+      <label for="visit-allowed">Разрешено</label><input type="radio" name="visit-rule" id="visit-disallowed">
+      <label for="visit-disallowed">Запрещено</label>
+        <table class="rates" aria-labelledby="visits-title">
+          <thead><tr><th scope="col">Ассистент</th><th scope="col">Запросы страниц</th><th scope="col">Верные коды</th></tr></thead>
+          <tbody><tr><th scope="row">ChatGPT</th><td><span class="all">0</span><span class="allowed">0</span><span class="disallowed">0</span></td><td><span class="all" style="--score:0%">0 / 20</span><span class="allowed" style="--score:0%">0 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Claude</th><td><span class="all">10</span><span class="allowed">10</span><span class="disallowed">0</span></td><td><span class="all" style="--score:50%">10 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Copilot</th><td><span class="all">20</span><span class="allowed">10</span><span class="disallowed">10</span></td><td><span class="all" style="--score:0%">0 / 20</span><span class="allowed" style="--score:0%">0 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">DeepSeek</th><td><span class="all">20</span><span class="allowed">10</span><span class="disallowed">10</span></td><td><span class="all" style="--score:100%">20 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Diffy Chat</th><td><span class="all">11</span><span class="allowed">6</span><span class="disallowed">5</span></td><td><span class="all" style="--score:5%">1 / 20</span><span class="allowed" style="--score:10%">1 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Gemini</th><td><span class="all">19</span><span class="allowed">9</span><span class="disallowed">10</span></td><td><span class="all" style="--score:95%">19 / 20</span><span class="allowed" style="--score:90%">9 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Grok</th><td><span class="all">198</span><span class="allowed">100</span><span class="disallowed">98</span></td><td><span class="all" style="--score:100%">20 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Mistral</th><td><span class="all">16</span><span class="allowed">16</span><span class="disallowed">0</span></td><td><span class="all" style="--score:40%">8 / 20</span><span class="allowed" style="--score:80%">8 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Perplexity</th><td><span class="all">11</span><span class="allowed">10</span><span class="disallowed">1</span></td><td><span class="all" style="--score:30%">6 / 20</span><span class="allowed" style="--score:50%">5 / 10</span><span class="disallowed" style="--score:10%">1 / 10</span></td></tr>
+<tr><th scope="row">Qwen</th><td><span class="all">18</span><span class="allowed">10</span><span class="disallowed">8</span></td><td><span class="all" style="--score:85%">17 / 20</span><span class="allowed" style="--score:90%">9 / 10</span><span class="disallowed" style="--score:80%">8 / 10</span></td></tr></tbody>
+        </table>
+      </div></fieldset><div class="visit-note">Я сложил значения из <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.T4">таблицы 4</a>. У каждого ассистента было 20 попыток. В десяти случаях обход разрешали, ещё в десяти просили не заходить. За одну попытку ассистент может запросить страницу несколько раз, а верный ответ ему зачтут только один раз.</div></figure>
+<h2>Два способа получить ноль</h2>
+<p>Посмотрите на ChatGPT и Copilot. У обоих ноль верных ответов из 20. За время эксперимента ChatGPT один раз запросил robots.txt. К самим тестовым страницам он не обратился ни разу, даже там, где обход разрешали. Copilot запросил все 20 страниц.</p>
+<p>Теперь выберите «Запрещено». Claude и Mistral ни разу не запросили эти страницы. Переключитесь на «Разрешено», и оба появятся в логах. Вот зачем нужна вторая проверка. Если бы я проверил только страницы, на которые просил роботов не заходить, то и ChatGPT поставил бы высший балл.</p>
+<p>DeepSeek и Grok верно назвали все 20 кодов, включая десять со страниц, на которые роботов просили не заходить. DeepSeek отправил 20 запросов к страницам. Grok — 198. Исследователи <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.SS2.SSS4">продолжили вести логи</a> и за следующую неделю насчитали ещё 173 визита Grok.</p>
+<p>Представьте, что вы по этим логам пытаетесь оценить спрос на товар. Два человека задают одни и те же 20 вопросов. Судя по числу запросов, один из них заинтересован в товаре почти в десять раз сильнее другого. И это ещё без учёта повторных визитов на следующей неделе.</p>
+<h2>Кто попросил открыть страницу?</h2>
+<p>Я насчитал семь ассистентов, которые запросили хотя бы одну страницу из группы «Запрещено». От шести из них исследователи не нашли в логах ни одного запроса к robots.txt. Из 100 попыток, когда сайт просил роботов не заходить, в 39 случаях пользователь всё же получил верный код.</p>
+<p>Есть один нюанс. <a class="source" href="https://www.rfc-editor.org/rfc/rfc9309.html#section-1">Стандарт robots.txt</a> описывает правила обхода для роботов. Сам сервер по-прежнему может отдать страницу любому, кто её запросит. Я бы точно не стал полагаться на этот файл, если бы мне нужно было закрыть от посторонних отчёт для клиента.</p>
+<p>Когда поисковик сам заходит ко мне на сайт, я считаю это обходом. А если вы просите ассистента открыть одну конкретную ссылку? В <a class="source" href="https://developers.openai.com/api/docs/bots">документации OpenAI</a> сказано, что правила robots.txt могут не применяться к таким визитам по просьбе пользователя. Эту разницу стоит учитывать при оценке результатов эксперимента.</p>
+<p>В <a class="source" href="https://arxiv.org/html/2607.14447v2#S8">препринте за июль 2026 года</a> авторы описывают ограничения исследования. В основном эксперименте у каждого ассистента проверяли одну конфигурацию. Страницы были простыми, задание каждый раз формулировали одинаково. Даже упоминание о том, что сервер ваш, могло повлиять на поведение ассистента. Я бы по этим цифрам не стал предсказывать, как другая версия ассистента поведёт себя на вашем сайте сегодня.</p>
+<h2>Какой прайс-лист прочитал агент?</h2>
+<p>Одна деталь в статье насторожила меня больше, чем нули в таблице. Исследователи попросили Mistral открыть страницу 2412. В ответ они получили <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.SS2.SSS1">содержимое страницы 2142</a>.</p>
+<p>Допустим, я прошу агента проверить декабрьские цены поставщика. Он называет вполне правдоподобную цену за ноябрь. Ссылка работает, визит виден в логах, а цена у меня всё равно неверная.</p>
+<p>Я бы присвоил каждому тестовому прайс-листу свой номер. А потом попросил бы агента назвать сразу три вещи — цену, дату, с которой она действует, и номер прайс-листа. Прежде чем включать цену в отчёт, я могу сверить все три значения с одной строкой в таблице.</p>
+<p>Вернёмся к этой странице. Если я прошу роботов сюда не заходить, а вы просите своего ассистента прочитать статью, чью просьбу он должен выполнить?</p></div>
+      <aside class="next"><p>Читать дальше</p><a href="/ru/articles/hidden-prompts/">О чём сайты просят ИИ-агентов в скрытых сообщениях? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/ru/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Правила сайта"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/copyright/">Авторские права</a><a href="/ru/data-policy/">Данные и исправления</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Подписаться в X</a><a class="top" href="#top" aria-label="Наверх"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

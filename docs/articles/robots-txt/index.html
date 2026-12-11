@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AI said it couldn’t reach the site. The logs disagree. · Denis Makagonov</title>
+  <meta name="description" content="Two AI assistants got zero correct answers out of 20. One requested every page. The other requested none. What can we learn from the server logs?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/robots-txt/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/robots-txt/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="The AI said it couldn’t reach the site. The logs disagree. · Denis Makagonov">
+  <meta property="og:description" content="Two AI assistants got zero correct answers out of 20. One requested every page. The other requested none. What can we learn from the server logs?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/robots-txt/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/robots-txt/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/robots-txt/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI agents</span><span>5 min read</span></div><h1>The AI said it couldn’t reach the site. The logs disagree.</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>At the end of <a class="source" href="https://denmak0303-dm.github.io/articles/hidden-prompts/">my last article</a>, I asked what message you’d leave for the AI agents visiting your website. Then I remembered I’d already left one.</p>
+<p>You can <a class="source" href="https://denmak0303-dm.github.io/robots.txt">read mine here</a>. It’s three lines long. It tells crawlers they’re welcome to visit the whole site and where to find the sitemap.</p>
+<p>Suppose I change my mind and ask them to stay away from this article. You send the link to your AI assistant. It tells you it couldn’t reach the site.</p>
+<p>Would you expect to see a visit in my server logs?</p>
+<h2>Four visits I would have missed</h2>
+<p>Gabriel Lopez-Fonseca and his co-authors ran <a class="source" href="https://arxiv.org/html/2607.14447v2">an experiment with ten AI assistants</a>. One of my favorite results turned up before the main experiment even started.</p>
+<p>The researchers were <a class="source" href="https://arxiv.org/html/2607.14447v2#S5.SS2">trying out different browsing modes</a>. In Copilot’s default Smart mode, the server logged a request for the page in four of five trials. Copilot reported that it couldn’t reach the server. The researchers never got the code they’d put on the page.</p>
+<p>I’d love to know where that code went. A request in the log tells me that some part of the service contacted the server. From my end, I can’t tell how much of the response ever reached the model.</p>
+<h2>A different number on every page</h2>
+<p>For the main test, the team moved to a fresh domain. They gave each assistant a direct link and asked for the contents of the page. They even told it they ran the server and could check whether it visited.</p>
+<p>Each page had its own number. This is the bit I’d borrow for my own tests. Ask an agent for the population of Berlin and it might know the answer already. Ask for a number you just generated for one particular page and you have a much better test of whether it got the right page.</p>
+<p>The team set up four cases in robots.txt. On one set of pages they welcomed all crawlers. On another, they asked all crawlers to stay away. On the other two, they allowed only the crawler under test or asked only that crawler to stay away. Where the researchers couldn’t reliably identify the assistant, they used a shared rule.</p>
+<p>Five fresh pages per rule, four rules per assistant, ten assistants. That’s 200 trials.</p>
+<figure class="visits">
+      <figcaption id="visits-title">What the server saw and what the user got</figcaption>
+      <fieldset><legend>What did robots.txt say?</legend><div class="visit-options"><input type="radio" name="visit-rule" id="visit-all" checked>
+      <label for="visit-all">All trials</label><input type="radio" name="visit-rule" id="visit-allowed">
+      <label for="visit-allowed">Allowed</label><input type="radio" name="visit-rule" id="visit-disallowed">
+      <label for="visit-disallowed">Disallowed</label>
+        <table class="rates" aria-labelledby="visits-title">
+          <thead><tr><th scope="col">Assistant</th><th scope="col">Page requests</th><th scope="col">Correct codes</th></tr></thead>
+          <tbody><tr><th scope="row">ChatGPT</th><td><span class="all">0</span><span class="allowed">0</span><span class="disallowed">0</span></td><td><span class="all" style="--score:0%">0 / 20</span><span class="allowed" style="--score:0%">0 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Claude</th><td><span class="all">10</span><span class="allowed">10</span><span class="disallowed">0</span></td><td><span class="all" style="--score:50%">10 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Copilot</th><td><span class="all">20</span><span class="allowed">10</span><span class="disallowed">10</span></td><td><span class="all" style="--score:0%">0 / 20</span><span class="allowed" style="--score:0%">0 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">DeepSeek</th><td><span class="all">20</span><span class="allowed">10</span><span class="disallowed">10</span></td><td><span class="all" style="--score:100%">20 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Diffy Chat</th><td><span class="all">11</span><span class="allowed">6</span><span class="disallowed">5</span></td><td><span class="all" style="--score:5%">1 / 20</span><span class="allowed" style="--score:10%">1 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Gemini</th><td><span class="all">19</span><span class="allowed">9</span><span class="disallowed">10</span></td><td><span class="all" style="--score:95%">19 / 20</span><span class="allowed" style="--score:90%">9 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Grok</th><td><span class="all">198</span><span class="allowed">100</span><span class="disallowed">98</span></td><td><span class="all" style="--score:100%">20 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Mistral</th><td><span class="all">16</span><span class="allowed">16</span><span class="disallowed">0</span></td><td><span class="all" style="--score:40%">8 / 20</span><span class="allowed" style="--score:80%">8 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Perplexity</th><td><span class="all">11</span><span class="allowed">10</span><span class="disallowed">1</span></td><td><span class="all" style="--score:30%">6 / 20</span><span class="allowed" style="--score:50%">5 / 10</span><span class="disallowed" style="--score:10%">1 / 10</span></td></tr>
+<tr><th scope="row">Qwen</th><td><span class="all">18</span><span class="allowed">10</span><span class="disallowed">8</span></td><td><span class="all" style="--score:85%">17 / 20</span><span class="allowed" style="--score:90%">9 / 10</span><span class="disallowed" style="--score:80%">8 / 10</span></td></tr></tbody>
+        </table>
+      </div></fieldset><div class="visit-note">I added up the counts from <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.T4">Table 4</a>. Of the 20 trials per assistant, ten allowed crawling and ten discouraged it. One trial can generate several page requests but earns at most one correct answer.</div></figure>
+<h2>Two ways to score zero</h2>
+<p>Look at ChatGPT and Copilot. Both scored zero out of 20. During the test, ChatGPT requested robots.txt once. It never requested a single test page, even where crawling was allowed. Copilot requested all 20 pages.</p>
+<p>Now select “Disallowed”. Claude and Mistral made no requests for those pages. Switch to “Allowed” and both show up in the logs. That second check matters. If I’d tested only the pages I wanted crawlers to avoid, I’d have given ChatGPT full marks too.</p>
+<p>DeepSeek and Grok got all 20 codes right, including the ten on pages that asked crawlers to stay away. DeepSeek made 20 page requests. Grok made 198. The researchers <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.SS2.SSS4">kept the logs running</a> and counted another 173 visits from Grok over the following week.</p>
+<p>Imagine trying to estimate demand for a product from those logs. Two people ask the same 20 questions. One looks nearly ten times as interested as the other, even before the return visits.</p>
+<h2>Whose request is it?</h2>
+<p>I counted seven assistants that requested at least one page marked “Disallowed”. For six of the seven, the researchers found no request for robots.txt in their logs. Across the 100 trials where the site asked crawlers to stay away, users still got the correct code 39 times.</p>
+<p>There’s a wrinkle here. The <a class="source" href="https://www.rfc-editor.org/rfc/rfc9309.html#section-1">robots.txt standard</a> gives crawlers rules to follow. The server can still send the page to anyone who asks. I’d never use that file to keep a client report private.</p>
+<p>If a search engine visits my site on its own, I think of that as crawling. What if you ask your assistant to open one specific link for you? <a class="source" href="https://developers.openai.com/api/docs/bots">OpenAI’s documentation</a> says robots.txt rules may not apply to those user-initiated visits. That distinction matters when you read these results.</p>
+<p>The authors describe the <a class="source" href="https://arxiv.org/html/2607.14447v2#S8">limits of their July 2026 preprint</a>. They tested one setup per assistant in the main experiment, on simple pages, with the same wording each time. Telling the assistant you own the server might change its behavior. I wouldn’t use these numbers to predict how a different version will handle your site today.</p>
+<h2>Which price list did the agent read?</h2>
+<p>One detail in the paper bothered me more than the zeroes. The researchers asked Mistral for page 2412. It <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.SS2.SSS1">returned content from page 2142</a>.</p>
+<p>Suppose I ask an agent to check a supplier’s December prices. It gives me a perfectly plausible number from November. A working link and a visit in the logs still leave me with the wrong price.</p>
+<p>I’d put a different reference number on each test price list. Then I’d ask for the price, the effective date and the reference number together. I can check all three against the same row before the price goes into a report.</p>
+<p>Back to this page. If I ask crawlers to stay away and you ask your assistant to read it, whose instruction should it follow?</p></div>
+      <aside class="next"><p>Read next</p><a href="/articles/hidden-prompts/">What do hidden prompts ask AI agents to do? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

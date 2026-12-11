@@ -139,15 +139,40 @@ ${route?header(route):''}
     </section>`
   }
   const sqlBlock = `<pre tabindex="0"><code>${esc(sql)}</code></pre><a class="download" href="/assets/subscriptions.sql" download>${icon('download')}${t.sql}</a>`
+  function visitComparison({visits,trialsPerGroup}, text, inline) {
+    const modes = ['all','allowed','disallowed']
+    const controls = modes.map((mode,i) => `<input type="radio" name="visit-rule" id="visit-${mode}"${i===0?' checked':''}>
+      <label for="visit-${mode}">${esc(text.options[i])}</label>`).join('')
+    const rows = Object.entries(visits).map(([name,{allowed,disallowed}]) => {
+      const combined = allowed.map((n,i)=>n+disallowed[i])
+      const values = [combined,allowed,disallowed]
+      const requests = values.map(([count],i)=>`<span class="${modes[i]}">${count}</span>`)
+      const answers = values.map(([,correct],i)=>{
+        const total = i===0 ? 2*trialsPerGroup : trialsPerGroup
+        return `<span class="${modes[i]}" style="--score:${100*correct/total}%">${correct} / ${total}</span>`
+      })
+      return `<tr><th scope="row">${esc(name)}</th><td>${requests.join('')}</td><td>${answers.join('')}</td></tr>`
+    })
+    return `<figure class="visits">
+      <figcaption id="visits-title">${esc(text.caption)}</figcaption>
+      <fieldset><legend>${esc(text.filter)}</legend><div class="visit-options">${controls}
+        <table class="rates" aria-labelledby="visits-title">
+          <thead><tr>${text.head.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.join('\n')}</tbody>
+        </table>
+      </div></fieldset><div class="visit-note">${inline(text.note)}</div></figure>`
+  }
   function block([type,text],content){
     if (type==='demo') return demo()
     if (type==='sql') return sqlBlock
     const inline = value => esc(value).replace(/\[([^\]]+)\]\[([\w-]+)\]/g, (_,label,key) => {
-      const url = content.sources?.[key]
+      const source = content.sources?.[key]
+      const url = source?.startsWith('/articles/') ? origin + home + source.slice(1) : source
       if (!url?.startsWith('https://')) throw Error('Invalid article source '+key)
       return `<a class="source" href="${esc(url)}">${label}</a>`
     })
     if (type==='note') return `<p class="article-note">${inline(text)}</p>`
+    if (type==='visits') return visitComparison(content,text,inline)
     if (type==='shares') {
       const { total, counts } = content.shares
       if (text.labels.length !== counts.length) throw Error('Missing chart labels for '+lang)

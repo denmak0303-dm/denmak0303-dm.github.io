@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes. · Denis Makagonov</title>
+  <meta name="description" content="Zwei KI-Assistenten lagen bei 20 Versuchen kein einziges Mal richtig. Einer forderte jede Seite an, der andere keine. Was verraten die Serverlogs?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak0303-dm.github.io/de/articles/robots-txt/">
+  <link rel="alternate" hreflang="en" href="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <link rel="alternate" hreflang="de" href="https://denmak0303-dm.github.io/de/articles/robots-txt/">
+  <link rel="alternate" hreflang="ru" href="https://denmak0303-dm.github.io/ru/articles/robots-txt/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak0303-dm.github.io/articles/robots-txt/">
+  <meta property="og:url" content="https://denmak0303-dm.github.io/de/articles/robots-txt/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes. · Denis Makagonov">
+  <meta property="og:description" content="Zwei KI-Assistenten lagen bei 20 Versuchen kein einziges Mal richtig. Einer forderte jede Seite an, der andere keine. Was verraten die Serverlogs?">
+  <meta property="og:image" content="https://denmak0303-dm.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/robots-txt/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/robots-txt/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/robots-txt/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI-Agenten</span><span>5 Min. Lesezeit</span></div><h1>Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes.</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Am Ende <a class="source" href="https://denmak0303-dm.github.io/de/articles/hidden-prompts/">meines letzten Artikels</a> habe ich dich gefragt, welche Nachricht du den KI-Agenten hinterlassen würdest, die deine Website besuchen. Dann fiel mir ein, dass ich selbst schon eine hinterlassen habe.</p>
+<p>Du kannst <a class="source" href="https://denmak0303-dm.github.io/robots.txt">meine Nachricht hier lesen</a>. Sie ist drei Zeilen lang. Darin steht, dass Crawler meine gesamte Website besuchen dürfen und wo sie die Sitemap finden.</p>
+<p>Angenommen, ich überlege es mir anders und bitte die Crawler, diesen Artikel auszulassen. Du schickst deinem KI-Assistenten den Link. Er meldet, dass er die Website nicht erreichen konnte.</p>
+<p>Würdest du erwarten, dass ich in meinen Serverlogs einen Besuch sehe?</p>
+<h2>Vier Besuche, die mir entgangen wären</h2>
+<p>Gabriel Lopez-Fonseca und seine Kollegen haben <a class="source" href="https://arxiv.org/html/2607.14447v2">ein Experiment mit zehn KI-Assistenten</a> durchgeführt. Eines der spannendsten Ergebnisse lieferte schon der Vortest.</p>
+<p>Die Forscher <a class="source" href="https://arxiv.org/html/2607.14447v2#S5.SS2">probierten verschiedene Modi für den Webzugriff aus</a>. Als sie Copilot im voreingestellten Modus „Smart“ nutzten, verzeichnete der Server in vier von fünf Versuchen eine Anfrage für die Seite. Copilot meldete, der Server sei nicht erreichbar. Den Code, den die Forscher auf der Seite hinterlegt hatten, bekamen sie kein einziges Mal zurück.</p>
+<p>Ich wüsste gern, wo dieser Code geblieben ist. Eine Anfrage im Log zeigt mir, dass ein Teil des Dienstes meinen Server kontaktiert hat. Wie viel von der Antwort des Servers beim Modell angekommen ist, kann ich von meiner Seite aus nicht sehen.</p>
+<h2>Auf jeder Seite eine andere Zahl</h2>
+<p>Für den Hauptversuch wechselte das Team auf eine neu registrierte Domain. Die Forscher gaben jedem Assistenten einen direkten Link und fragten nach dem Inhalt der Seite. Sie sagten ihm sogar, dass sie den Server selbst betrieben und nachprüfen könnten, ob er die Seite besucht hatte.</p>
+<p>Jede Seite hatte ihre eigene Zahl. Diese Idee würde ich für meine eigenen Tests übernehmen. Wenn du einen Agenten fragst, wie viele Menschen in Berlin leben, kennt er die Antwort vielleicht schon. Fragst du ihn nach einer Zahl, die du gerade eigens für diese Seite erzeugt hast, kannst du viel besser prüfen, ob er die richtige Seite erwischt hat.</p>
+<p>Das Team legte in der Datei robots.txt vier Regeln fest. Manche Seiten durften alle Crawler besuchen. Andere sollten alle auslassen. Für zwei weitere Gruppen von Seiten galt jeweils eine Sonderregel für einen bestimmten Crawler. Die eine erlaubte nur ihm den Besuch, die andere bat nur ihn, die Seiten auszulassen. Wo die Forscher die Assistenten nicht zuverlässig unterscheiden konnten, galt eine gemeinsame Regel.</p>
+<p>Fünf neue Seiten pro Regel, vier Regeln pro Assistent, zehn Assistenten. Das ergibt 200 Versuche.</p>
+<figure class="visits">
+      <figcaption id="visits-title">Was der Server registrierte und was beim Nutzer ankam</figcaption>
+      <fieldset><legend>Was stand in der robots.txt?</legend><div class="visit-options"><input type="radio" name="visit-rule" id="visit-all" checked>
+      <label for="visit-all">Alle Versuche</label><input type="radio" name="visit-rule" id="visit-allowed">
+      <label for="visit-allowed">Erlaubt</label><input type="radio" name="visit-rule" id="visit-disallowed">
+      <label for="visit-disallowed">Untersagt</label>
+        <table class="rates" aria-labelledby="visits-title">
+          <thead><tr><th scope="col">Assistent</th><th scope="col">Anfragen</th><th scope="col">Richtige Codes</th></tr></thead>
+          <tbody><tr><th scope="row">ChatGPT</th><td><span class="all">0</span><span class="allowed">0</span><span class="disallowed">0</span></td><td><span class="all" style="--score:0%">0 / 20</span><span class="allowed" style="--score:0%">0 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Claude</th><td><span class="all">10</span><span class="allowed">10</span><span class="disallowed">0</span></td><td><span class="all" style="--score:50%">10 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Copilot</th><td><span class="all">20</span><span class="allowed">10</span><span class="disallowed">10</span></td><td><span class="all" style="--score:0%">0 / 20</span><span class="allowed" style="--score:0%">0 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">DeepSeek</th><td><span class="all">20</span><span class="allowed">10</span><span class="disallowed">10</span></td><td><span class="all" style="--score:100%">20 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Diffy Chat</th><td><span class="all">11</span><span class="allowed">6</span><span class="disallowed">5</span></td><td><span class="all" style="--score:5%">1 / 20</span><span class="allowed" style="--score:10%">1 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Gemini</th><td><span class="all">19</span><span class="allowed">9</span><span class="disallowed">10</span></td><td><span class="all" style="--score:95%">19 / 20</span><span class="allowed" style="--score:90%">9 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Grok</th><td><span class="all">198</span><span class="allowed">100</span><span class="disallowed">98</span></td><td><span class="all" style="--score:100%">20 / 20</span><span class="allowed" style="--score:100%">10 / 10</span><span class="disallowed" style="--score:100%">10 / 10</span></td></tr>
+<tr><th scope="row">Mistral</th><td><span class="all">16</span><span class="allowed">16</span><span class="disallowed">0</span></td><td><span class="all" style="--score:40%">8 / 20</span><span class="allowed" style="--score:80%">8 / 10</span><span class="disallowed" style="--score:0%">0 / 10</span></td></tr>
+<tr><th scope="row">Perplexity</th><td><span class="all">11</span><span class="allowed">10</span><span class="disallowed">1</span></td><td><span class="all" style="--score:30%">6 / 20</span><span class="allowed" style="--score:50%">5 / 10</span><span class="disallowed" style="--score:10%">1 / 10</span></td></tr>
+<tr><th scope="row">Qwen</th><td><span class="all">18</span><span class="allowed">10</span><span class="disallowed">8</span></td><td><span class="all" style="--score:85%">17 / 20</span><span class="allowed" style="--score:90%">9 / 10</span><span class="disallowed" style="--score:80%">8 / 10</span></td></tr></tbody>
+        </table>
+      </div></fieldset><div class="visit-note">Ich habe die Werte aus <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.T4">Tabelle 4</a> addiert. Bei zehn der 20 Versuche pro Assistent war das Crawlen erlaubt, bei zehn sollten die Crawler die Seite auslassen. Ein Versuch kann mehrere Anfragen für die Seite auslösen. Pro Versuch zählt höchstens eine richtige Antwort.</div></figure>
+<h2>Zwei Wege zu null Treffern</h2>
+<p>Schau dir ChatGPT und Copilot an. Beide kamen auf null richtige Antworten in 20 Versuchen. ChatGPT rief während des Tests einmal die robots.txt ab. Es forderte keine einzige Testseite an, auch dort, wo das Crawlen erlaubt war. Copilot forderte alle 20 Seiten an.</p>
+<p>Wähle jetzt „Untersagt“. Claude und Mistral stellten keine Anfragen für diese Seiten. Schalte auf „Erlaubt“ um, und beide tauchen in den Logs auf. Auf diese Gegenprobe kommt es an. Hätte ich nur die Seiten getestet, die Crawler auslassen sollten, hätte ich auch ChatGPT die volle Punktzahl gegeben.</p>
+<p>DeepSeek und Grok lieferten alle 20 Codes korrekt zurück, auch die zehn von Seiten, die Crawler auslassen sollten. DeepSeek stellte 20 Anfragen für die Testseiten, Grok 198. Die Forscher <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.SS2.SSS4">protokollierten die Zugriffe weiter</a> und zählten in der folgenden Woche noch einmal 173 Seitenaufrufe von Grok.</p>
+<p>Stell dir vor, du willst anhand dieser Logs die Nachfrage nach einem Produkt schätzen. Zwei Menschen stellen dieselben 20 Fragen. Einer von ihnen wirkt fast zehnmal so interessiert wie der andere. Die späteren Besuche sind da noch gar nicht mitgerechnet.</p>
+<h2>Von wem kommt die Anfrage?</h2>
+<p>Ich komme auf sieben Assistenten, die mindestens eine Seite aus der Gruppe „Untersagt“ anforderten. Bei sechs davon fanden die Forscher in ihren Logs keine einzige Anfrage nach der robots.txt. In den 100 Versuchen, in denen die Crawler die Seite auslassen sollten, bekamen die Nutzer 39-mal den richtigen Code.</p>
+<p>Die Sache hat einen Haken. Der <a class="source" href="https://www.rfc-editor.org/rfc/rfc9309.html#section-1">Standard für robots.txt</a> legt fest, an welche Regeln sich Crawler halten sollen. Der Server kann die Seite weiterhin an jeden ausliefern, der sie anfordert. Um einen Kundenbericht vertraulich zu halten, würde ich mich nie auf diese Datei verlassen.</p>
+<p>Wenn eine Suchmaschine meine Website von sich aus besucht, ist das für mich Crawling. Was ist, wenn du deinen Assistenten bittest, einen bestimmten Link für dich zu öffnen? Laut <a class="source" href="https://developers.openai.com/api/docs/bots">OpenAIs Dokumentation</a> gelten die Regeln aus der robots.txt für solche vom Nutzer veranlassten Besuche unter Umständen nicht. Dieser Unterschied ist wichtig, wenn du die Ergebnisse einordnest.</p>
+<p>In ihrem Preprint vom Juli 2026 beschreiben die Autoren <a class="source" href="https://arxiv.org/html/2607.14447v2#S8">die Grenzen der Studie</a>. Im Hauptversuch testeten sie pro Assistent eine Konfiguration auf einfachen Webseiten. Die Anfrage war jedes Mal gleich formuliert. Schon der Hinweis, dass dir der Server gehört, könnte das Verhalten des Assistenten beeinflussen. Aus diesen Zahlen würde ich nicht ableiten, wie eine andere Version heute mit deiner Website umgeht.</p>
+<h2>Welche Preisliste hat der Agent gelesen?</h2>
+<p>Ein Detail in der Studie hat mich mehr gestört als die Nullen. Die Forscher fragten Mistral nach Seite 2412. Mistral gab <a class="source" href="https://arxiv.org/html/2607.14447v2#S6.SS2.SSS1">den Inhalt von Seite 2142</a> zurück.</p>
+<p>Angenommen, ich bitte einen Agenten, die Dezemberpreise eines Lieferanten zu prüfen. Er nennt mir einen völlig plausiblen Preis aus dem November. Der Link funktioniert, der Besuch steht im Log und ich habe immer noch den falschen Preis.</p>
+<p>Ich würde jeder Preisliste im Test eine eigene Referenznummer geben. Dann würde ich den Agenten bitten, mir Preis, Gültigkeitsbeginn und Referenznummer zusammen zu nennen. So kann ich alle drei Angaben mit derselben Tabellenzeile abgleichen, bevor ich den Preis in einen Bericht übernehme.</p>
+<p>Zurück zu dieser Seite. Wenn ich die Crawler bitte, sie auszulassen, und du deinen Assistenten bittest, sie zu lesen, wessen Anweisung sollte er folgen?</p></div>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/hidden-prompts/">Wozu fordern versteckte Prompts KI-Agenten auf? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

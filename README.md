@@ -37,6 +37,8 @@ Open http://127.0.0.1:4173/ and refresh after editing. Set the PORT environment 
 
 For research posts, see `content/hidden-prompts.json`. Define HTTPS links once in `sources` and use `[localized label][key]` in the text. Register the article route and its approved links in `tests/site.test.mjs`. The `shares` chart uses counts and a common denominator. The `rates` table takes percentages in each row, so 3.9 displays as 3.9%. Keep the translated labels in the same order as the data.
 
+In `content/robots-txt.json`, the `visits` table pairs page requests with correct answers for each group. The build combines the two groups for the default view and uses `trialsPerGroup` to calculate the scores. Links starting with `/articles/` point to the earlier article in the reader’s language.
+
 ## Data projects
 
 The subscription example uses fictional data. Its calculator appears in the article and on the Projects page. See `scripts/build.mjs` for the markup and `docs/assets/site.js` for the calculations. The standalone SQLite query uses the default inputs. The CSV follows the reader’s current inputs.

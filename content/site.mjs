@@ -2,6 +2,7 @@ export const origin = 'https://denmak0303-dm.github.io'
 export const social = 'https://x.com/makagonovdenis'
 export const languages = { en:'English', de:'Deutsch', ru:'Русский' }
 export const articles = [
+  { id: 'robots-txt', slug: 'robots-txt', minutes: 5 },
   { id: 'hidden-prompts', slug: 'hidden-prompts', minutes: 5 },
   { id: 'revenue', slug: 'subscription-revenue', minutes: 4 },
   { id: 'routing', slug: 'tool-routing', minutes: 2 },

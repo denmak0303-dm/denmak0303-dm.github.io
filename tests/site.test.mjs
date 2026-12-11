@@ -6,9 +6,19 @@ const root = new URL('../docs/', import.meta.url)
 const origin = 'https://denmak0303-dm.github.io'
 const locales = { en: '/', de: '/de/', ru: '/ru/' }
 const policies = ['privacy/', 'copyright/', 'data-policy/']
-const sections = ['', 'articles/', 'articles/hidden-prompts/', 'articles/subscription-revenue/', 'articles/tool-routing/', 'about/', 'projects/', ...policies]
+const sections = ['', 'articles/', 'articles/robots-txt/', 'articles/hidden-prompts/', 'articles/subscription-revenue/', 'articles/tool-routing/', 'about/', 'projects/', ...policies]
 const xProfile = 'https://x.com/makagonovdenis'
 const references = {
+  'articles/robots-txt/': [
+    'https://arxiv.org/html/2607.14447v2',
+    'https://arxiv.org/html/2607.14447v2#S5.SS2',
+    'https://arxiv.org/html/2607.14447v2#S6.T4',
+    'https://arxiv.org/html/2607.14447v2#S6.SS2.SSS1',
+    'https://arxiv.org/html/2607.14447v2#S6.SS2.SSS4',
+    'https://arxiv.org/html/2607.14447v2#S8',
+    'https://www.rfc-editor.org/rfc/rfc9309.html#section-1',
+    'https://developers.openai.com/api/docs/bots'
+  ],
   'articles/hidden-prompts/': [
     'https://x.com/MakagonovDenis/status/2131302539576426600',
     'https://x.com/MakagonovDenis/status/2131302544693494269',
@@ -55,6 +65,32 @@ const tags = new Map([...pages].map(([path, html]) => [
 ]))
 
 for (const [lang, prefix] of Object.entries(locales)) {
+  test(prefix + ' publishes the robots.txt comparison with separate request and answer counts', () => {
+    const route = prefix + 'articles/robots-txt/'
+    const html = pages.get(route + 'index.html')
+    for (const index of [prefix, prefix + 'articles/']) {
+      assert.ok(pages.get(index + 'index.html').includes('href="' + route + '"'))
+    }
+    assert.ok(html.includes('href="' + origin + prefix + 'articles/hidden-prompts/"'))
+    assert.ok(html.includes('href="' + origin + '/robots.txt"'))
+    assert.doesNotMatch(html, /\]\[[\w-]+\]/)
+    const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\/th>(.*?)<\/tr>/g)]
+    assert.equal(rows.length,10)
+    for (const [mode, trials, requests, correct] of [['all',20,323,101],['allowed',10,181,62],['disallowed',10,142,39]]) {
+      assert.ok(html.includes('for="visit-' + mode + '"'))
+      const counts = rows.map(([,name,cells])=>{
+        const values = [...cells.matchAll(/<span class="(\w+)"[^>]*>([^<]+)<\/span>/g)].filter(m=>m[1]===mode)
+        const hits = Number(values[0][2])
+        const [codes,total] = values[1][2].split(' / ').map(Number)
+        assert.equal(total,trials)
+        assert.ok(codes<=total && codes<=hits)
+        if (name==='Copilot') assert.deepEqual([hits,codes],[trials,0])
+        if (name==='ChatGPT') assert.deepEqual([hits,codes],[0,0])
+        return [hits,codes]
+      })
+      assert.deepEqual(counts.reduce(([h,c],[x,y])=>[h+x,c+y],[0,0]),[requests,correct])
+    }
+  })
   test(prefix + ' publishes the hidden prompts article with localized research figures', () => {
     const route = prefix + 'articles/hidden-prompts/'
     for (const index of [prefix, prefix + 'articles/']) {
