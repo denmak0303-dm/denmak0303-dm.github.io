@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 € Rabatt, 50 € weniger im Bericht · Denis Makagonov</title>
+  <meta name="description" content="Ein KI-Agent berechnet die Tagessumme richtig. Erst als eine Bestellung einen Euro günstiger wird, zeigt sich, welche Frage die SQL-Abfrage eigentlich beantwortet.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak.ai/de/articles/missing-payment/">
+  <link rel="alternate" hreflang="en" href="https://denmak.ai/articles/missing-payment/">
+  <link rel="alternate" hreflang="de" href="https://denmak.ai/de/articles/missing-payment/">
+  <link rel="alternate" hreflang="ru" href="https://denmak.ai/ru/articles/missing-payment/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak.ai/articles/missing-payment/">
+  <meta property="og:url" content="https://denmak.ai/de/articles/missing-payment/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="1 € Rabatt, 50 € weniger im Bericht · Denis Makagonov">
+  <meta property="og:description" content="Ein KI-Agent berechnet die Tagessumme richtig. Erst als eine Bestellung einen Euro günstiger wird, zeigt sich, welche Frage die SQL-Abfrage eigentlich beantwortet.">
+  <meta property="og:image" content="https://denmak.ai/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/missing-payment/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/missing-payment/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/missing-payment/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI und SQL</span><span><time datetime="2026-12-12">12.12.2026</time></span><span>2 Min. Lesezeit</span></div><h1>1 € Rabatt, 50 € weniger im Bericht</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Angenommen, ich frage einen KI-Agenten, wie viel Geld unsere Kunden heute bezahlt haben. Drei Zahlungen sind eingegangen. 49 €, 29 € und 50 €.</p>
+<p>Der Agent meldet 128 €. Ich rechne auf dem Handy nach. Stimmt.</p>
+<p>Jetzt gebe ich dem letzten Kunden 1 € Rabatt. Welche Summe müsste nun im Bericht stehen?</p>
+<h2>Welchen Beleg ich ändern würde</h2>
+<p>Nehmen wir einen fiktiven Laden. Jede abgeschlossene Zahlung steht in einer eigenen Tabellenzeile und hat eine eigene ID. In SQLite probiere ich zwei Varianten aus, die Beträge zu addieren.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Gleiche Zahlungs-IDs, ein anderer Preis</caption>
+        <thead><tr><th scope="col">Zahlungen</th><th scope="col">Abfrage A</th><th scope="col">Abfrage B</th></tr></thead>
+        <tbody><tr><th scope="row">49 €, 29 €, 50 €</th><td>128 €</td><td>128 €</td></tr>
+<tr><th scope="row">49 €, 29 €, 49 €</th><td>127 €</td><td>78 €</td></tr></tbody>
+      </table><div class="visit-note">Die Beträge sind fiktiv. Für die zweite Zeile ändert sich nur die letzte Zahlung von 50 € auf 49 €.</div></figure>
+<p>Abfrage A verwendet SUM(amount_eur). Abfrage B verwendet SUM(DISTINCT amount_eur).</p>
+<p>Wer verhindern will, dass eine Zahlung doppelt zählt, greift vielleicht zu diesem zusätzlichen Wort. Aber <a class="source" href="https://www.sqlite.org/lang_aggfunc.html">SQLite wendet DISTINCT auf die übergebenen Werte an</a>. Das sind hier die Beträge. Die Zahlungs-IDs kommen in der Berechnung gar nicht vor.</p>
+<p>Damit fallen die zweiten 49 € unter den Tisch. Abfrage B beantwortet eine ganz präzise Frage. Wie viel Geld wäre eingegangen, wenn wir jeden Betrag genau einmal erhalten hätten?</p>
+<h2>Was verrät mir ein einziges richtiges Ergebnis?</h2>
+<p>Ruiqi Zhong, Tao Yu und Dan Klein untersuchten <a class="source" href="https://aclanthology.org/2020.emnlp-main.29/">2020 in einer Studie</a> SQL-Abfragen, die Modelle aus englischen Fragen erzeugt hatten. Sie verglichen die Ergebnisse jeweils mit denen einer Referenzabfrage. Erst auf der ursprünglichen Datenbank, dann auf mehreren Datenbanken mit unterschiedlichen Inhalten.</p>
+<p>Bei 21 Einreichungen für den Entwicklungsdatensatz des Spider-Benchmarks fiel der Wert mit nur einer Datenbank im Schnitt um <a class="source" href="https://aclanthology.org/2020.emnlp-main.29.pdf#page=7">6,5 Prozentpunkte höher</a> aus. Daran sieht man, wie viel das Testverfahren in dieser Studie ausmachte. Wie oft ein KI-Agent heute bei unseren Zahlungseingängen danebenliegt, lässt sich daraus kaum ableiten.</p>
+<p>Wenn die Summe des Agenten das nächste Mal mit meiner Tabelle übereinstimmt, würde ich die SQL-Abfrage beibehalten und in einer Testkopie der Daten einen Preis ändern. Vor dem nächsten Durchlauf würde ich aufschreiben, was ich erwarte.</p>
+<blockquote>Bei 1 € Rabatt muss die Summe um 1 € sinken.</blockquote>
+<p>Als neuen Preis würde ich einen Betrag nehmen, den ein anderer Kunde schon gezahlt hat. Sonst könnten wieder beide Abfragen den Test bestehen.</p></div>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/robots-txt/">Die KI meldete, die Website sei nicht erreichbar. Im Serverlog steht etwas anderes. <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

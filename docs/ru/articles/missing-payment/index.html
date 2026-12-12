@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Скидка в 1 € уменьшила сумму в отчёте на 50 € · Denis Makagonov</title>
+  <meta name="description" content="ИИ-агент правильно посчитал, сколько денег поступило за день. Стоило снизить цену одного заказа на евро, и стало видно, на какой вопрос отвечает его SQL-запрос.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak.ai/ru/articles/missing-payment/">
+  <link rel="alternate" hreflang="en" href="https://denmak.ai/articles/missing-payment/">
+  <link rel="alternate" hreflang="de" href="https://denmak.ai/de/articles/missing-payment/">
+  <link rel="alternate" hreflang="ru" href="https://denmak.ai/ru/articles/missing-payment/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak.ai/articles/missing-payment/">
+  <meta property="og:url" content="https://denmak.ai/ru/articles/missing-payment/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Скидка в 1 € уменьшила сумму в отчёте на 50 € · Denis Makagonov">
+  <meta property="og:description" content="ИИ-агент правильно посчитал, сколько денег поступило за день. Стоило снизить цену одного заказа на евро, и стало видно, на какой вопрос отвечает его SQL-запрос.">
+  <meta property="og:image" content="https://denmak.ai/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">К содержанию</a>
+<header class="mast"><a class="brand" href="/ru/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Язык"><a href="/articles/missing-payment/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/missing-payment/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/missing-payment/" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a></nav>
+      <details class="compact"><summary aria-label="Меню"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/ru/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Все статьи</a>
+      <div class="meta"><span>ИИ и SQL</span><span><time datetime="2026-12-12">12 дек. 2026 г.</time></span><span>2 мин чтения</span></div><h1>Скидка в 1 € уменьшила сумму в отчёте на 50 €</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Допустим, я спрашиваю ИИ-агента, сколько денег нам сегодня заплатили покупатели. За день пришло три платежа. 49 €, 29 € и 50 €.</p>
+<p>Агент отвечает, что мы получили 128 €. Проверяю на калькуляторе в телефоне. Сходится.</p>
+<p>А теперь я даю последнему покупателю скидку в 1 €. Сколько денег должно остаться в отчёте?</p>
+<h2>Какой чек я бы изменил</h2>
+<p>Возьмём вымышленный магазин. В таблице каждый прошедший платёж занимает одну строку, у каждого свой идентификатор. Попробуем сложить суммы в SQLite двумя способами.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>У тех же трёх платежей изменилась одна сумма</caption>
+        <thead><tr><th scope="col">Платежи</th><th scope="col">Запрос A</th><th scope="col">Запрос B</th></tr></thead>
+        <tbody><tr><th scope="row">49 €, 29 €, 50 €</th><td>128 €</td><td>128 €</td></tr>
+<tr><th scope="row">49 €, 29 €, 49 €</th><td>127 €</td><td>78 €</td></tr></tbody>
+      </table><div class="visit-note">Суммы вымышленные. Чтобы получить вторую строку, достаточно изменить последний платёж с 50 € на 49 €.</div></figure>
+<p>В запросе A стоит SUM(amount_eur). В запросе B стоит SUM(DISTINCT amount_eur).</p>
+<p>Если боишься дважды учесть один и тот же платёж, так и хочется добавить это слово. Но <a class="source" href="https://www.sqlite.org/lang_aggfunc.html">в SQLite DISTINCT отбирает уникальные значения переданного аргумента</a>. В данном случае это суммы. Идентификаторы платежей в расчёте вообще не участвуют.</p>
+<p>Так из отчёта пропадают вторые 49 €. Запрос B вполне точно отвечает на другой вопрос. Сколько денег мы бы получили, если бы каждая сумма встретилась только один раз?</p>
+<h2>О чём говорит один правильный ответ?</h2>
+<p>В <a class="source" href="https://aclanthology.org/2020.emnlp-main.29/">исследовании 2020 года</a> Жуйци Чжун, Тао Юй и Дэн Кляйн изучали SQL-запросы, которые модели составляли по вопросам на английском языке. Результат каждого запроса сравнивали с результатом эталонного. Сначала на исходной базе, а затем на нескольких базах с разными данными.</p>
+<p>Авторы проверили 21 набор ответов на задания из выборки Spider для разработки. При проверке на одной базе оценка оказалась в среднем на <a class="source" href="https://aclanthology.org/2020.emnlp-main.29.pdf#page=7">6,5 процентного пункта выше</a>. Эта разница показывает, как сильно оценка зависела от способа проверки в том исследовании. По ней нельзя судить о том, как часто современные ИИ-агенты ошибаются в отчётах о платежах.</p>
+<p>Когда сумма у агента в следующий раз сойдётся с моей таблицей, я бы оставил его SQL-запрос как есть и поменял одну цену в тестовой копии данных. А перед повторным запуском записал бы, какой результат жду.</p>
+<blockquote>Скидка в 1 € должна уменьшить итог на 1 €.</blockquote>
+<p>Я бы специально выбрал цену, которую уже заплатил другой покупатель. Иначе оба запроса могут снова пройти проверку.</p></div>
+      <aside class="next"><p>Читать дальше</p><a href="/ru/articles/robots-txt/">ИИ сказал, что сайт недоступен. В логах сервера остался его запрос <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/ru/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Правила сайта"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/copyright/">Авторские права</a><a href="/ru/data-policy/">Данные и исправления</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Подписаться в X</a><a class="top" href="#top" aria-label="Наверх"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

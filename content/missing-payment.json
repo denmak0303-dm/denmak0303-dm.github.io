@@ -1,0 +1,269 @@
+{
+  "slug": "missing-payment",
+  "sources": {
+    "sqlite": "https://www.sqlite.org/lang_aggfunc.html",
+    "paper": "https://aclanthology.org/2020.emnlp-main.29/",
+    "table": "https://aclanthology.org/2020.emnlp-main.29.pdf#page=7"
+  },
+  "en": {
+    "title": "A €1 discount made €50 disappear from the report",
+    "description": "An AI agent writes a query that gets the daily total right. Change the price of one order by a euro and you can see which question the SQL actually answers.",
+    "topic": "AI and SQL",
+    "blocks": [
+      [
+        "p",
+        "Suppose I ask an AI agent how much customers paid us today. Three payments came in. €49, €29 and €50."
+      ],
+      [
+        "p",
+        "The agent says €128. I add them up on my phone. Same answer."
+      ],
+      [
+        "p",
+        "Now I give the last customer a €1 discount. What should the report say?"
+      ],
+      [
+        "h2",
+        "The receipt I’d change"
+      ],
+      [
+        "p",
+        "Here’s a fictional shop with one row per completed payment. Each payment has its own ID. I’ll try two ways of adding up the money in SQLite."
+      ],
+      [
+        "grid",
+        {
+          "caption": "Same three payment IDs, one price change",
+          "head": [
+            "Payments",
+            "Query A",
+            "Query B"
+          ],
+          "rows": [
+            [
+              "€49, €29, €50",
+              "€128",
+              "€128"
+            ],
+            [
+              "€49, €29, €49",
+              "€127",
+              "€78"
+            ]
+          ],
+          "note": "Fictional amounts. You can reproduce both rows by changing the last payment from €50 to €49."
+        }
+      ],
+      [
+        "p",
+        "Query A uses SUM(amount_eur). Query B uses SUM(DISTINCT amount_eur)."
+      ],
+      [
+        "p",
+        "That extra word looks tempting if you’re worried about counting the same payment twice. But [SQLite applies DISTINCT to the values you give it][sqlite]. Here it sees the amounts. It never sees the payment IDs."
+      ],
+      [
+        "p",
+        "So the second €49 disappears. Query B has answered a perfectly precise question. How much would we have collected if we’d received just one payment of each size?"
+      ],
+      [
+        "h2",
+        "How much can one correct answer tell us?"
+      ],
+      [
+        "p",
+        "In [a 2020 paper][paper], Ruiqi Zhong, Tao Yu and Dan Klein took SQL queries generated from questions in plain English. They compared each query with a reference query, first on the original database and then across a set of databases with different contents."
+      ],
+      [
+        "p",
+        "Across 21 submissions to the Spider development benchmark, the single-database check gave scores an average of [6.5 percentage points higher][table]. That gap tells us how much the test mattered in that study. It can’t tell us how often an AI agent gets a payment report wrong today."
+      ],
+      [
+        "p",
+        "The next time an agent gives me a total that matches my spreadsheet, I’d keep its SQL, make a test copy of the data and change one price. I’d write down my prediction before running the query again."
+      ],
+      [
+        "quote",
+        "A €1 discount should take €1 off the total."
+      ],
+      [
+        "p",
+        "I’d pick a price another customer already paid. Otherwise both queries could pass again."
+      ]
+    ]
+  },
+  "de": {
+    "title": "1 € Rabatt, 50 € weniger im Bericht",
+    "description": "Ein KI-Agent berechnet die Tagessumme richtig. Erst als eine Bestellung einen Euro günstiger wird, zeigt sich, welche Frage die SQL-Abfrage eigentlich beantwortet.",
+    "topic": "KI und SQL",
+    "blocks": [
+      [
+        "p",
+        "Angenommen, ich frage einen KI-Agenten, wie viel Geld unsere Kunden heute bezahlt haben. Drei Zahlungen sind eingegangen. 49 €, 29 € und 50 €."
+      ],
+      [
+        "p",
+        "Der Agent meldet 128 €. Ich rechne auf dem Handy nach. Stimmt."
+      ],
+      [
+        "p",
+        "Jetzt gebe ich dem letzten Kunden 1 € Rabatt. Welche Summe müsste nun im Bericht stehen?"
+      ],
+      [
+        "h2",
+        "Welchen Beleg ich ändern würde"
+      ],
+      [
+        "p",
+        "Nehmen wir einen fiktiven Laden. Jede abgeschlossene Zahlung steht in einer eigenen Tabellenzeile und hat eine eigene ID. In SQLite probiere ich zwei Varianten aus, die Beträge zu addieren."
+      ],
+      [
+        "grid",
+        {
+          "caption": "Gleiche Zahlungs-IDs, ein anderer Preis",
+          "head": [
+            "Zahlungen",
+            "Abfrage A",
+            "Abfrage B"
+          ],
+          "rows": [
+            [
+              "49 €, 29 €, 50 €",
+              "128 €",
+              "128 €"
+            ],
+            [
+              "49 €, 29 €, 49 €",
+              "127 €",
+              "78 €"
+            ]
+          ],
+          "note": "Die Beträge sind fiktiv. Für die zweite Zeile ändert sich nur die letzte Zahlung von 50 € auf 49 €."
+        }
+      ],
+      [
+        "p",
+        "Abfrage A verwendet SUM(amount_eur). Abfrage B verwendet SUM(DISTINCT amount_eur)."
+      ],
+      [
+        "p",
+        "Wer verhindern will, dass eine Zahlung doppelt zählt, greift vielleicht zu diesem zusätzlichen Wort. Aber [SQLite wendet DISTINCT auf die übergebenen Werte an][sqlite]. Das sind hier die Beträge. Die Zahlungs-IDs kommen in der Berechnung gar nicht vor."
+      ],
+      [
+        "p",
+        "Damit fallen die zweiten 49 € unter den Tisch. Abfrage B beantwortet eine ganz präzise Frage. Wie viel Geld wäre eingegangen, wenn wir jeden Betrag genau einmal erhalten hätten?"
+      ],
+      [
+        "h2",
+        "Was verrät mir ein einziges richtiges Ergebnis?"
+      ],
+      [
+        "p",
+        "Ruiqi Zhong, Tao Yu und Dan Klein untersuchten [2020 in einer Studie][paper] SQL-Abfragen, die Modelle aus englischen Fragen erzeugt hatten. Sie verglichen die Ergebnisse jeweils mit denen einer Referenzabfrage. Erst auf der ursprünglichen Datenbank, dann auf mehreren Datenbanken mit unterschiedlichen Inhalten."
+      ],
+      [
+        "p",
+        "Bei 21 Einreichungen für den Entwicklungsdatensatz des Spider-Benchmarks fiel der Wert mit nur einer Datenbank im Schnitt um [6,5 Prozentpunkte höher][table] aus. Daran sieht man, wie viel das Testverfahren in dieser Studie ausmachte. Wie oft ein KI-Agent heute bei unseren Zahlungseingängen danebenliegt, lässt sich daraus kaum ableiten."
+      ],
+      [
+        "p",
+        "Wenn die Summe des Agenten das nächste Mal mit meiner Tabelle übereinstimmt, würde ich die SQL-Abfrage beibehalten und in einer Testkopie der Daten einen Preis ändern. Vor dem nächsten Durchlauf würde ich aufschreiben, was ich erwarte."
+      ],
+      [
+        "quote",
+        "Bei 1 € Rabatt muss die Summe um 1 € sinken."
+      ],
+      [
+        "p",
+        "Als neuen Preis würde ich einen Betrag nehmen, den ein anderer Kunde schon gezahlt hat. Sonst könnten wieder beide Abfragen den Test bestehen."
+      ]
+    ]
+  },
+  "ru": {
+    "title": "Скидка в 1 € уменьшила сумму в отчёте на 50 €",
+    "description": "ИИ-агент правильно посчитал, сколько денег поступило за день. Стоило снизить цену одного заказа на евро, и стало видно, на какой вопрос отвечает его SQL-запрос.",
+    "topic": "ИИ и SQL",
+    "blocks": [
+      [
+        "p",
+        "Допустим, я спрашиваю ИИ-агента, сколько денег нам сегодня заплатили покупатели. За день пришло три платежа. 49 €, 29 € и 50 €."
+      ],
+      [
+        "p",
+        "Агент отвечает, что мы получили 128 €. Проверяю на калькуляторе в телефоне. Сходится."
+      ],
+      [
+        "p",
+        "А теперь я даю последнему покупателю скидку в 1 €. Сколько денег должно остаться в отчёте?"
+      ],
+      [
+        "h2",
+        "Какой чек я бы изменил"
+      ],
+      [
+        "p",
+        "Возьмём вымышленный магазин. В таблице каждый прошедший платёж занимает одну строку, у каждого свой идентификатор. Попробуем сложить суммы в SQLite двумя способами."
+      ],
+      [
+        "grid",
+        {
+          "caption": "У тех же трёх платежей изменилась одна сумма",
+          "head": [
+            "Платежи",
+            "Запрос A",
+            "Запрос B"
+          ],
+          "rows": [
+            [
+              "49 €, 29 €, 50 €",
+              "128 €",
+              "128 €"
+            ],
+            [
+              "49 €, 29 €, 49 €",
+              "127 €",
+              "78 €"
+            ]
+          ],
+          "note": "Суммы вымышленные. Чтобы получить вторую строку, достаточно изменить последний платёж с 50 € на 49 €."
+        }
+      ],
+      [
+        "p",
+        "В запросе A стоит SUM(amount_eur). В запросе B стоит SUM(DISTINCT amount_eur)."
+      ],
+      [
+        "p",
+        "Если боишься дважды учесть один и тот же платёж, так и хочется добавить это слово. Но [в SQLite DISTINCT отбирает уникальные значения переданного аргумента][sqlite]. В данном случае это суммы. Идентификаторы платежей в расчёте вообще не участвуют."
+      ],
+      [
+        "p",
+        "Так из отчёта пропадают вторые 49 €. Запрос B вполне точно отвечает на другой вопрос. Сколько денег мы бы получили, если бы каждая сумма встретилась только один раз?"
+      ],
+      [
+        "h2",
+        "О чём говорит один правильный ответ?"
+      ],
+      [
+        "p",
+        "В [исследовании 2020 года][paper] Жуйци Чжун, Тао Юй и Дэн Кляйн изучали SQL-запросы, которые модели составляли по вопросам на английском языке. Результат каждого запроса сравнивали с результатом эталонного. Сначала на исходной базе, а затем на нескольких базах с разными данными."
+      ],
+      [
+        "p",
+        "Авторы проверили 21 набор ответов на задания из выборки Spider для разработки. При проверке на одной базе оценка оказалась в среднем на [6,5 процентного пункта выше][table]. Эта разница показывает, как сильно оценка зависела от способа проверки в том исследовании. По ней нельзя судить о том, как часто современные ИИ-агенты ошибаются в отчётах о платежах."
+      ],
+      [
+        "p",
+        "Когда сумма у агента в следующий раз сойдётся с моей таблицей, я бы оставил его SQL-запрос как есть и поменял одну цену в тестовой копии данных. А перед повторным запуском записал бы, какой результат жду."
+      ],
+      [
+        "quote",
+        "Скидка в 1 € должна уменьшить итог на 1 €."
+      ],
+      [
+        "p",
+        "Я бы специально выбрал цену, которую уже заплатил другой покупатель. Иначе оба запроса могут снова пройти проверку."
+      ]
+    ]
+  }
+}

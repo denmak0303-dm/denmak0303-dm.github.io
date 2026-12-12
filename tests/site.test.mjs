@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
+import { articles } from '../content/site.mjs'
 
 const root = new URL('../docs/', import.meta.url)
 const origin = 'https://denmak.ai'
@@ -11,9 +12,15 @@ const series = [
   'booking-privacy', 'ask-permission', 'same-question', 'excel-models', 'agent-done'
 ]
 const seriesRoutes = series.map(id=>'articles/'+id+'/')
-const sections = ['', 'articles/', ...seriesRoutes, 'articles/hidden-prompts/', 'articles/subscription-revenue/', 'articles/tool-routing/', 'about/', 'projects/', ...policies]
+const articleRoutes = articles.map(a => 'articles/' + a.slug + '/')
+const sections = ['', 'articles/', ...articleRoutes, 'about/', 'projects/', ...policies]
 const xProfile = 'https://x.com/makagonovdenis'
 const references = {
+  'articles/missing-payment/': [
+    'https://www.sqlite.org/lang_aggfunc.html',
+    'https://aclanthology.org/2020.emnlp-main.29/',
+    'https://aclanthology.org/2020.emnlp-main.29.pdf#page=7'
+  ],
   'articles/citation-check/': [
     'https://arxiv.org/html/2604.27202v2#S5.T3',
     'https://arxiv.org/html/2605.06635v1',
@@ -150,15 +157,31 @@ const tags = new Map([...pages].map(([path, html]) => [
 ]))
 
 for (const [lang, prefix] of Object.entries(locales)) {
-  test(prefix+' links all ten parts in reading order and keeps the selected language', () => {
+  test(prefix+' lists recent articles on the homepage and all articles in the archive', () => {
+    const home = pages.get(prefix+'index.html')
+    const archive = pages.get(prefix+'articles/index.html')
+    const cards = html => [...html.matchAll(/class="entry-link" href="([^"]+)"/g)].map(m=>m[1])
+    const all = articleRoutes.map(route=>prefix+route)
+    assert.deepEqual(cards(home), all.slice(0,13))
+    assert.deepEqual(cards(archive), all)
+    assert.ok(home.includes('class="primary" href="'+all[0]+'"'))
     const sitemap=readFileSync(new URL('sitemap.xml',root),'utf8')
+    for (const [i, article] of articles.entries()) {
+      assert.ok(files.has('/assets/'+article.id+'.webp'))
+      assert.ok(sitemap.includes('<loc>'+origin+all[i]+'</loc>'))
+      if (!article.date) continue
+      const html = pages.get(all[i]+'index.html')
+      assert.ok(html.includes('<time datetime="'+article.date+'">'))
+      const cited = (html.match(/<a class="source" [^>]+>/g) ?? []).map(tag=>attributes(tag).href)
+      assert.ok(cited.length, 'Missing research citations')
+      assert.deepEqual(new Set(cited), new Set(references[articleRoutes[i]]))
+      assert.doesNotMatch(html,/\]\[[\w-]+\]/)
+    }
+  })
+  test(prefix+' links all ten parts in reading order and keeps the selected language', () => {
     for (const [index, section] of seriesRoutes.entries()) {
       const path=prefix+section
-      assert.ok(sitemap.includes('<loc>'+origin+path+'</loc>'))
-      assert.ok(files.has('/assets/'+series[index]+'.webp'))
-      for (const listing of [prefix, prefix+'articles/']) {
-        assert.ok(pages.get(listing+'index.html').includes('href="'+path+'"'))
-      }
+      assert.ok(articleRoutes.includes(section))
       const html=pages.get(path+'index.html')
       const contents=html.match(/<details class="series"[\s\S]*?<\/details>/)?.[0]
       assert.ok(contents)
@@ -208,9 +231,6 @@ for (const [lang, prefix] of Object.entries(locales)) {
   test(prefix + ' publishes the robots.txt comparison with separate request and answer counts', () => {
     const route = prefix + 'articles/robots-txt/'
     const html = pages.get(route + 'index.html')
-    for (const index of [prefix, prefix + 'articles/']) {
-      assert.ok(pages.get(index + 'index.html').includes('href="' + route + '"'))
-    }
     assert.ok(html.includes('href="' + origin + prefix + 'articles/hidden-prompts/"'))
     assert.ok(html.includes('href="' + origin + '/robots.txt"'))
     assert.doesNotMatch(html, /\]\[[\w-]+\]/)
@@ -233,9 +253,6 @@ for (const [lang, prefix] of Object.entries(locales)) {
   })
   test(prefix + ' publishes the hidden prompts article with localized research figures', () => {
     const route = prefix + 'articles/hidden-prompts/'
-    for (const index of [prefix, prefix + 'articles/']) {
-      assert.ok(pages.get(index + 'index.html').includes('href="' + route + '"'))
-    }
     const html = pages.get(route + 'index.html')
     const share = new Intl.NumberFormat(lang,{style:'percent',minimumFractionDigits:1})
     const chart = html.match(/<figure class="shares">([\s\S]*?)<\/figure>/)?.[1]
@@ -252,7 +269,7 @@ for (const [lang, prefix] of Object.entries(locales)) {
       const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1]
       for (const policy of policies) assert.ok(footer?.includes('href="' + prefix + policy + '"'))
       assert.doesNotMatch(html, /impressum|mailto:|tel:|[\w.+-]+@[\w.-]+\.[a-z]{2,}/i)
-      for (const url of references[section] ?? []) assert.ok(html.includes('href="' + url + '"'))
+      for (const url of references[section] ?? []) assert.ok(html.includes('href="' + url.replaceAll('&','&amp;') + '"'))
       if (section === 'projects/' || section === 'articles/subscription-revenue/') {
         assert.ok(html.includes('href="' + prefix + 'data-policy/#subscriptions"'))
       }

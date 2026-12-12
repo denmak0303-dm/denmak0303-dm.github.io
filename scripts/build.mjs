@@ -2,6 +2,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { languages, origin, social, ui, articles } from '../content/site.mjs'
 import { dataLink, policyNav, renderPolicies } from './policies.mjs'
+import { comparison, esc, sourceLinks, textBlock } from './prose.mjs'
+import { validateDate, validateDraft } from './drafts.mjs'
 
 const locales = Object.keys(languages)
 const authorsName = 'Denis Makagonov'
@@ -15,13 +17,20 @@ const file = (route, name, data) => {
   writeFileSync(join(dir, name), data.trim() + '\n')
 }
 const sql = readFileSync('docs/assets/subscriptions.sql', 'utf8')
-const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const icon = name => `<span class="icon i-${name}" aria-hidden="true"></span>`
 const arrow = icon('arrow-up-right')
 const allPages = []
 const posts = articles.map(a => ({...a, content: JSON.parse(readFileSync(`content/${a.id}.json`,'utf8'))}))
 const series = posts.filter(a=>a.part).sort((a,b)=>a.part-b.part)
-const readingOrder = [...series, ...posts.filter(a=>!a.part)]
+const dated = posts.filter(a=>Object.hasOwn(a,'date'))
+const readingOrder = [...dated, ...series, ...posts.filter(a=>!a.part && !a.date)]
+for (const [i, post] of dated.entries()) {
+  validateDate(post.date)
+  if (post.part || post !== posts[i] || (i && post.date >= dated[i-1].date))
+    throw Error('List dated articles first, newest first, with one per day')
+  if (post.content.slug !== post.slug || post.id !== post.slug) throw Error('Incorrect slug for ' + post.id)
+  validateDraft(post.content, posts.filter(a=>a!==post).flatMap(a=>[a.slug,a.id]))
+}
 for (const a of posts) for (const lang of locales) {
   const entry = a.content[lang]
   if (!entry?.title || !entry.description || !entry.topic || !entry.blocks?.length)
@@ -87,7 +96,8 @@ ${route?header(route):''}
   }
 
   function meta(a) {
-    return `<div class="meta"><span>${esc(a.content[lang].topic)}</span><span>${a.minutes} ${t.minute}</span></div>`
+    const date = a.date ? `<span><time datetime="${a.date}">${new Intl.DateTimeFormat(lang, {dateStyle:'medium',timeZone:'UTC'}).format(new Date(a.date))}</time></span>` : ''
+    return `<div class="meta"><span>${esc(a.content[lang].topic)}</span>${date}<span>${a.minutes} ${t.minute}</span></div>`
   }
   function seriesIndex(current) {
     const items = series.map(a => {
@@ -100,8 +110,8 @@ ${route?header(route):''}
       <nav aria-label="${t.index}"><ol>${items.join('\n')}</ol></nav>
     </details>`
   }
-  function listing(level) {
-    return posts.map(a => {
+  function listing(level, items = posts) {
+    return items.map(a => {
       const p=a.content[lang]
       return `<article class="entry"><a class="entry-link" href="${link(articlePath(a))}">
         <img src="/assets/${a.id}.webp" width="1080" height="515" alt="" loading="lazy">
@@ -127,7 +137,7 @@ ${route?header(route):''}
   page('', t.hero.join(' '), t.description, hero+`
     <section class="wrap latest" id="latest">
       <div class="section-head"><h2>${t.latest}</h2><a href="${link('articles')}">${t.archive}${arrow}</a></div>
-      ${listing('h3')}
+      ${listing('h3', posts.slice(0, 13))}
     </section>`)
   page('articles', t.nav[0],t.archiveIntro,`<div class="wrap archive">
     <h1>${t.archive}</h1><p class="sub">${t.archiveIntro}</p>${seriesIndex()}${listing('h2')}</div>`)
@@ -180,31 +190,6 @@ ${route?header(route):''}
     if (!Number.isFinite(n) || n<0 || n>100) throw Error('Invalid percentage '+n)
     return `<span class="score" style="--score:${n}%">${percentage.format(n/100)}</span>`
   }
-  function comparison(type, text, content, inline) {
-    const pairs = type==='pairs'
-    if (pairs && text.labels.length !== content.pairs.length) throw Error('Missing model names')
-    const change = new Intl.NumberFormat(lang,{style:'percent',signDisplay:'exceptZero',maximumFractionDigits:1})
-    const toggle = text.compare ? `<input type="checkbox" id="compare"><label for="compare">${esc(text.compare)}</label>` : ''
-    const rows = pairs ? content.pairs.map((values,i)=>[text.labels[i], ...values]) : text.rows
-    const body = rows.map(([name,...values]) => {
-      if (values.length+1!==text.head.length) throw Error('Column count mismatch')
-      const cells = values.map((v,i)=>{
-        let value = pairs ? score(v) : inline(v)
-        if (text.compare && i===1) {
-          const ratio=Number(v)/Number(values[0])-1
-          if (!Number.isFinite(ratio)) throw Error('Invalid comparison values')
-          value+=`<span class="change">${change.format(ratio)}</span>`
-        }
-        return `<td>${value}</td>`
-      })
-      return `<tr><th scope="row">${esc(name)}</th>${cells.join('')}</tr>`
-    })
-    return `<figure class="comparison">
-      ${toggle}<table class="rates ${type}${text.spreadsheet?' sheet':''}"><caption>${esc(text.caption)}</caption>
-        <thead><tr>${text.head.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
-        <tbody>${body.join('\n')}</tbody>
-      </table>${text.note?`<div class="visit-note">${inline(text.note)}</div>`:''}</figure>`
-  }
   function badgeExperiment(text, content, inline) {
     const controls = text.labels.map((label,i)=>`<input type="radio" name="badge" id="badge-${i}"${i===1?' checked':''}>
       <label for="badge-${i}">${esc(label)}</label>`)
@@ -227,15 +212,9 @@ ${route?header(route):''}
   function block([type,text],content){
     if (type==='demo') return demo()
     if (type==='sql') return sqlBlock
-    const inline = value => esc(value).replace(/\[([^\]]+)\]\[([\w-]+)\]/g, (_,label,key) => {
-      const source = content.sources?.[key]
-      const url = source?.startsWith('/articles/') ? origin + home + source.slice(1) : source
-      if (!url?.startsWith('https://')) throw Error('Invalid article source '+key)
-      return `<a class="source" href="${esc(url)}">${label}</a>`
-    })
-    if (type==='note') return `<p class="article-note">${inline(text)}</p>`
+    const inline = sourceLinks(content, home)
     if (type==='visits') return visitComparison(content,text,inline)
-    if (type==='grid' || type==='pairs') return comparison(type,text,content,inline)
+    if (type==='grid' || type==='pairs') return comparison(type,text,content,inline,lang,score)
     if (type==='choice') return badgeExperiment(text,content,inline)
     if (type==='bars') {
       if (text.labels.length!==content.bars.length) throw Error('Missing chart labels for '+lang)
@@ -265,9 +244,7 @@ ${route?header(route):''}
         <thead><tr>${text.head.map(label=>`<th scope="col">${esc(label)}</th>`).join('')}</tr></thead>
         <tbody>${rows.join('')}</tbody></table>`
     }
-    const tag=({p:'p',h2:'h2',quote:'blockquote'})[type]
-    if (!tag) throw Error('Unsupported article block '+type)
-    return `<${tag}>${inline(text)}</${tag}>`
+    return textBlock(type,text,inline)
   }
 
   for (const [index,a] of readingOrder.entries()) {

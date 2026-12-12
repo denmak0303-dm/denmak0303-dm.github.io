@@ -2,6 +2,7 @@ export const origin = 'https://denmak.ai'
 export const social = 'https://x.com/makagonovdenis'
 export const languages = { en:'English', de:'Deutsch', ru:'Русский' }
 export const articles = [
+  { id: 'missing-payment', slug: 'missing-payment', minutes: 2, date: '2026-12-12' },
   { id: 'citation-check', slug: 'citation-check', minutes: 3, part: 2 },
   { id: 'reviewer-prompts', slug: 'reviewer-prompts', minutes: 3, part: 3 },
   { id: 'shopping-badges', slug: 'shopping-badges', minutes: 3, part: 4 },
