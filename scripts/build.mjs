@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { languages, origin, social, ui, articles } from '../content/site.mjs'
 import { dataLink, policyNav, renderPolicies } from './policies.mjs'
 import { comparison, esc, sourceLinks, textBlock } from './prose.mjs'
+import { deliveryBlock } from './delivery.mjs'
 import { validateDate, validateDraft } from './drafts.mjs'
 
 const locales = Object.keys(languages)
@@ -26,10 +27,13 @@ const dated = posts.filter(a=>Object.hasOwn(a,'date'))
 const readingOrder = [...dated, ...series, ...posts.filter(a=>!a.part && !a.date)]
 for (const [i, post] of dated.entries()) {
   validateDate(post.date)
-  if (post.part || post !== posts[i] || (i && post.date >= dated[i-1].date))
-    throw Error('List dated articles first, newest first, with one per day')
+  // A separately commissioned feature may precede the daily article on the same day.
+  const previous = dated[i-1]
+  if (post.part || post !== posts[i] || (previous && (post.date > previous.date ||
+      (post.date === previous.date && (!previous.feature || post.feature)))))
+    throw Error('List newest first, with at most one feature followed by one daily article per day')
   if (post.content.slug !== post.slug || post.id !== post.slug) throw Error('Incorrect slug for ' + post.id)
-  validateDraft(post.content, posts.filter(a=>a!==post).flatMap(a=>[a.slug,a.id]))
+  if (!post.feature) validateDraft(post.content, posts.filter(a=>a!==post).flatMap(a=>[a.slug,a.id]))
 }
 for (const a of posts) for (const lang of locales) {
   const entry = a.content[lang]
@@ -55,7 +59,8 @@ function renderSite(lang) {
     </header>`
   }
 
-  function page(route, title, description, body, isPost=false) {
+  function page(route, title, description, body, post=null) {
+    const delivery = post?.feature === 'delivery'
     const href = origin + link(route)
     const headline = esc(title) + ' · ' + authorsName
     const alternatives = locales.map(l => `<link rel="alternate" hreflang="${l}" href="${origin + path(l,route)}">`)
@@ -72,17 +77,19 @@ function renderSite(lang) {
   ${alternatives.join('\n  ')}
   <link rel="alternate" hreflang="x-default" href="${origin + path('en',route)}">
   <meta property="og:url" content="${href}">
-  <meta property="og:type" content="${isPost?'article':'website'}">
+  <meta property="og:type" content="${post?'article':'website'}">
   <meta property="og:site_name" content="${authorsName}">
   <meta property="og:title" content="${headline}">
   <meta property="og:description" content="${esc(description)}">
-  <meta property="og:image" content="${origin}/assets/share.jpg">
+  <meta property="og:image" content="${origin}/assets/${delivery?post.id+'.webp':'share.jpg'}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@makagonovdenis">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
-  <script defer src="/assets/site.js"></script>
+  <script defer src="/assets/site.js"></script>${delivery?`
+  <link rel="stylesheet" href="/assets/delivery.css">
+  <script defer src="/assets/delivery.js"></script>`:''}
 </head>
 <body id="top" class="${route?'inner':'landing'}">
   <a class="skip" href="#main">${t.skip}</a>
@@ -210,6 +217,7 @@ ${route?header(route):''}
       </fieldset><div class="visit-note">${inline(text.note)}</div></figure>`
   }
   function block([type,text],content){
+    if (type==='delivery') return deliveryBlock(text,lang)
     if (type==='demo') return demo()
     if (type==='sql') return sqlBlock
     const inline = sourceLinks(content, home)
@@ -252,10 +260,10 @@ ${route?header(route):''}
     page(articlePath(a),p.title,p.description,`<article class="reading">
       <a class="back" href="${link('articles')}">${icon('arrow-left')}${t.archive}</a>
       ${meta(a)}<h1>${esc(p.title)}</h1>
-      <p class="byline">${authorsName}</p>
+      ${a.feature?`<p class="sub">${esc(p.description)}</p>\n      `: ''}<p class="byline">${authorsName}</p>
       <div class="prose">${p.blocks.map(b=>block(b,a.content)).join('\n')}</div>${a.part ? '\n      '+seriesIndex(a) : ''}
       <aside class="next"><p>${t.other}</p><a href="${link(articlePath(next))}">${esc(next.content[lang].title)} ${icon('arrow-right')}</a></aside>
-    </article>`,true)
+    </article>`,a)
   }
   page('projects', t.nav[1],t.projectIntro,`<div class="reading projects">
     <h1>${t.nav[1]}</h1><p class="sub">${t.projectIntro}</p>

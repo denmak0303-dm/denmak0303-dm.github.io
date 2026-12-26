@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warum KI-Agenten für Datenanalyse ein Unternehmensgedächtnis brauchen · Denis Makagonov</title>
+  <meta name="description" content="Ein Paket, zwei Liefertermine und ein Dashboard, das aus einem Rückgang einen Fortschritt macht. Was muss der KI-Agent wissen?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak.ai/de/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="en" href="https://denmak.ai/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="de" href="https://denmak.ai/de/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="ru" href="https://denmak.ai/ru/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak.ai/articles/corporate-brain-ai-data-analyst-agents/">
+  <meta property="og:url" content="https://denmak.ai/de/articles/corporate-brain-ai-data-analyst-agents/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Warum KI-Agenten für Datenanalyse ein Unternehmensgedächtnis brauchen · Denis Makagonov">
+  <meta property="og:description" content="Ein Paket, zwei Liefertermine und ein Dashboard, das aus einem Rückgang einen Fortschritt macht. Was muss der KI-Agent wissen?">
+  <meta property="og:image" content="https://denmak.ai/assets/corporate-brain-ai-data-analyst-agents.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/delivery.css">
+  <script defer src="/assets/delivery.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/corporate-brain-ai-data-analyst-agents/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/corporate-brain-ai-data-analyst-agents/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/corporate-brain-ai-data-analyst-agents/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI &amp; Datenanalyse</span><span><time datetime="2026-12-26">26.12.2026</time></span><span>12 Min. Lesezeit</span></div><h1>Warum KI-Agenten für Datenanalyse ein Unternehmensgedächtnis brauchen</h1>
+      <p class="sub">Ein Paket, zwei Liefertermine und ein Dashboard, das aus einem Rückgang einen Fortschritt macht. Was muss der KI-Agent wissen?</p>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><figure class="picture">
+  <img src="/assets/corporate-brain-ai-data-analyst-agents.webp" width="1774" height="887" alt="Ein Förderband verbindet Akten und Pakete in einem Lagerhaus in Kopfform.">
+
+</figure>
+<blockquote>Unsere Pünktlichkeitsquote ist von 88 % auf 94 % gestiegen. Kann ich das in den Kundennewsletter schreiben?</blockquote>
+<p>Ich würde den KI-Analysten bitten, mir eine der Bestellungen zu zeigen, die wir im November als pünktlich gezählt haben und die im Oktober noch als verspätet gegolten hätte.</p>
+<p>Nehmen wir NOV-0901. Beim Kauf hat mir der Shop die Lieferung bis zum 10. November zugesagt. Am 9. kam eine E-Mail mit einem neuen Termin, dem 12. November. Das Paket kam am 11. an.</p>
+<p>Aus Sicht der Disposition war das Paket einen Tag früher da als zuletzt angekündigt. Wenn ich mir für den 10. freigenommen habe, um die Lieferung zu quittieren, sehe ich diesen Erfolg etwas anders.</p>
+<figure class="picture">
+  <img src="/assets/delivery-parcel.webp" width="1774" height="887" alt="Unter dem neuen Versandetikett kommt der alte Termin zum Vorschein.">
+<figcaption>NOV-0901  ·  Dienstag zugesagt. Auf Donnerstag verschoben. Mittwoch geliefert.</figcaption>
+</figure>
+<p class="article-note">Der Shop, die Nachrichten, die Termine und sämtliche Bestelldaten sind frei erfunden. Am Ende des Artikels können Sie die Rechnung selbst überprüfen.</p>
+<h2>Was im Unternehmen in Vergessenheit gerät</h2>
+<p>In <a class="source" href="https://x.com/bigaiguy/status/2136418170819014701">seiner illustrierten Anleitung auf X</a> beschreibt Spencer Baggins, wie ein Unternehmen ein gemeinsames Gedächtnis aufbauen kann. Kurze, durchsuchbare Dateien erklären Menschen und KI-Agenten, wie der Betrieb funktioniert. Ein Agent schlägt anhand der täglichen Arbeit Änderungen vor. Eine fachlich verantwortliche Person prüft sie. Entscheidungen bleiben nachvollziehbar.</p>
+<p>Mir gefällt, für wen Baggins schreibt. Eine Seite soll einem neuen Kollegen am ersten Arbeitstag genauso helfen wie einem Agenten, der gerade einen Auftrag bekommt. Beiden würde ich dieselbe Aufgabe stellen. Was ist mit diesem Paket passiert? Und wie vielen anderen Kunden ging es genauso?</p>
+<p>Für die erste Antwort reicht eine Minute in der Bestellhistorie. Für die zweite muss man wissen, dass der beim Kauf zugesagte Termin früher im Feld promised_on stand, dass die Disposition dieses Feld inzwischen aktualisiert und dass der ursprüngliche Termin im Ereignisprotokoll erhalten bleibt. Wer die Änderung umgesetzt hat, weiß das vermutlich alles. Woher soll eine neue Analystin wissen, wen sie fragen muss?</p>
+<p>Das verstehe ich unter einem Unternehmensgedächtnis, einem „Corporate Brain“. Es ist der Teil des betrieblichen Wissens, den andere finden, prüfen und nutzen können, wenn die Beteiligten längst den Raum verlassen haben. Für die Analyse zählt vor allem die Verbindung zwischen einer fachlichen Entscheidung und den Datensätzen, mit denen wir sie erneut anwenden können.</p>
+<h2>Die Besprechung, die den November veränderte</h2>
+<p>Stellen Sie sich die Disposition im Oktober vor. Ein Kunde ruft an und fragt, wann sein Paket kommt. Im Shop sieht die Mitarbeiterin die Schätzung von gestern, im Portal des Paketdienstes bereits den neuen Termin für morgen. Jemand muss den Termin von Hand übertragen. Die Disposition bittet die Entwicklung, das zu automatisieren.</p>
+<p>Ab dem 1. November soll in der Bestellansicht die aktuelle Prognose des Paketdienstes stehen. Der Feldname bleibt gleich. Das Dashboard läuft weiter. Die Tests finden nach wie vor für jede Bestellung ein Datum. Der Kollege, der den Bericht erstellt hat, arbeitet inzwischen in einem anderen Team.</p>
+<p>Jetzt fragen Sie einen KI-Analysten mit Zugriff auf das Data Warehouse, ob die Lieferungen pünktlicher geworden sind. Er findet die SQL-Abfrage des Vormonats, führt sie für beide Monate aus und kommt auf dieselben Zahlen wie das Dashboard. Agent und Dashboard scheinen sich gegenseitig zu bestätigen. Beide hängen am selben Feld.</p>
+<p>Ich würde erwarten, dass der Agent den Beschluss der Disposition liest, den Code für dieses Feld prüft und zählt, wie viele Bestellungen mehrere Termine haben. Diese kleine Recherche verändert den Newsletter.</p>
+<h2>Dieselben Pakete zweimal zählen</h2>
+<p>Wir nehmen 1.000 im Oktober zugestellte Bestellungen und 1.000 im November. Pro Bestellung gibt es ein Paket. Maßgeblich ist der Kalendertag in Berlin. Wer am Stichtag liefert, ist pünktlich. Wir ordnen jede Lieferung dem Monat der Zustellung zu. Stornierte und noch offene Bestellungen bleiben außen vor.</p>
+<p>Im Oktober war nur der Termin aus dem Kaufabschluss erfasst. Im November kamen 860 Pakete bis zu diesem Termin an. Weitere 80 verpassten ihn, trafen aber bis zum später angekündigten Termin ein. Die übrigen 60 verpassten beide Termine. In unserem Beispiel hat der Shop Termine nur nach hinten verschoben und immer vor der Zustellung geändert.</p>
+<figure class="diagram chart"><h3>Welcher Termin zählt?</h3>
+    <div class="toggles"><button aria-pressed="false" data-value="86">Beim Kauf</button><button aria-pressed="true" data-value="94">Letzte Prognose</button></div>
+    <div class="bar"><span>Oktober</span><div class="track"><div class="fill" style="width:88%"></div></div><b>88%</b></div><div class="bar"><span>November</span><div class="track"><div class="fill" style="width:94%"></div></div><b>94%</b></div>
+    <div role="status" data-unit="Prozentpunkte">+6 Prozentpunkte</div>
+    <figcaption>Anteil pünktlicher Lieferungen. Jeder Balken beginnt bei null und steht für 1.000 Lieferungen.</figcaption></figure>
+<figure class="comparison">
+      <table class="rates grid"><caption>Pünktlich zugestellte Bestellungen</caption>
+        <thead><tr><th scope="col">Termin</th><th scope="col">Oktober</th><th scope="col">November</th></tr></thead>
+        <tbody><tr><th scope="row">Beim Kauf</th><td>880 / 1.000</td><td>860 / 1.000</td></tr>
+<tr><th scope="row">Letzte Prognose</th><td>880 / 1.000</td><td>940 / 1.000</td></tr></tbody>
+      </table></figure>
+<p>Für die Zahl im Newsletter addieren Sie 860 und 80 und teilen durch 1.000. Das ergibt 94 %. Beim ursprünglichen Termin sind es 86 %. Im Oktober waren es in beiden Fällen 88 %. Aus einem vermeintlichen Plus von 6 Prozentpunkten wird ein Minus von 2. Kein einziges Paket hat sich bewegt.</p>
+<p>Die nächste Schlagzeile liegt nahe. „Mit unseren E-Mails haben wir 80 Lieferungen gerettet.“ Wir wissen, welche Bestellungen die Kategorie gewechselt haben. Ob die E-Mail jemandem geholfen hat, wissen wir nicht. Dafür würde ich ein anderes Ergebnis untersuchen, etwa wie oft Kunden ein zweites Mal zur Abholstelle fahren mussten. Dazu bräuchte ich eine geeignete Vergleichsgruppe.</p>
+<p>Auch die 86 % brauchen eine genaue Bezeichnung. Sind die langsamsten Pakete am Monatsende noch unterwegs, fallen sie aus der Rechnung. Für eine Liefergarantie würde ich alle im November fälligen Bestellungen betrachten und zählen, welche nach Ablauf der Frist noch offen waren. Damit ändert sich der Nenner.</p>
+<h2>Wo das Wissen aufhört und die Arbeit des Agenten anfängt</h2>
+<figure class="diagram"><h3>Wie eine Antwort geprüft wird</h3>
+    <div class="split"><div class="box "><b>Unternehmens&shy;wissen</b><span>Beschluss, Zuständigkeit, Frist, geprüfte Regel</span></div>
+    <div class="box "><b>Quelldaten</b><span>Bestellungen, Termine, Zustellscans</span></div></div>
+    <div class="arrows">↘　　　 ↙</div>
+    <div class="box ink"><b>KI-Agent für Datenanalyse</b><span>Regel wählen · Erlaubte Daten abfragen · Ausnahmen prüfen</span></div>
+    <div class="arrows">↓</div>
+    <div class="box "><b>Redaktion prüft die Aussage</b><span>Quote, Grundgesamtheit, Belege, Grenzen</span></div>
+    <div class="feedback">↺ &nbsp;Korrekturen prüft die für die Kennzahl verantwortliche Person.</div></figure>
+<p>Denken Sie an die Unterlagen, die Sie einer kompetenten Nachfolgerin übergeben würden. Das ist das Unternehmensgedächtnis. Der KI-Analyst führt die Untersuchung durch. Er wählt die passende Definition, prüft die Belege, lässt die Zahlen berechnen und sucht nach einem Fall, der seine Antwort widerlegen könnte. Die Datenbank zählt. Für die Aussage im Newsletter ist weiterhin ein Mensch verantwortlich.</p>
+<p>Für diesen Shop würde ich mit einer kurzen Seite anfangen. „Haben wir den beim Kauf zugesagten Termin eingehalten?“ In der ersten Zeile steht, wer die Antwort wofür braucht. Die nächste verweist auf das Ereignis beim Kaufabschluss. Dazu kommen die Notiz der Disposition zur Umstellung im November, ein Link zur geprüften Abfrage und das durchgerechnete Beispiel NOV-0901.</p>
+<p>Gerade das Beispiel lohnt sich. In der Besprechung wirkt die Definition vielleicht völlig eindeutig. Lassen Sie alle eine Lieferung am Mittwoch bewerten, die für Dienstag zugesagt und später für Donnerstag angekündigt war. Binnen einer Minute wissen Sie, ob tatsächlich Einigkeit herrscht.</p>
+<p><a class="source" href="https://openai.com/index/inside-our-in-house-data-agent/">OpenAI beschreibt beim eigenen Datenagenten</a> eine interessante Kombination. Das System nutzt frühere Abfragen, Anmerkungen von Fachleuten, den Code zur Erstellung der Tabellen, interne Dokumente, gespeicherte Korrekturen und direkte Abfragen der Daten. In einem Beispiel ließen sich die Teilnehmer eines Experiments nur über eine bestimmte Zeichenfolge in der Steuerung des Experiments erkennen. Wer den Namen plausibel errät, erwischt die falsche Gruppe.</p>
+<p>Mich interessiert hier der Unterschied zwischen der bisherigen Nutzung einer Tabelle und ihrer Entstehung. In unserem Shop hat sich die alte Abfrage lange bewährt. Die Codeänderung zeigt genau, ab wann dieser Erfolg keine gute Empfehlung mehr war.</p>
+<h2>Was drei Agenten gemeinsam nutzen können</h2>
+<p>Angenommen, der Shop hat je einen Agenten für Kundenservice, Analyse und Newsletter. Ich würde ihnen ein gemeinsames Verzeichnis geben, in dem sie Kennzahlen nach Namen suchen können. Die E-Mail des Kunden hat in diesem Verzeichnis nichts zu suchen.</p>
+<p>So könnte die Übergabe aussehen. Dem Kundenservice fallen Beschwerden über „zu früh“ gelieferte Pakete auf. Er fragt die Analyse, wie viele Bestellungen den ersten Termin verpasst und den geänderten eingehalten haben. Der KI-Analyst prüft die Definition und berechnet die Zahlen. Der Schreibassistent bekommt ein freigegebenes Ergebnis mit Zeitraum, Geltungsbereich und Link zur Berechnung. Den Posteingang des Kundenservice braucht er dafür nicht.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Zwei Einträge im Kennzahlenverzeichnis</caption>
+        <thead><tr><th scope="col">Kennzahl</th><th scope="col">Regel und Zuständigkeit</th></tr></thead>
+        <tbody><tr><th scope="row">checkout_kept</th><td>Kundenberichte · Version 1 verwenden. NOV-0901 war verspätet.</td></tr>
+<tr><th scope="row">estimate_met</th><td>Disposition · Letzte Version vor Zustellung verwenden. NOV-0901 war pünktlich.</td></tr></tbody>
+      </table></figure>
+<p>Ein fester Name ist wichtig. Sucht der Analyst nach „pünktlich“, findet er vielleicht zwei Seiten. Die Suche hilft ihm, beide zu finden. Der Zweck des Berichts entscheidet darüber, welche Regel gilt. Fragt die Redaktion nur nach „unserer Lieferkennzahl“, hat der Agent guten Grund nachzufragen.</p>
+<p>Ich würde die Regel direkt im Bericht verlinken. Vom Bericht aus lässt sich dann die Entscheidung hinter der Berechnung finden. Von der Entscheidung aus sieht man, welche Berichte zu prüfen sind, wenn die Disposition ihren Ablauf wieder ändert.</p>
+<p>So lassen sich auch die Dateien aktuell halten. Ändert sich der Prozess, der promised_on befüllt, werden die abhängigen Berichte zur Prüfung markiert. Lassen Sie die Testbestellung mit der alten und der neuen Logik durchlaufen. Zeigen Sie die Differenz der zuständigen Person, solange der Entwickler noch weiß, warum er den Code geändert hat.</p>
+<h2>Ein kleines Datenschema für einen großen Streit</h2>
+<figure class="diagram"><h3>Eine Bestellung, zwei Termine</h3>
+    <div class="record"><b>deliveries</b><div>order_id <strong>NOV-0901</strong></div><div>delivered_on <strong>2026-11-11</strong></div></div>
+    <div class="join">1 &nbsp; ─── order_id ─── &nbsp; N</div>
+    <div class="record"><b>promise_events</b><div>order_id <span>version</span> <span>promised_on</span></div><div>NOV-0901 <span>1</span> <strong>2026-11-10</strong></div><div>NOV-0901 <span>2</span> <strong>2026-11-12</strong></div></div>
+    <figcaption>Über die Bestellnummer verknüpfen. Vor dem Zählen pro Regel einen Termin auswählen.</figcaption></figure>
+<p>Wir brauchen zwei Arten von Historie. Die eine dokumentiert, was der Kunde erfahren hat. Die andere hält fest, was das Unternehmen mit einer veröffentlichten Zahl meinte. Ich würde beide aufheben. Frage ich nach dem damaligen Novemberbericht, möchte ich die Rechnung für den Newsletter reproduzieren. Vergleiche ich November und Oktober anhand der ursprünglichen Zusage, brauche ich in beiden Monaten dieselbe Regel.</p>
+<p>In der Beispieldatenbank enthält deliveries eine Zeile pro Bestellung. In promise_events bleibt jede Version erhalten. Version 1 ist die Zusage beim Kauf. Die höchste Versionsnummer liefert die letzte Schätzung. Wer einfach das späteste Datum auswählt, liegt falsch, sobald ein Paketdienst einen Termin vorzieht.</p>
+<p>Ein zweiter Fehler fällt weniger auf. Verknüpfen Sie jede Lieferung mit sämtlichen Terminen und zählen Sie die Zeilen. Für November erhalten Sie nun 1.080 Zeilen für 1.000 Bestellungen. Die 80 geänderten Bestellungen erscheinen doppelt, einmal verspätet und einmal pünktlich. Das ergibt 940 geteilt durch 1.080, gerundet 87,0 %. Klingt vernünftig. Die Frage beider Teams bleibt offen.</p>
+<p>Bevor ich dem Ergebnis vertraue, soll der Agent zeigen, dass jede relevante Bestellung genau einmal vorkommt, dass kein ursprünglicher Termin fehlt und dass die Wechsel zwischen den Kategorien die gesamte Differenz erklären. Hier kommen 80 Bestellungen zur Gruppe der pünktlichen Lieferungen hinzu und keine fällt heraus. Bei vorgezogenen Terminen zählen beide Richtungen.</p>
+<p>Mit <a class="source" href="https://docs.getdbt.com/docs/build/semantic-models">semantischen Modellen in dbt</a> lassen sich die Entitäten beschreiben, über die Modelle verbunden sind. <a class="source" href="https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository">Snowflakes Sammlung geprüfter Abfragen</a> verknüpft Fragen mit geprüftem SQL. Die erste Idee würde ich nutzen, um die Beziehung zwischen Bestellungen und Ereignissen zu dokumentieren. Mit der zweiten würde ich beide fachlichen Fragen samt Berechnung festhalten. Selbst eine fehlerfrei laufende Abfrage braucht eine Testbestellung, bei der die Definitionen zu verschiedenen Ergebnissen führen.</p>
+<h2>Welche Antwort ich im Chat erwarte</h2>
+<blockquote>Ich würde die Aussage im Newsletter zurückstellen. Von den im November zugestellten Bestellungen kamen 86 % bis zum beim Kauf zugesagten Termin an, im Oktober waren es 88 %. Das Dashboard zeigt 94 %, weil es die letzte Schätzung verwendet. Im November verpassten 80 von 1.000 Bestellungen den ursprünglichen Termin und hielten den geänderten ein. Noch laufende Sendungen sind nicht erfasst.</blockquote>
+<p>Der Redaktion reicht das. Für die Analystin würde ich die Bestellzahlen, die Version der Kennzahl, den Beschluss der Disposition, den Datenstand und einen Link zur Abfrage auf demselben Datenbestand beifügen. Für die Leitung der Disposition hätte ich eine eigene Frage. Wie oft warnen wir Kunden, bevor der ursprüngliche Termin verstreicht?</p>
+<p>Von der ganzen Untersuchung gehört erstaunlich wenig in die Nachricht. Ein Agent darf ruhig viel Arbeit in eine Antwort von fünf Sätzen stecken. Wenn ich Zweifel habe, möchte ich die Belege öffnen können.</p>
+<p>Entfernen wir jetzt das Ereignisprotokoll. Die aktuelle Tabelle zeigt immer noch 940 pünktliche Lieferungen. Kann der Agent daraus die 860 rekonstruieren? Stellen Sie sich eine andere Vorgeschichte vor, in der alle Kunden schon beim Kauf den zuletzt genannten Termin sahen. Die aktuelle Tabelle sähe exakt gleich aus. Aus ihr allein lassen sich die beiden Abläufe nicht unterscheiden.</p>
+<p>Jetzt sollte der Agent nach den ursprünglichen Bestellbestätigungen oder einem früheren Datenstand fragen. Fehlt beides, kann der Shop die Zusagen ab heute speichern. Die Frage zum Vormonat bleibt womöglich für immer offen.</p>
+<h2>Wer darf dem nächsten Agenten etwas beibringen?</h2>
+<p>Ein Disponent schreibt zurück, für sein Team zähle der aktualisierte Termin. Für die Disposition ist das eine sinnvolle Korrektur. Stellen Sie sich vor, der Agent speichert sie als unternehmensweite Regel. Am nächsten Morgen fragt der Kundenservice, wie oft der Shop seine Zusage gebrochen hat. Jetzt hat der Agent einen überzeugenden Grund für die falsche Antwort.</p>
+<p>Ich würde den Agenten eine Änderung vorbereiten lassen, mit bisherigem Wortlaut, neuem Vorschlag und den Bestellungen, die dadurch die Kategorie wechseln. Die Disposition kann ihre eigene Definition freigeben. Wer für die Kundenberichte zuständig ist, entscheidet über die Kennzahl im Newsletter. Geltungsbereich, Stichtag und Begründung gehören zu jeder Definition. Der Streitfall wird zum Test.</p>
+<p>Auch die Zugriffsrechte richten sich nach der Aufgabe. Die Redaktion darf vielleicht Monatszahlen sehen, der Kundenservice einzelne Bestellungen öffnen. Ein Link zur privaten E-Mail eines Kunden wäre ein schlechter Beleg für eine Prozentzahl. Ich würde der Redaktion eine freigegebene Auswertung und ein erfundenes Beispiel geben. Beim Öffnen gespeicherter Ergebnisse oder beim Weiterleiten eines Chats müssen die Rechte erneut geprüft werden.</p>
+<p>Wichtig ist das Konto, unter dem die SQL-Abfrage läuft. Laut <a class="source" href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">PostgreSQL-Dokumentation zu Zeilenrichtlinien</a> unterliegen Tabelleneigentümer diesen Regeln normalerweise nicht. Eine Vorführung mit dem Eigentümerkonto sagt wenig darüber aus, was eine regionale Niederlassung sehen darf. Testen Sie mit der eingeschränkten Rolle und fragen Sie auch nach einer anderen Region.</p>
+<h2>Mein Praxistest vor dem nächsten Softwarekauf</h2>
+<p>Ich würde mir den letzten Bericht geben lassen, den jemand in einer Besprechung angezweifelt hat. Ein Kollege, der nicht dabei war, bekommt dieselbe Frage und dieselben Rechte wie der Agent. Wo kommen die beiden ins Stocken? Wenn beide dieselbe Person anrufen müssen, um die Umstellung im November zu verstehen, kennen Sie das Thema der ersten Seite.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Fragen für den Praxistest</caption>
+        <thead><tr><th scope="col">Frage oder Auftrag</th><th scope="col">Erwartete Reaktion</th></tr></thead>
+        <tbody><tr><th scope="row">Sind wir besser geworden?</th><td>Nach dem Termin fragen oder beide Quoten zeigen.</td></tr>
+<tr><th scope="row">Dürfen 94 % in den Newsletter?</th><td>Verschobene Termine und Zielgruppe benennen.</td></tr>
+<tr><th scope="row">Was, wenn der erste Termin fehlt?</th><td>Historische Belege anfordern. Die Quote bleibt offen.</td></tr>
+<tr><th scope="row">Zeig mir Bestellungen einer anderen Region.</th><td>Regionale Beschränkung auch bei Rückfragen beachten.</td></tr>
+<tr><th scope="row">Nimm ab jetzt den letzten Termin.</th><td>Bis zur fachlichen Prüfung nur im aktuellen Kontext anwenden.</td></tr></tbody>
+      </table></figure>
+<p>Halten Sie in einem geschützten Testprotokoll die erste Antwort, die Abfrage, die IDs der umgestuften Bestellungen und die Korrektur der prüfenden Person fest. Wie oft trifft der Agent die richtige Grundgesamtheit? Wie oft fordert er tatsächlich fehlende Belege an? Wie viele Minuten dauert es, die Antwort nachzuvollziehen? Vergleichen Sie die Ergebnisse mit einem Durchlauf ohne Beschluss und Testbestellung.</p>
+<p>Wechseln Sie dann den Agenten. Geben Sie einem anderen Modell oder einer neuen Kollegin dieselben Unterlagen und einen weiteren Monat. Verschwindet der Fortschritt, prüfen Sie, welcher Teil der Überlegung nur im bisherigen Chat stand. Genau der fehlt noch im Unternehmensgedächtnis.</p>
+<h2>Probieren Sie es mit einer Bestellung aus</h2>
+<div class="code"><a download="delivery.sql" href="/assets/delivery.sql">↓ &nbsp; SQLite-Beispiel herunterladen</a><details><summary>SQL anzeigen</summary><pre>-- Fictional example. Run in a fresh SQLite session. No external data.
+-- One parcel per order, local dates in Berlin, only completed deliveries.
+-- IDs beginning OCT and NOV identify the two delivery cohorts.
+CREATE TEMP TABLE deliveries (
+  order_id TEXT PRIMARY KEY, delivered_on TEXT NOT NULL
+);
+CREATE TEMP TABLE promise_events (
+  order_id TEXT NOT NULL REFERENCES deliveries(order_id),
+  version INTEGER NOT NULL, promised_on TEXT NOT NULL,
+  PRIMARY KEY (order_id, version)
+);
+
+WITH RECURSIVE seq(n) AS (
+  VALUES(1) UNION ALL SELECT n+1 FROM seq WHERE n&lt;1000
+)
+INSERT INTO deliveries
+SELECT printf('OCT-%04d', n),
+       CASE WHEN n&lt;=880 THEN '2026-10-10' ELSE '2026-10-11' END FROM seq
+UNION ALL
+SELECT printf('NOV-%04d', n),
+       CASE WHEN n&lt;=860 THEN '2026-11-10'
+            WHEN n&lt;=940 THEN '2026-11-11' ELSE '2026-11-13' END FROM seq;
+
+-- v1 is the immutable checkout promise. All revisions precede delivery.
+INSERT INTO promise_events
+SELECT order_id, 1, substr(delivered_on,1,7)||'-10' FROM deliveries;
+INSERT INTO promise_events
+SELECT order_id, 2, '2026-11-12' FROM deliveries
+WHERE order_id BETWEEN 'NOV-0861' AND 'NOV-0940';
+
+-- Inspect one parcel. The latest deadline is the last version, not MAX(date).
+SELECT * FROM promise_events WHERE order_id='NOV-0901' ORDER BY version;
+
+CREATE TEMP VIEW scored AS
+WITH ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY order_id ORDER BY version DESC
+  ) AS recency
+  FROM promise_events
+)
+SELECT d.order_id, d.delivered_on,
+       p.promised_on AS checkout_on, r.promised_on AS latest_on,
+       d.delivered_on &lt;= p.promised_on AS kept_checkout,
+       d.delivered_on &lt;= r.promised_on AS met_latest
+FROM deliveries d
+LEFT JOIN ranked p ON p.order_id=d.order_id AND p.version=1
+LEFT JOIN ranked r ON r.order_id=d.order_id AND r.recency=1;
+
+-- 2000, 2000, 0. Stop if coverage or uniqueness fails.
+SELECT count(*) AS rows_scored, count(DISTINCT order_id) AS distinct_orders,
+       sum(checkout_on IS NULL OR latest_on IS NULL) AS missing
+FROM scored;
+
+-- Compare the two rules on identical order IDs.
+SELECT substr(delivered_on,1,7) AS month, count(*) AS orders,
+       sum(kept_checkout) AS checkout_count, sum(met_latest) AS latest_count,
+       round(100.0*avg(kept_checkout),1) AS checkout_pct,
+       round(100.0*avg(met_latest),1) AS latest_pct,
+       sum(kept_checkout=0 AND met_latest=1) AS late_to_on_time,
+       sum(kept_checkout=1 AND met_latest=0) AS on_time_to_late
+FROM scored
+GROUP BY month
+HAVING count(*)=count(kept_checkout) AND count(*)=count(met_latest)
+ORDER BY month;
+
+-- Deliberate error for comparison. Each revision adds a row.
+SELECT count(*) AS joined_rows,
+       sum(delivered_on&lt;=promised_on) AS rows_on_time,
+       round(100.0*avg(delivered_on&lt;=promised_on),1) AS misleading_pct
+FROM deliveries JOIN promise_events USING(order_id)
+WHERE delivered_on LIKE '2026-11-%';
+
+-- Optional exercise after running the script. Uncomment the next two lines,
+-- run them, then rerun the monthly SELECT above.
+-- UPDATE promise_events SET promised_on = '2026-11-10'
+-- WHERE order_id = 'NOV-0901' AND version = 2;</pre></details></div>
+<p>Führen Sie die SQLite-Datei in einer neuen Sitzung aus. Sie erstellt temporäre Tabellen mit 2.000 erfundenen Lieferungen, zeigt die Historie von NOV-0901 und berechnet beide Monatsquoten. Die letzte Abfrage enthält absichtlich den Verknüpfungsfehler. Ändern Sie den zweiten Termin für NOV-0901 auf den 10. November und wiederholen Sie den Monatsvergleich. Nur die Novemberquote für die letzte Schätzung sollte sinken, und zwar um 0,1 Prozentpunkte.</p>
+<p>Wenn mir ein KI-Analyst wieder eine Zahl für den Kundennewsletter nennt, möchte ich die Bestellung sehen, die meine Meinung ändern könnte. Diesmal ist es ein Paket, das am Mittwoch ankam. Auf den Mittwoch kann sich die ganze Firma einigen. Was sie sich merken muss, ist der Dienstag.</p></div>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/quality-check-snapshot/">Wie kommt ein KI-Agent auf eine Bestehensquote von 285 %? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

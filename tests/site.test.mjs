@@ -16,6 +16,13 @@ const articleRoutes = articles.map(a => 'articles/' + a.slug + '/')
 const sections = ['', 'articles/', ...articleRoutes, 'about/', 'projects/', ...policies]
 const xProfile = 'https://x.com/makagonovdenis'
 const references = {
+  'articles/corporate-brain-ai-data-analyst-agents/': [
+    'https://openai.com/index/inside-our-in-house-data-agent/',
+    'https://docs.getdbt.com/docs/build/semantic-models',
+    'https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository',
+    'https://www.postgresql.org/docs/current/ddl-rowsecurity.html',
+    'https://x.com/bigaiguy/status/2136418170819014701'
+  ],
   'articles/quality-check-snapshot/': [
     'https://www.postgresql.org/docs/16/transaction-iso.html#XACT-READ-COMMITTED',
     'https://www.postgresql.org/docs/16/sql-expressions.html#SYNTAX-AGGREGATES',
@@ -183,6 +190,18 @@ for (const [lang, prefix] of Object.entries(locales)) {
       assert.doesNotMatch(html,/\]\[[\w-]+\]/)
     }
   })
+  test(prefix+' publishes the illustrated delivery feature and its reproducible example', () => {
+    const slug = 'corporate-brain-ai-data-analyst-agents'
+    const html = pages.get(prefix+'articles/'+slug+'/index.html')
+    const data = JSON.parse(readFileSync(new URL('../content/'+slug+'.json',root),'utf8'))
+    assert.deepEqual(data[lang].blocks.map(b => b[0]), data.en.blocks.map(b => b[0]))
+    assert.ok(html.includes('property="og:image" content="'+origin+'/assets/'+slug+'.webp"'))
+    assert.ok(html.includes('src="/assets/delivery-parcel.webp"'))
+    assert.deepEqual([...html.matchAll(/data-value="(\d+)"/g)].map(m=>Number(m[1])), [86,94])
+    assert.equal((html.match(/<figure class="diagram/g) ?? []).length,3)
+    assert.ok(html.includes('href="/assets/delivery.sql"'))
+    assert.ok(html.includes('NOV-0901'))
+  })
   test(prefix+' links all ten parts in reading order and keeps the selected language', () => {
     for (const [index, section] of seriesRoutes.entries()) {
       const path=prefix+section
@@ -330,7 +349,7 @@ for (const [path, html] of pages) {
 
 test('only approved datasets and queries are included in the public directory', () => {
   const data = [...files].filter(path => /\.(?:csv|tsv|sql|xls[xm]?|jsonl?|parquet|sqlite3?|db|zip|gz|ipynb)$/i.test(path))
-  assert.deepEqual(data.sort(), ['/assets/subscriptions.csv', '/assets/subscriptions.sql'])
+  assert.deepEqual(data.sort(), ['/assets/delivery.sql', '/assets/subscriptions.csv', '/assets/subscriptions.sql'])
   assert.ok(![...files].some(p => /impressum|\.env|\.work\//i.test(p)))
   for (const prefix of Object.values(locales)) {
     for (const route of policies) {

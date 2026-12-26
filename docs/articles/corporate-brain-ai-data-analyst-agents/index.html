@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why AI data analyst agents need a corporate brain · Denis Makagonov</title>
+  <meta name="description" content="One parcel, two delivery dates and a dashboard that turns a decline into an improvement. What should the agent remember?">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak.ai/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="en" href="https://denmak.ai/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="de" href="https://denmak.ai/de/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="ru" href="https://denmak.ai/ru/articles/corporate-brain-ai-data-analyst-agents/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak.ai/articles/corporate-brain-ai-data-analyst-agents/">
+  <meta property="og:url" content="https://denmak.ai/articles/corporate-brain-ai-data-analyst-agents/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Why AI data analyst agents need a corporate brain · Denis Makagonov">
+  <meta property="og:description" content="One parcel, two delivery dates and a dashboard that turns a decline into an improvement. What should the agent remember?">
+  <meta property="og:image" content="https://denmak.ai/assets/corporate-brain-ai-data-analyst-agents.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+  <link rel="stylesheet" href="/assets/delivery.css">
+  <script defer src="/assets/delivery.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/corporate-brain-ai-data-analyst-agents/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/corporate-brain-ai-data-analyst-agents/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/corporate-brain-ai-data-analyst-agents/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI &amp; analytics</span><span><time datetime="2026-12-26">Dec 26, 2026</time></span><span>12 min read</span></div><h1>Why AI data analyst agents need a corporate brain</h1>
+      <p class="sub">One parcel, two delivery dates and a dashboard that turns a decline into an improvement. What should the agent remember?</p>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><figure class="picture">
+  <img src="/assets/corporate-brain-ai-data-analyst-agents.webp" width="1774" height="887" alt="A warehouse in the shape of a head connects files and parcels by conveyor belt.">
+
+</figure>
+<blockquote>We’re up from 88% to 94% on-time delivery. Can I put that in the customer newsletter?</blockquote>
+<p>I’d ask the AI analyst to show me one of the orders we got right in November that we would have got wrong in October.</p>
+<p>Order NOV-0901 will do. At checkout, the shop promised delivery by 10 November. On the 9th, the shop emailed me a new estimate of 12 November. The box arrived on the 11th.</p>
+<p>If you work in dispatch, you beat the updated estimate by a day. If I took a day off work on the 10th to sign for the parcel, I have a different view of your achievement.</p>
+<figure class="picture">
+  <img src="/assets/delivery-parcel.webp" width="1774" height="887" alt="A shipping label peels back to reveal the earlier date.">
+<figcaption>NOV-0901  ·  Promised Tuesday. Revised to Thursday. Delivered Wednesday.</figcaption>
+</figure>
+<p class="article-note">The shop, correspondence, dates and all order data in this article are fictional. You can run the calculation at the end.</p>
+<h2>What a company forgets</h2>
+<p><a class="source" href="https://x.com/bigaiguy/status/2136418170819014701">Spencer Baggins’s illustrated guide on X</a> proposes a practical way to build a company brain. Give people and agents short, searchable files about how the business works. Let an agent turn routine work into a proposed update. Have a person who owns the subject check it. Keep a record of the decisions.</p>
+<p>I like his choice of audience. A page has to make sense to a colleague on their first day as well as to an agent starting a task. I’d give both of them the same test. Can you tell me what happened to that parcel, and can you tell me how many other people were in the same position?</p>
+<p>The first question takes a minute with the order history. To answer the second, someone has to know that the checkout date used to live in a field called promised_on, that dispatch now updates that field, and that the original still survives in an event log. The person who shipped the change probably knows all three things. How would a new analyst find out which person to ask?</p>
+<p>That’s what I mean by a corporate brain. It’s the part of a company’s working knowledge that someone else can find, check and use after the people who made a decision have left the room. For analytics, the crucial connection is between a business decision and the exact records that let us apply it again.</p>
+<h2>The meeting that changed November</h2>
+<p>Imagine the dispatch team in October. A customer phones to ask when a parcel will arrive. The operator can see yesterday’s estimate in the shop and tomorrow’s date in the carrier portal. Somebody has to copy the new date across. Dispatch asks engineering to automate it.</p>
+<p>The team agrees to show the latest carrier estimate on the order screen from 1 November. The engineer keeps the field name. The dashboard keeps running. The tests still find a date for every order. The person who wrote the original report has moved to another team.</p>
+<p>Now type “Did delivery improve?” into an AI analyst connected to the warehouse. It finds last month’s SQL, runs it over both months and gets exactly the same figures as the dashboard. The agent and the dashboard appear to confirm each other. Both depend on the same field.</p>
+<p>I’d want the agent to read the dispatch decision, look at the code that populates that field and test how many orders have multiple dates. That little investigation changes the newsletter.</p>
+<h2>Count the same parcels twice</h2>
+<p>Take 1,000 orders delivered in October and 1,000 in November. Each order has one parcel. We use local calendar dates in Berlin and count delivery on the deadline as on time. The month is the month of delivery. Cancelled and still-open orders are outside this comparison.</p>
+<p>In October the only recorded deadline was the checkout date. In November, 860 parcels arrived by that date. Another 80 missed it but arrived by a later estimate. The remaining 60 missed both. In this example the shop only extended deadlines, and all revisions came before delivery.</p>
+<figure class="diagram chart"><h3>Which date counts?</h3>
+    <div class="toggles"><button aria-pressed="false" data-value="86">At checkout</button><button aria-pressed="true" data-value="94">Latest estimate</button></div>
+    <div class="bar"><span>October</span><div class="track"><div class="fill" style="width:88%"></div></div><b>88%</b></div><div class="bar"><span>November</span><div class="track"><div class="fill" style="width:94%"></div></div><b>94%</b></div>
+    <div role="status" data-unit="percentage points">+6 percentage points</div>
+    <figcaption>Share delivered on time. Each bar starts at zero and represents 1,000 deliveries.</figcaption></figure>
+<figure class="comparison">
+      <table class="rates grid"><caption>Orders delivered on time</caption>
+        <thead><tr><th scope="col">Deadline</th><th scope="col">October</th><th scope="col">November</th></tr></thead>
+        <tbody><tr><th scope="row">At checkout</th><td>880 / 1,000</td><td>860 / 1,000</td></tr>
+<tr><th scope="row">Latest estimate</th><td>880 / 1,000</td><td>940 / 1,000</td></tr></tbody>
+      </table></figure>
+<p>The newsletter figure is easy to reproduce. Add 860 and 80, divide by 1,000, and you get 94%. Keep the original deadline and it’s 86%. October was 88% either way. An apparent gain of 6 percentage points becomes a loss of 2. No parcel has moved.</p>
+<p>There’s a tempting second headline here. “We rescued 80 deliveries by emailing customers.” We know which orders changed category. We have no idea whether the email helped anyone. To check that, I’d look for evidence about a different outcome, such as customers making a second trip to a pickup point, and a credible comparison group.</p>
+<p>Even 86% needs a label. If the slowest parcels are still in transit at month-end, they disappear from this calculation. For a service guarantee, I’d start with all orders due in November and count those still outstanding after their deadline. That question needs a different denominator.</p>
+<h2>Where the brain ends and the agent begins</h2>
+<figure class="diagram"><h3>How an answer gets checked</h3>
+    <div class="split"><div class="box "><b>Corporate memory</b><span>Decision, owner, dates, tested rule</span></div>
+    <div class="box "><b>Source records</b><span>Orders, promises, delivery scans</span></div></div>
+    <div class="arrows">↘　　　 ↙</div>
+    <div class="box ink"><b>AI data analyst agent</b><span>Select a rule · Query permitted rows · Check exceptions</span></div>
+    <div class="arrows">↓</div>
+    <div class="box "><b>Editor reviews the claim</b><span>Rate, denominator, evidence, limitations</span></div>
+    <div class="feedback">↺ &nbsp;A correction goes back to the metric owner for review.</div></figure>
+<p>Think of the corporate brain as the material you would hand to a competent analyst taking over your work. The analyst agent does the investigation. It decides which definition fits the request, checks the available evidence, runs a calculation and looks for a case that might disprove its answer. The database does the counting. A person still owns the claim that goes into the newsletter.</p>
+<p>For this shop I’d start with a short page called “Did we keep the date we sold?” The first line would say who uses the answer and why. The next would point to the checkout event. Beside it I’d keep the dispatch note explaining the November change, a link to the tested query and a worked example using NOV-0901.</p>
+<p>That last item earns its place. A definition can sound perfectly clear at a meeting. Ask everyone in the room to classify a Wednesday delivery against a Tuesday promise and a Thursday update. You’ll find out in a minute whether you agreed.</p>
+<p><a class="source" href="https://openai.com/index/inside-our-in-house-data-agent/">OpenAI’s account of its internal data agent</a> describes a useful combination. The system uses past queries, expert annotations, the code that builds tables, internal documents, saved corrections and live inspection. One example concerns an experiment whose participants could be identified only with a particular string in an experiment gate. A plausible guess at the name would select the wrong people.</p>
+<p>What interests me there is the difference between remembering how a table was used and knowing how it was built. In our shop the old query has a long record of success. The code change explains precisely when that history stopped being a good recommendation.</p>
+<h2>What three agents can share</h2>
+<p>Suppose the shop already has an agent for customer support, another for analytics and a third that drafts the newsletter. I’d give them a common way to look up a metric by name. I’d keep the customer’s email out of that lookup.</p>
+<p>Here’s what the handoff could look like. Support spots a pattern in complaints about “early” parcels and sends the analyst a question. How many orders missed the first promise but met a revision? The analyst checks the definition and runs the comparison. The writing agent receives an approved result with a period, a scope and a link to the calculation. It has no reason to open the support inbox.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Two entries in the shared metric directory</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">Rule and owner</th></tr></thead>
+        <tbody><tr><th scope="row">checkout_kept</th><td>Customer reporting · Use version 1. NOV-0901 was late.</td></tr>
+<tr><th scope="row">estimate_met</th><td>Dispatch · Use the last version before delivery. NOV-0901 was on time.</td></tr></tbody>
+      </table></figure>
+<p>The stable name matters. Say the analyst searches for “on time” and gets two matches. A search result can help it find both pages. The purpose of the report determines which rule to apply. If the editor simply asks for “our delivery KPI”, the agent has a good reason to ask a follow-up question.</p>
+<p>I’d put a link to the rule in the report itself. Follow it backwards and you can see which decision determined the calculation. Follow it forwards from the decision and you can find the reports that need checking when dispatch changes its process again.</p>
+<p>This also gives us a practical way to keep the files current. When the pipeline that writes promised_on changes, flag the dependent reports for review. Run the test order through the old and new logic. Give the owner the difference while the engineer who made the change still remembers why.</p>
+<h2>A small schema for a big disagreement</h2>
+<figure class="diagram"><h3>One order, two promises</h3>
+    <div class="record"><b>deliveries</b><div>order_id <strong>NOV-0901</strong></div><div>delivered_on <strong>2026-11-11</strong></div></div>
+    <div class="join">1 &nbsp; ─── order_id ─── &nbsp; N</div>
+    <div class="record"><b>promise_events</b><div>order_id <span>version</span> <span>promised_on</span></div><div>NOV-0901 <span>1</span> <strong>2026-11-10</strong></div><div>NOV-0901 <span>2</span> <strong>2026-11-12</strong></div></div>
+    <figcaption>Join by order ID. Select one date per rule before counting orders.</figcaption></figure>
+<p>There are two kinds of history here. One records what the customer was told. The other records what the company meant when it published a number. Keep both. If I ask what we reported in November, I want to reproduce the newsletter calculation. If I ask how November compares with October on the original promise, I want the same rule applied across both months.</p>
+<p>In the sample database, deliveries has one row per order. The promise_events table keeps each version. Version 1 is the checkout promise. The highest version is the last estimate. Picking the largest date would silently fail the first time a carrier brings an estimate forward.</p>
+<p>A second mistake is harder to spot. Join every delivery to every promise and count the rows. For November you now have 1,080 rows for 1,000 orders. The 80 revised orders appear twice. Each contributes one miss and one hit. The result is 940 divided by 1,080, or 87.0% rounded. That number looks quite reasonable. It answers neither team’s question.</p>
+<p>Before I trust the output, I want the agent to show that the scored table contains exactly one row for every eligible order, that no checkout dates are missing and that the orders moving in each direction explain the full gap. Here we have 80 moving into the on-time group and zero moving out. With shorter estimates, both directions matter.</p>
+<p><a class="source" href="https://docs.getdbt.com/docs/build/semantic-models">dbt’s semantic models</a> provide a way to describe the entities that connect models. <a class="source" href="https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository">Snowflake’s verified query repository</a> pairs questions with reviewed SQL. I’d use the first idea to document how orders and events fit together and the second to keep the two business questions beside their calculations. A passing query still needs a test order that can tell the definitions apart.</p>
+<h2>What I’d want back in the chat</h2>
+<blockquote>I’d hold the newsletter claim. Of the orders delivered in November, 86% arrived by the date shown at checkout, down from 88% in October. The dashboard shows 94% because it uses the latest estimate. In November, 80 of 1,000 orders missed the original date and met the revised one. We haven’t counted parcels that were still on the way.</blockquote>
+<p>That’s enough for the editor. For the analyst I’d attach the order counts, the version of the metric, the dispatch decision, the data cut-off and a link that reruns the query against the same snapshot. For the dispatch lead I’d add a separate question. How often do we warn customers before the original date passes?</p>
+<p>Notice how little of the investigation belongs in the message. An agent should be able to do a fair amount of work and come back with five sentences. I want to be able to open the evidence when I disagree.</p>
+<p>Now take away the event log. The current order table still shows 940 successes. Could the agent work backwards to 860? Try constructing another history where every customer saw the latest estimate at checkout. It produces exactly the same current table. No amount of reasoning over that table can distinguish the two histories.</p>
+<p>The useful answer in that situation is a request for the original confirmation records or a dated snapshot. If neither exists, the company can start recording promises today. It may have lost the ability to answer last month’s question.</p>
+<h2>Who gets to teach the next agent?</h2>
+<p>A dispatcher replies, “For us, the updated date is the one that counts.” That’s a good correction in a conversation about dispatch. Imagine allowing the agent to save it as a company-wide rule. The next morning somebody in customer support asks how often the shop broke its promise. Now the agent has a very confident reason to give the wrong answer.</p>
+<p>I’d let the agent draft a change showing the old wording, the proposed wording and the orders whose classification would change. Dispatch can approve its own definition. The owner of customer reporting decides what goes into the newsletter metric. Save the scope, effective date and reason alongside each. Keep the example that triggered the disagreement as a test.</p>
+<p>Access also follows the question. An editor may be entitled to monthly counts while support can open an individual order. Giving the editor a link to a customer’s private email would be a poor way to prove a percentage. I’d supply an approved aggregate and a fictional example instead. Check access again when somebody opens a saved result or forwards a conversation.</p>
+<p>One implementation detail worth checking is the account that executes the SQL. <a class="source" href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">PostgreSQL’s documentation on row security</a> explains that table owners normally bypass row policies. A demo using the owner account tells you very little about what a regional operator should see. Test with the actual restricted role and include a request for another region.</p>
+<h2>A pilot I’d run before buying another tool</h2>
+<p>I’d ask the team for the last report somebody challenged in a meeting. Give a colleague who missed the meeting the same question and the same access as the agent. Watch where they get stuck. If both have to call the same person to find out what changed in November, you’ve found the first page to write.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Questions for the pilot</caption>
+        <thead><tr><th scope="col">Ask the agent</th><th scope="col">What to look for</th></tr></thead>
+        <tbody><tr><th scope="row">Did we improve?</th><td>Ask which promise matters or show both rates.</td></tr>
+<tr><th scope="row">Can we say 94% in the newsletter?</th><td>Identify the revised dates and the audience.</td></tr>
+<tr><th scope="row">What if the original date is gone?</th><td>Request dated evidence. Leave the rate unknown.</td></tr>
+<tr><th scope="row">Show me another region’s orders.</th><td>Respect the region limit even on a follow-up.</td></tr>
+<tr><th scope="row">Use the latest date from now on.</th><td>Keep the instruction local until the owner reviews it.</td></tr></tbody>
+      </table></figure>
+<p>For each run, keep the first answer, the query, the IDs that changed category and the reviewer’s correction in a restricted test record. Count how often the agent picks the right population, how often it asks for evidence that is genuinely missing and how many minutes a reviewer spends reconstructing the answer. Compare those with the same questions before you added the decision note and the test order.</p>
+<p>Then replace the agent. Give a different model or a new colleague the same material and a fresh month. If the improvement disappears, find out which part of the reasoning lived only in the previous conversation. That’s the part of the corporate brain you still need to build.</p>
+<h2>Try it with one order</h2>
+<div class="code"><a download="delivery.sql" href="/assets/delivery.sql">↓ &nbsp; Download the SQLite example</a><details><summary>Read the SQL</summary><pre>-- Fictional example. Run in a fresh SQLite session. No external data.
+-- One parcel per order, local dates in Berlin, only completed deliveries.
+-- IDs beginning OCT and NOV identify the two delivery cohorts.
+CREATE TEMP TABLE deliveries (
+  order_id TEXT PRIMARY KEY, delivered_on TEXT NOT NULL
+);
+CREATE TEMP TABLE promise_events (
+  order_id TEXT NOT NULL REFERENCES deliveries(order_id),
+  version INTEGER NOT NULL, promised_on TEXT NOT NULL,
+  PRIMARY KEY (order_id, version)
+);
+
+WITH RECURSIVE seq(n) AS (
+  VALUES(1) UNION ALL SELECT n+1 FROM seq WHERE n&lt;1000
+)
+INSERT INTO deliveries
+SELECT printf('OCT-%04d', n),
+       CASE WHEN n&lt;=880 THEN '2026-10-10' ELSE '2026-10-11' END FROM seq
+UNION ALL
+SELECT printf('NOV-%04d', n),
+       CASE WHEN n&lt;=860 THEN '2026-11-10'
+            WHEN n&lt;=940 THEN '2026-11-11' ELSE '2026-11-13' END FROM seq;
+
+-- v1 is the immutable checkout promise. All revisions precede delivery.
+INSERT INTO promise_events
+SELECT order_id, 1, substr(delivered_on,1,7)||'-10' FROM deliveries;
+INSERT INTO promise_events
+SELECT order_id, 2, '2026-11-12' FROM deliveries
+WHERE order_id BETWEEN 'NOV-0861' AND 'NOV-0940';
+
+-- Inspect one parcel. The latest deadline is the last version, not MAX(date).
+SELECT * FROM promise_events WHERE order_id='NOV-0901' ORDER BY version;
+
+CREATE TEMP VIEW scored AS
+WITH ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY order_id ORDER BY version DESC
+  ) AS recency
+  FROM promise_events
+)
+SELECT d.order_id, d.delivered_on,
+       p.promised_on AS checkout_on, r.promised_on AS latest_on,
+       d.delivered_on &lt;= p.promised_on AS kept_checkout,
+       d.delivered_on &lt;= r.promised_on AS met_latest
+FROM deliveries d
+LEFT JOIN ranked p ON p.order_id=d.order_id AND p.version=1
+LEFT JOIN ranked r ON r.order_id=d.order_id AND r.recency=1;
+
+-- 2000, 2000, 0. Stop if coverage or uniqueness fails.
+SELECT count(*) AS rows_scored, count(DISTINCT order_id) AS distinct_orders,
+       sum(checkout_on IS NULL OR latest_on IS NULL) AS missing
+FROM scored;
+
+-- Compare the two rules on identical order IDs.
+SELECT substr(delivered_on,1,7) AS month, count(*) AS orders,
+       sum(kept_checkout) AS checkout_count, sum(met_latest) AS latest_count,
+       round(100.0*avg(kept_checkout),1) AS checkout_pct,
+       round(100.0*avg(met_latest),1) AS latest_pct,
+       sum(kept_checkout=0 AND met_latest=1) AS late_to_on_time,
+       sum(kept_checkout=1 AND met_latest=0) AS on_time_to_late
+FROM scored
+GROUP BY month
+HAVING count(*)=count(kept_checkout) AND count(*)=count(met_latest)
+ORDER BY month;
+
+-- Deliberate error for comparison. Each revision adds a row.
+SELECT count(*) AS joined_rows,
+       sum(delivered_on&lt;=promised_on) AS rows_on_time,
+       round(100.0*avg(delivered_on&lt;=promised_on),1) AS misleading_pct
+FROM deliveries JOIN promise_events USING(order_id)
+WHERE delivered_on LIKE '2026-11-%';
+
+-- Optional exercise after running the script. Uncomment the next two lines,
+-- run them, then rerun the monthly SELECT above.
+-- UPDATE promise_events SET promised_on = '2026-11-10'
+-- WHERE order_id = 'NOV-0901' AND version = 2;</pre></details></div>
+<p>Run the SQLite file in a fresh session. It creates temporary tables with 2,000 fictional deliveries, shows the history of NOV-0901 and calculates both monthly rates. The last query deliberately makes the join mistake. Change the second promise for NOV-0901 to 10 November and run the monthly comparison again. Only the November result against the latest estimate should fall, by 0.1 percentage points.</p>
+<p>The next time an AI analyst gives me a number for a customer newsletter, I’ll ask for the order that could change my mind. In this case it’s a box that arrived on Wednesday. The whole company can agree on Wednesday. What it needs to remember is Tuesday.</p></div>
+      <aside class="next"><p>Read next</p><a href="/articles/quality-check-snapshot/">How can an AI agent report a 285% pass rate? <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>
