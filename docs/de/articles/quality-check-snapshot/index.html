@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie kommt ein KI-Agent auf eine Bestehensquote von 285 %? · Denis Makagonov</title>
+  <meta name="description" content="Zwischen zwei Abfragen läuft ein Import durch. Beide zählen für sich genommen richtig. In der Quote landen die Zahlen aber so, als wären sie zur selben Zeit ermittelt worden.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak.ai/de/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="en" href="https://denmak.ai/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="de" href="https://denmak.ai/de/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="ru" href="https://denmak.ai/ru/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak.ai/articles/quality-check-snapshot/">
+  <meta property="og:url" content="https://denmak.ai/de/articles/quality-check-snapshot/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Wie kommt ein KI-Agent auf eine Bestehensquote von 285 %? · Denis Makagonov">
+  <meta property="og:description" content="Zwischen zwei Abfragen läuft ein Import durch. Beide zählen für sich genommen richtig. In der Quote landen die Zahlen aber so, als wären sie zur selben Zeit ermittelt worden.">
+  <meta property="og:image" content="https://denmak.ai/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Zum Inhalt</a>
+<header class="mast"><a class="brand" href="/de/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Sprache"><a href="/articles/quality-check-snapshot/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/quality-check-snapshot/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/ru/articles/quality-check-snapshot/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menü"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/de/articles/">Artikel</a><a href="/de/projects/">Projekte</a><a href="/de/about/">Über mich</a><a href="/de/about/#contact">Zusammenarbeit<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/de/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Alle Artikel</a>
+      <div class="meta"><span>KI und Datenengineering</span><span><time datetime="2026-12-26">26.12.2026</time></span><span>3 Min. Lesezeit</span></div><h1>Wie kommt ein KI-Agent auf eine Bestehensquote von 285 %?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Wie hoch war diese Woche die Bestehensquote bei den Qualitätsprüfungen? Angenommen, ich frage vor der Produktionsbesprechung einen KI-Agenten. Er meldet 285 %. Können die beiden Zahlen, aus denen er die Quote berechnet hat, trotzdem stimmen?</p>
+<h2>Ein Import zwischen zwei Abfragen</h2>
+<p>Nehmen wir einen fiktiven Betrieb. In der Tabelle steht für jede abgeschlossene Prüfung eine Zeile mit dem Ergebnis „bestanden“ oder „nicht bestanden“. Der Agent zählt zuerst alle Prüfungen und kommt auf 20. Dann lädt ein Import in einer einzigen Transaktion 40 weitere Prüfungen derselben Woche. Davon wurden 38 bestanden. Nach dem Commit zählt der Agent die bestandenen Prüfungen und kommt auf 57.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Fiktiver Wochenbericht zur Qualitätsprüfung</caption>
+        <thead><tr><th scope="col">Zeitpunkt der Abfragen</th><th scope="col">Bestanden</th><th scope="col">Gesamt</th><th scope="col">Quote</th></tr></thead>
+        <tbody><tr><th scope="row">Beide vor dem Import</th><td>19</td><td>20</td><td>95 %</td></tr>
+<tr><th scope="row">Beide nach dem Import</th><td>57</td><td>60</td><td>95 %</td></tr>
+<tr><th scope="row">Bestanden danach, Gesamtzahl davor</th><td>57</td><td>20</td><td>285 %</td></tr></tbody>
+      </table></figure>
+<p>Der Agent teilt 57 durch 20 und multipliziert mit 100. Die Rechnung stimmt. In der Zahl der bestandenen Prüfungen stecken aber Zeilen, die in der Gesamtzahl fehlen. Zählt der Agent zuerst die bestandenen Prüfungen und liest die Gesamtzahl erst nach dem Import, kommt er auf 19 von 60, gerundet 31,7 %. Diese Zahl könnte es bis auf die Folie schaffen.</p>
+<h2>Können beide Zahlen aus derselben Abfrage kommen?</h2>
+<p>In PostgreSQL 16 ist <a class="source" href="https://www.postgresql.org/docs/16/transaction-iso.html#XACT-READ-COMMITTED">READ COMMITTED die Standardeinstellung</a>. Jedes gewöhnliche SELECT sieht den Datenstand zu Beginn seiner eigenen Ausführung. Auch innerhalb derselben schreibgeschützten Transaktion kann die zweite Abfrage auf dieser Isolationsstufe die importierten Zeilen sehen. Das Beispiel wurde mit PostgreSQL 16.16 nachgestellt. Der Import lief in einer separaten Sitzung.</p>
+<p>Für diesen Bericht würde ich beide Zahlen in einem SELECT über dieselben Zeilen der Woche abfragen. COUNT(*) liefert die Gesamtzahl, <a class="source" href="https://www.postgresql.org/docs/16/sql-expressions.html#SYNTAX-AGGREGATES">COUNT(*) FILTER (WHERE passed)</a> die Zahl der bestandenen Prüfungen. Braucht der Bericht tatsächlich getrennte Abfragen, können sie in derselben schreibgeschützten <a class="source" href="https://www.postgresql.org/docs/16/transaction-iso.html#XACT-REPEATABLE-READ">REPEATABLE READ-Transaktion</a> laufen. In diesem Beispiel legt die erste Abfrage den Datenstand fest. Läuft der Import dazwischen, ergibt der Bericht 19 von 20.</p>
+<h2>Was ich vor der Besprechung prüfen würde</h2>
+<p>Ich würde mir beide Zählwerte zeigen lassen und fragen, ob sie aus derselben Abfrage oder demselben Datenbank-Snapshot stammen. In einer Testdatenbank lässt sich der Ablauf prüfen. Nach der ersten Abfrage den Bericht anhalten, in einer separaten Sitzung einen kleinen Import per Commit abschließen und den Bericht weiterlaufen lassen. Mit den Zeilen aus dem Beispiel sind nur 19 von 20 und 57 von 60 gültig. Das Zahlenpaar würde ich auch dann prüfen, wenn die Quote plausibel aussieht.</p>
+<p>Ein gemeinsamer Snapshot gibt beiden Abfragen denselben Stand der Tabelle. Im Snapshot kann die letzte Lieferung noch fehlen. Für den Wochenabschluss würde ich deshalb zusätzlich prüfen, ob alle Daten für diese Woche geladen wurden.</p></div>
+      <aside class="next"><p>Weiterlesen</p><a href="/de/articles/missing-payment/">1 € Rabatt, 50 € weniger im Bericht <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/de/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Hinweise zur Website"><a href="/de/privacy/">Datenschutz</a><a href="/de/copyright/">Urheberrecht</a><a href="/de/data-policy/">Daten und Korrekturen</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Auf X folgen</a><a class="top" href="#top" aria-label="Nach oben"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

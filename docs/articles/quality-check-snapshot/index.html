@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How can an AI agent report a 285% pass rate? · Denis Makagonov</title>
+  <meta name="description" content="An import finishes between two queries. Each count is correct when it runs, but the percentage combines them as if they were taken at the same time.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak.ai/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="en" href="https://denmak.ai/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="de" href="https://denmak.ai/de/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="ru" href="https://denmak.ai/ru/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak.ai/articles/quality-check-snapshot/">
+  <meta property="og:url" content="https://denmak.ai/articles/quality-check-snapshot/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="How can an AI agent report a 285% pass rate? · Denis Makagonov">
+  <meta property="og:description" content="An import finishes between two queries. Each count is correct when it runs, but the percentage combines them as if they were taken at the same time.">
+  <meta property="og:image" content="https://denmak.ai/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">Skip to content</a>
+<header class="mast"><a class="brand" href="/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Language"><a href="/articles/quality-check-snapshot/" hreflang="en" lang="en" aria-label="English" aria-current="page">EN</a><a href="/de/articles/quality-check-snapshot/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/quality-check-snapshot/" hreflang="ru" lang="ru" aria-label="Русский">RU</a></nav>
+      <details class="compact"><summary aria-label="Menu"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/articles/">Articles</a><a href="/projects/">Projects</a><a href="/about/">About</a><a href="/about/#contact">Work with me<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>All articles</a>
+      <div class="meta"><span>AI and data engineering</span><span><time datetime="2026-12-26">Dec 26, 2026</time></span><span>3 min read</span></div><h1>How can an AI agent report a 285% pass rate?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>What share of this week’s quality checks passed? Imagine I ask an AI agent for the figure before a production meeting. It reports 285%. Could both counts behind that percentage be right?</p>
+<h2>An import between two counts</h2>
+<p>Take a fictional factory. Its reporting table has one row per completed check, with a recorded pass or fail. The agent first counts the checks and gets 20. Then an import adds 40 checks from the same week, 38 of them passes, in a single transaction. After the import commits, the agent counts passes and gets 57.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>A fictional weekly quality report</caption>
+        <thead><tr><th scope="col">When the counts were taken</th><th scope="col">Passed</th><th scope="col">Total</th><th scope="col">Pass rate</th></tr></thead>
+        <tbody><tr><th scope="row">Both before the import</th><td>19</td><td>20</td><td>95%</td></tr>
+<tr><th scope="row">Both after the import</th><td>57</td><td>60</td><td>95%</td></tr>
+<tr><th scope="row">Passes after, total before</th><td>57</td><td>20</td><td>285%</td></tr></tbody>
+      </table></figure>
+<p>The agent divides 57 by 20 and multiplies by 100. The arithmetic is fine. But the passes include records that weren’t in its total. Read the passes first and the total second, and the same timing problem gives you 19 out of 60, or 31.7% rounded. That one could make it onto a slide.</p>
+<h2>Can both counts come back together?</h2>
+<p>In PostgreSQL 16, <a class="source" href="https://www.postgresql.org/docs/16/transaction-iso.html#XACT-READ-COMMITTED">READ COMMITTED is the default</a>. Each ordinary SELECT takes its own snapshot of the data as of the start of the statement. Running both SELECTs in the same read-only transaction at that isolation level still lets the second one see the import. The example above was reproduced on PostgreSQL 16.16 with the import running in a separate session.</p>
+<p>For this report I’d return both counts from one SELECT over the same weekly rows. Use COUNT(*) for the total and <a class="source" href="https://www.postgresql.org/docs/16/sql-expressions.html#SYNTAX-AGGREGATES">COUNT(*) FILTER (WHERE passed)</a> for the passes. If the report really needs separate statements, run them in the same read-only <a class="source" href="https://www.postgresql.org/docs/16/transaction-iso.html#XACT-REPEATABLE-READ">REPEATABLE READ transaction</a>. In this example the first count fixes the snapshot. With the import in between, the report gets 19 out of 20.</p>
+<h2>What I’d check before the meeting</h2>
+<p>Ask to see both raw counts and whether they came from the same query or shared database snapshot. To test the workflow on a scratch database, pause it after the first count and commit a small import from a separate session before it reads again. For the rows above, the only valid pairs are 19 of 20 and 57 of 60. Check the pair even when the percentage looks plausible.</p>
+<p>A shared snapshot tells you which version of the table the counts came from. It can still capture the table before the last batch arrived. If this is the figure for closing the week, I’d also check that the import for that week has finished.</p></div>
+      <aside class="next"><p>Read next</p><a href="/articles/missing-payment/">A €1 discount made €50 disappear from the report <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Site policies"><a href="/privacy/">Privacy</a><a href="/copyright/">Copyright</a><a href="/data-policy/">Data and corrections</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Follow on X</a><a class="top" href="#top" aria-label="Back to top"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>

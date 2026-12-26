@@ -1,0 +1,245 @@
+{
+  "slug": "quality-check-snapshot",
+  "sources": {
+    "committed": "https://www.postgresql.org/docs/16/transaction-iso.html#XACT-READ-COMMITTED",
+    "aggregate": "https://www.postgresql.org/docs/16/sql-expressions.html#SYNTAX-AGGREGATES",
+    "repeatable": "https://www.postgresql.org/docs/16/transaction-iso.html#XACT-REPEATABLE-READ"
+  },
+  "en": {
+    "title": "How can an AI agent report a 285% pass rate?",
+    "topic": "AI and data engineering",
+    "description": "An import finishes between two queries. Each count is correct when it runs, but the percentage combines them as if they were taken at the same time.",
+    "blocks": [
+      [
+        "p",
+        "What share of this week’s quality checks passed? Imagine I ask an AI agent for the figure before a production meeting. It reports 285%. Could both counts behind that percentage be right?"
+      ],
+      [
+        "h2",
+        "An import between two counts"
+      ],
+      [
+        "p",
+        "Take a fictional factory. Its reporting table has one row per completed check, with a recorded pass or fail. The agent first counts the checks and gets 20. Then an import adds 40 checks from the same week, 38 of them passes, in a single transaction. After the import commits, the agent counts passes and gets 57."
+      ],
+      [
+        "grid",
+        {
+          "caption": "A fictional weekly quality report",
+          "head": [
+            "When the counts were taken",
+            "Passed",
+            "Total",
+            "Pass rate"
+          ],
+          "rows": [
+            [
+              "Both before the import",
+              "19",
+              "20",
+              "95%"
+            ],
+            [
+              "Both after the import",
+              "57",
+              "60",
+              "95%"
+            ],
+            [
+              "Passes after, total before",
+              "57",
+              "20",
+              "285%"
+            ]
+          ]
+        }
+      ],
+      [
+        "p",
+        "The agent divides 57 by 20 and multiplies by 100. The arithmetic is fine. But the passes include records that weren’t in its total. Read the passes first and the total second, and the same timing problem gives you 19 out of 60, or 31.7% rounded. That one could make it onto a slide."
+      ],
+      [
+        "h2",
+        "Can both counts come back together?"
+      ],
+      [
+        "p",
+        "In PostgreSQL 16, [READ COMMITTED is the default][committed]. Each ordinary SELECT takes its own snapshot of the data as of the start of the statement. Running both SELECTs in the same read-only transaction at that isolation level still lets the second one see the import. The example above was reproduced on PostgreSQL 16.16 with the import running in a separate session."
+      ],
+      [
+        "p",
+        "For this report I’d return both counts from one SELECT over the same weekly rows. Use COUNT(*) for the total and [COUNT(*) FILTER (WHERE passed)][aggregate] for the passes. If the report really needs separate statements, run them in the same read-only [REPEATABLE READ transaction][repeatable]. In this example the first count fixes the snapshot. With the import in between, the report gets 19 out of 20."
+      ],
+      [
+        "h2",
+        "What I’d check before the meeting"
+      ],
+      [
+        "p",
+        "Ask to see both raw counts and whether they came from the same query or shared database snapshot. To test the workflow on a scratch database, pause it after the first count and commit a small import from a separate session before it reads again. For the rows above, the only valid pairs are 19 of 20 and 57 of 60. Check the pair even when the percentage looks plausible."
+      ],
+      [
+        "p",
+        "A shared snapshot tells you which version of the table the counts came from. It can still capture the table before the last batch arrived. If this is the figure for closing the week, I’d also check that the import for that week has finished."
+      ]
+    ]
+  },
+  "de": {
+    "title": "Wie kommt ein KI-Agent auf eine Bestehensquote von 285 %?",
+    "topic": "KI und Datenengineering",
+    "description": "Zwischen zwei Abfragen läuft ein Import durch. Beide zählen für sich genommen richtig. In der Quote landen die Zahlen aber so, als wären sie zur selben Zeit ermittelt worden.",
+    "blocks": [
+      [
+        "p",
+        "Wie hoch war diese Woche die Bestehensquote bei den Qualitätsprüfungen? Angenommen, ich frage vor der Produktionsbesprechung einen KI-Agenten. Er meldet 285 %. Können die beiden Zahlen, aus denen er die Quote berechnet hat, trotzdem stimmen?"
+      ],
+      [
+        "h2",
+        "Ein Import zwischen zwei Abfragen"
+      ],
+      [
+        "p",
+        "Nehmen wir einen fiktiven Betrieb. In der Tabelle steht für jede abgeschlossene Prüfung eine Zeile mit dem Ergebnis „bestanden“ oder „nicht bestanden“. Der Agent zählt zuerst alle Prüfungen und kommt auf 20. Dann lädt ein Import in einer einzigen Transaktion 40 weitere Prüfungen derselben Woche. Davon wurden 38 bestanden. Nach dem Commit zählt der Agent die bestandenen Prüfungen und kommt auf 57."
+      ],
+      [
+        "grid",
+        {
+          "caption": "Fiktiver Wochenbericht zur Qualitätsprüfung",
+          "head": [
+            "Zeitpunkt der Abfragen",
+            "Bestanden",
+            "Gesamt",
+            "Quote"
+          ],
+          "rows": [
+            [
+              "Beide vor dem Import",
+              "19",
+              "20",
+              "95 %"
+            ],
+            [
+              "Beide nach dem Import",
+              "57",
+              "60",
+              "95 %"
+            ],
+            [
+              "Bestanden danach, Gesamtzahl davor",
+              "57",
+              "20",
+              "285 %"
+            ]
+          ]
+        }
+      ],
+      [
+        "p",
+        "Der Agent teilt 57 durch 20 und multipliziert mit 100. Die Rechnung stimmt. In der Zahl der bestandenen Prüfungen stecken aber Zeilen, die in der Gesamtzahl fehlen. Zählt der Agent zuerst die bestandenen Prüfungen und liest die Gesamtzahl erst nach dem Import, kommt er auf 19 von 60, gerundet 31,7 %. Diese Zahl könnte es bis auf die Folie schaffen."
+      ],
+      [
+        "h2",
+        "Können beide Zahlen aus derselben Abfrage kommen?"
+      ],
+      [
+        "p",
+        "In PostgreSQL 16 ist [READ COMMITTED die Standardeinstellung][committed]. Jedes gewöhnliche SELECT sieht den Datenstand zu Beginn seiner eigenen Ausführung. Auch innerhalb derselben schreibgeschützten Transaktion kann die zweite Abfrage auf dieser Isolationsstufe die importierten Zeilen sehen. Das Beispiel wurde mit PostgreSQL 16.16 nachgestellt. Der Import lief in einer separaten Sitzung."
+      ],
+      [
+        "p",
+        "Für diesen Bericht würde ich beide Zahlen in einem SELECT über dieselben Zeilen der Woche abfragen. COUNT(*) liefert die Gesamtzahl, [COUNT(*) FILTER (WHERE passed)][aggregate] die Zahl der bestandenen Prüfungen. Braucht der Bericht tatsächlich getrennte Abfragen, können sie in derselben schreibgeschützten [REPEATABLE READ-Transaktion][repeatable] laufen. In diesem Beispiel legt die erste Abfrage den Datenstand fest. Läuft der Import dazwischen, ergibt der Bericht 19 von 20."
+      ],
+      [
+        "h2",
+        "Was ich vor der Besprechung prüfen würde"
+      ],
+      [
+        "p",
+        "Ich würde mir beide Zählwerte zeigen lassen und fragen, ob sie aus derselben Abfrage oder demselben Datenbank-Snapshot stammen. In einer Testdatenbank lässt sich der Ablauf prüfen. Nach der ersten Abfrage den Bericht anhalten, in einer separaten Sitzung einen kleinen Import per Commit abschließen und den Bericht weiterlaufen lassen. Mit den Zeilen aus dem Beispiel sind nur 19 von 20 und 57 von 60 gültig. Das Zahlenpaar würde ich auch dann prüfen, wenn die Quote plausibel aussieht."
+      ],
+      [
+        "p",
+        "Ein gemeinsamer Snapshot gibt beiden Abfragen denselben Stand der Tabelle. Im Snapshot kann die letzte Lieferung noch fehlen. Für den Wochenabschluss würde ich deshalb zusätzlich prüfen, ob alle Daten für diese Woche geladen wurden."
+      ]
+    ]
+  },
+  "ru": {
+    "title": "Как ИИ-агент насчитал 285 % успешных проверок?",
+    "topic": "ИИ и инженерия данных",
+    "description": "Между двумя запросами завершается загрузка данных. Каждый запрос считает верно, но в отчёте числа делят друг на друга, будто их получили одновременно.",
+    "blocks": [
+      [
+        "p",
+        "Какая доля проверок качества на этой неделе прошла успешно? Представим, что перед производственным совещанием я спрашиваю об этом ИИ-агента. Он отвечает, что доля составила 285 %. Могут ли оба числа, из которых он вывел этот процент, быть верными?"
+      ],
+      [
+        "h2",
+        "Загрузка данных между двумя запросами"
+      ],
+      [
+        "p",
+        "Возьмём вымышленное производство. В таблице каждая завершённая проверка занимает одну строку с результатом «пройдена» или «не пройдена». Агент сначала считает все проверки и получает 20. Затем загрузка одной транзакцией добавляет 40 проверок за ту же неделю, из которых 38 прошли успешно. После фиксации транзакции агент считает успешные проверки и получает 57."
+      ],
+      [
+        "grid",
+        {
+          "caption": "Вымышленный недельный отчёт по качеству",
+          "head": [
+            "Когда считали",
+            "Прошли",
+            "Всего",
+            "Доля"
+          ],
+          "rows": [
+            [
+              "Оба числа до загрузки",
+              "19",
+              "20",
+              "95 %"
+            ],
+            [
+              "Оба числа после загрузки",
+              "57",
+              "60",
+              "95 %"
+            ],
+            [
+              "Успешные после, общее число до",
+              "57",
+              "20",
+              "285 %"
+            ]
+          ]
+        }
+      ],
+      [
+        "p",
+        "Агент делит 57 на 20 и умножает на 100. С арифметикой всё в порядке. Просто среди успешных проверок есть строки, которые не попали в общее число. Если сначала посчитать успешные проверки, а после загрузки все проверки, получится 19 из 60, или 31,7 % после округления. Такая цифра вполне может попасть на слайд."
+      ],
+      [
+        "h2",
+        "Можно ли получить оба числа одним запросом?"
+      ],
+      [
+        "p",
+        "В PostgreSQL 16 по умолчанию действует уровень изоляции [READ COMMITTED][committed]. Каждый обычный SELECT получает свой снимок данных на момент начала запроса. Даже если оба запроса выполняются в одной транзакции только для чтения, на этом уровне изоляции второй запрос может увидеть загруженные строки. Пример проверен на PostgreSQL 16.16. Загрузка выполнялась в отдельном сеансе."
+      ],
+      [
+        "p",
+        "Для такого отчёта я бы посчитал обе величины одним запросом SELECT по одним и тем же строкам за неделю. COUNT(*) даст общее число, а [COUNT(*) FILTER (WHERE passed)][aggregate] посчитает успешные проверки. Если отчёту всё же нужны отдельные запросы, их можно выполнить в одной транзакции только для чтения на уровне [REPEATABLE READ][repeatable]. В нашем примере первый запрос определяет снимок данных. Даже если между запросами завершится загрузка, в отчёте будет 19 из 20."
+      ],
+      [
+        "h2",
+        "Что я бы проверил перед совещанием"
+      ],
+      [
+        "p",
+        "Попросил бы показать оба числа и уточнил, получены ли они одним запросом или из одного снимка базы. В тестовой базе можно остановить отчёт после первого запроса, загрузить небольшую партию и зафиксировать изменения в отдельном сеансе, а потом продолжить отчёт. Для строк из примера верны только две пары, 19 из 20 и 57 из 60. Я бы сверил оба числа, даже если процент выглядит правдоподобно."
+      ],
+      [
+        "p",
+        "Оба запроса видят одно и то же состояние таблицы. В этом снимке может ещё не быть последней партии. Перед закрытием недели я бы ещё проверил, что все данные за неделю загружены."
+      ]
+    ]
+  }
+}

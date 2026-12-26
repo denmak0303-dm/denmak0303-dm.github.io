@@ -16,6 +16,11 @@ const articleRoutes = articles.map(a => 'articles/' + a.slug + '/')
 const sections = ['', 'articles/', ...articleRoutes, 'about/', 'projects/', ...policies]
 const xProfile = 'https://x.com/makagonovdenis'
 const references = {
+  'articles/quality-check-snapshot/': [
+    'https://www.postgresql.org/docs/16/transaction-iso.html#XACT-READ-COMMITTED',
+    'https://www.postgresql.org/docs/16/sql-expressions.html#SYNTAX-AGGREGATES',
+    'https://www.postgresql.org/docs/16/transaction-iso.html#XACT-REPEATABLE-READ'
+  ],
   'articles/missing-payment/': [
     'https://www.sqlite.org/lang_aggfunc.html',
     'https://aclanthology.org/2020.emnlp-main.29/',

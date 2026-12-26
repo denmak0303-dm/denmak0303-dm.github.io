@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как ИИ-агент насчитал 285 % успешных проверок? · Denis Makagonov</title>
+  <meta name="description" content="Между двумя запросами завершается загрузка данных. Каждый запрос считает верно, но в отчёте числа делят друг на друга, будто их получили одновременно.">
+  <meta name="author" content="Denis Makagonov">
+  <meta name="theme-color" content="#070e19">
+  <link rel="canonical" href="https://denmak.ai/ru/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="en" href="https://denmak.ai/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="de" href="https://denmak.ai/de/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="ru" href="https://denmak.ai/ru/articles/quality-check-snapshot/">
+  <link rel="alternate" hreflang="x-default" href="https://denmak.ai/articles/quality-check-snapshot/">
+  <meta property="og:url" content="https://denmak.ai/ru/articles/quality-check-snapshot/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Denis Makagonov">
+  <meta property="og:title" content="Как ИИ-агент насчитал 285 % успешных проверок? · Denis Makagonov">
+  <meta property="og:description" content="Между двумя запросами завершается загрузка данных. Каждый запрос считает верно, но в отчёте числа делят друг на друга, будто их получили одновременно.">
+  <meta property="og:image" content="https://denmak.ai/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@makagonovdenis">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+</head>
+<body id="top" class="inner">
+  <a class="skip" href="#main">К содержанию</a>
+<header class="mast"><a class="brand" href="/ru/"><img width="54" height="26" src="/assets/dm.png" alt="">Denis Makagonov</a><nav class="full-nav"><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav>
+      <nav class="langs" aria-label="Язык"><a href="/articles/quality-check-snapshot/" hreflang="en" lang="en" aria-label="English">EN</a><a href="/de/articles/quality-check-snapshot/" hreflang="de" lang="de" aria-label="Deutsch">DE</a><a href="/ru/articles/quality-check-snapshot/" hreflang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a></nav>
+      <details class="compact"><summary aria-label="Меню"><span class="icon i-list" aria-hidden="true"></span><span class="icon i-x-lg" aria-hidden="true"></span></summary><nav><a href="/ru/articles/">Статьи</a><a href="/ru/projects/">Проекты</a><a href="/ru/about/">Обо мне</a><a href="/ru/about/#contact">Сотрудничество<span class="icon i-arrow-up-right" aria-hidden="true"></span></a></nav></details>
+    </header>
+  <main id="main"><article class="reading">
+      <a class="back" href="/ru/articles/"><span class="icon i-arrow-left" aria-hidden="true"></span>Все статьи</a>
+      <div class="meta"><span>ИИ и инженерия данных</span><span><time datetime="2026-12-26">26 дек. 2026 г.</time></span><span>3 мин чтения</span></div><h1>Как ИИ-агент насчитал 285 % успешных проверок?</h1>
+      <p class="byline">Denis Makagonov</p>
+      <div class="prose"><p>Какая доля проверок качества на этой неделе прошла успешно? Представим, что перед производственным совещанием я спрашиваю об этом ИИ-агента. Он отвечает, что доля составила 285 %. Могут ли оба числа, из которых он вывел этот процент, быть верными?</p>
+<h2>Загрузка данных между двумя запросами</h2>
+<p>Возьмём вымышленное производство. В таблице каждая завершённая проверка занимает одну строку с результатом «пройдена» или «не пройдена». Агент сначала считает все проверки и получает 20. Затем загрузка одной транзакцией добавляет 40 проверок за ту же неделю, из которых 38 прошли успешно. После фиксации транзакции агент считает успешные проверки и получает 57.</p>
+<figure class="comparison">
+      <table class="rates grid"><caption>Вымышленный недельный отчёт по качеству</caption>
+        <thead><tr><th scope="col">Когда считали</th><th scope="col">Прошли</th><th scope="col">Всего</th><th scope="col">Доля</th></tr></thead>
+        <tbody><tr><th scope="row">Оба числа до загрузки</th><td>19</td><td>20</td><td>95 %</td></tr>
+<tr><th scope="row">Оба числа после загрузки</th><td>57</td><td>60</td><td>95 %</td></tr>
+<tr><th scope="row">Успешные после, общее число до</th><td>57</td><td>20</td><td>285 %</td></tr></tbody>
+      </table></figure>
+<p>Агент делит 57 на 20 и умножает на 100. С арифметикой всё в порядке. Просто среди успешных проверок есть строки, которые не попали в общее число. Если сначала посчитать успешные проверки, а после загрузки все проверки, получится 19 из 60, или 31,7 % после округления. Такая цифра вполне может попасть на слайд.</p>
+<h2>Можно ли получить оба числа одним запросом?</h2>
+<p>В PostgreSQL 16 по умолчанию действует уровень изоляции <a class="source" href="https://www.postgresql.org/docs/16/transaction-iso.html#XACT-READ-COMMITTED">READ COMMITTED</a>. Каждый обычный SELECT получает свой снимок данных на момент начала запроса. Даже если оба запроса выполняются в одной транзакции только для чтения, на этом уровне изоляции второй запрос может увидеть загруженные строки. Пример проверен на PostgreSQL 16.16. Загрузка выполнялась в отдельном сеансе.</p>
+<p>Для такого отчёта я бы посчитал обе величины одним запросом SELECT по одним и тем же строкам за неделю. COUNT(*) даст общее число, а <a class="source" href="https://www.postgresql.org/docs/16/sql-expressions.html#SYNTAX-AGGREGATES">COUNT(*) FILTER (WHERE passed)</a> посчитает успешные проверки. Если отчёту всё же нужны отдельные запросы, их можно выполнить в одной транзакции только для чтения на уровне <a class="source" href="https://www.postgresql.org/docs/16/transaction-iso.html#XACT-REPEATABLE-READ">REPEATABLE READ</a>. В нашем примере первый запрос определяет снимок данных. Даже если между запросами завершится загрузка, в отчёте будет 19 из 20.</p>
+<h2>Что я бы проверил перед совещанием</h2>
+<p>Попросил бы показать оба числа и уточнил, получены ли они одним запросом или из одного снимка базы. В тестовой базе можно остановить отчёт после первого запроса, загрузить небольшую партию и зафиксировать изменения в отдельном сеансе, а потом продолжить отчёт. Для строк из примера верны только две пары, 19 из 20 и 57 из 60. Я бы сверил оба числа, даже если процент выглядит правдоподобно.</p>
+<p>Оба запроса видят одно и то же состояние таблицы. В этом снимке может ещё не быть последней партии. Перед закрытием недели я бы ещё проверил, что все данные за неделю загружены.</p></div>
+      <aside class="next"><p>Читать дальше</p><a href="/ru/articles/missing-payment/">Скидка в 1 € уменьшила сумму в отчёте на 50 € <span class="icon i-arrow-right" aria-hidden="true"></span></a></aside>
+    </article></main>
+  <footer class="wrap"><a href="/ru/">© Denis Makagonov</a><nav class="policy-nav" aria-label="Правила сайта"><a href="/ru/privacy/">Конфиденциальность</a><a href="/ru/copyright/">Авторские права</a><a href="/ru/data-policy/">Данные и исправления</a></nav><a class="social" href="https://x.com/makagonovdenis" rel="me noopener" target="_blank"><span class="icon i-twitter-x" aria-hidden="true"></span>Подписаться в X</a><a class="top" href="#top" aria-label="Наверх"><span class="icon i-arrow-up" aria-hidden="true"></span></a></footer>
+</body>
+</html>
